@@ -1,14 +1,32 @@
 """OpenClone UI/UX Engineering Intelligence System.
 
-Centralized subsystem providing professional-grade visual and structural engineering:
+Centralized subsystem providing professional-grade visual, structural, and lifecycle engineering:
+- 16 Design Phases across 6 Stages
+- Design Lifecycle Orchestrator with 3 Operating Modes (A: New Product, B: Redesign, C: Design-to-Code)
 - 20 UI/UX Engineering Domains
 - Granular Color, Typography, Spacing, Dimension, and Elevation Tokens
 - Reusable Component Specifications with 6-State Operational Matrices
 - 17 Specialized UI/UX Engineering Agent Roles
-- Standardized Workflows (A: New Product, B: Existing App, C: Design-to-Code)
-- Quality Evaluation & Anti-AI-Slop Gating
+- Standardized Workflows & Quality Evaluation Gating
 """
 
+from openclone.uiux.phases import (
+    CANONICAL_DESIGN_PHASES,
+    DesignPhaseDefinition,
+    DesignPhaseId,
+    DesignStageId,
+    PhaseExecutionStatus,
+)
+from openclone.uiux.generator import (
+    DesignDeliverableContext,
+    DesignDeliverablesGenerator,
+)
+from openclone.uiux.orchestrator import (
+    DesignLifecycleOrchestrator,
+    DesignOperatingMode,
+    LifecycleOrchestrationResult,
+    PhaseExecutionRecord,
+)
 from openclone.uiux.domains import (
     CANONICAL_UIUX_DOMAINS,
     UIUXDomainDefinition,
@@ -54,6 +72,19 @@ from openclone.uiux.registry import (
 )
 
 __all__ = [
+    # Lifecycle Phases & Stages
+    "CANONICAL_DESIGN_PHASES",
+    "DesignPhaseDefinition",
+    "DesignPhaseId",
+    "DesignStageId",
+    "PhaseExecutionStatus",
+    "DesignDeliverableContext",
+    "DesignDeliverablesGenerator",
+    "DesignLifecycleOrchestrator",
+    "DesignOperatingMode",
+    "LifecycleOrchestrationResult",
+    "PhaseExecutionRecord",
+    # Domains & Architecture
     "CANONICAL_UIUX_DOMAINS",
     "UIUXDomainDefinition",
     "UIUXDomainId",
