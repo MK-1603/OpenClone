@@ -452,6 +452,93 @@ TOOLS = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "openclone_execute_methodology",
+        "description": "Execute any of the 20 OpenClone Engineering Methodologies or a multi-phase pipeline with domain lead routing, schema validation, and cryptographic audit evidence.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "methodology_id": {
+                    "type": "string",
+                    "description": "Canonical methodology identifier (e.g., 'PRD_CREATION', 'DATABASE_DESIGN', 'SECURITY_AUDIT').",
+                },
+                "project_name": {
+                    "type": "string",
+                    "default": "OpenCloneProject",
+                    "description": "Target project name.",
+                },
+                "parameters": {
+                    "type": "object",
+                    "default": {},
+                    "description": "Optional methodology execution parameters.",
+                },
+                "workspace_root": {
+                    "type": "string",
+                    "description": "Target workspace directory path (defaults to current project).",
+                },
+                "verifier_agent_id": {
+                    "type": "string",
+                    "description": "Optional peer agent ID for independent cross-verification.",
+                },
+                "pipeline": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional ordered sequence of methodologies to execute sequentially as a pipeline.",
+                },
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_list_methodologies",
+        "description": "List OpenClone engineering methodologies, lifecycle categories, mapped domain leads, and primary specialist agents.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "category": {
+                    "type": "string",
+                    "enum": ["ALL", "FOUNDATION", "DEVELOPMENT", "QUALITY", "OPERATIONS"],
+                    "default": "ALL",
+                    "description": "Lifecycle category to filter methodologies.",
+                },
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_get_methodology_contract",
+        "description": "Retrieve the schema contract, domain lead assignment, inputs, outputs, and requirements for a methodology.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "methodology_id": {
+                    "type": "string",
+                    "description": "Methodology identifier to inspect (e.g. 'PRD_CREATION', 'API_SPEC', 'SECURITY_AUDIT').",
+                },
+            },
+            "required": ["methodology_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_sync_documentation",
+        "description": "Validate canonical project documents (PRD.md, DESIGN.md, ARCHITECTURE.md, DATABASE.md, API.md, AGENTS.md), detect schema/route drift, and verify requirement trace coverage.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "workspace_root": {
+                    "type": "string",
+                    "description": "Target workspace path (defaults to current workspace).",
+                },
+                "strict": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "If True, treat documentation warnings as errors.",
+                },
+            },
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -902,6 +989,84 @@ class OpenCloneMCPServer:
         gen = ProjectPackageGenerator()
         return gen.generate(prompt, project_name=project_name)
 
+    def execute_methodology(
+        self,
+        methodology_id: str = "",
+        project_name: str = "OpenCloneProject",
+        parameters: Optional[Dict[str, Any]] = None,
+        workspace_root: Optional[str] = None,
+        verifier_agent_id: Optional[str] = None,
+        pipeline: Optional[List[str]] = None,
+    ) -> Dict[str, Any]:
+        """Execute one or a pipeline of canonical engineering methodologies."""
+        from src.openclone.orchestration.master import UniversalMasterOrchestrator
+        target_root = Path(workspace_root).resolve() if workspace_root else self.root
+        orch = UniversalMasterOrchestrator(workspace_root=target_root)
+
+        if pipeline:
+            return orch.execute_methodology_pipeline(
+                phases=pipeline,
+                project_name=project_name,
+                parameters=parameters,
+            )
+        else:
+            result = orch.execute_methodology(
+                methodology_id=methodology_id,
+                project_name=project_name,
+                parameters=parameters,
+                verifier_agent_id=verifier_agent_id,
+            )
+            return result.to_dict()
+
+    def list_methodologies(self, category: str = "ALL") -> Dict[str, Any]:
+        """List canonical methodologies mapped to primary specialist agents and domain leads."""
+        from src.openclone.orchestration.master import UniversalMasterOrchestrator
+        orch = UniversalMasterOrchestrator(workspace_root=self.root)
+        cat_filter = None if category.upper() == "ALL" else category.upper()
+        items = orch.list_methodologies(category=cat_filter)
+        return {
+            "total_count": len(items),
+            "category_filter": category.upper(),
+            "methodologies": items,
+        }
+
+    def get_methodology_contract(self, methodology_id: str) -> Dict[str, Any]:
+        """Retrieve the schema contract, domain lead assignment, and metadata for a methodology."""
+        from src.openclone.orchestration.master import UniversalMasterOrchestrator
+        orch = UniversalMasterOrchestrator(workspace_root=self.root)
+        contract = orch.get_methodology_contract(methodology_id)
+        if not contract:
+            raise KeyError(f"Methodology contract not found for: '{methodology_id}'")
+        return contract
+
+    def sync_documentation(self, workspace_root: Optional[str] = None, strict: bool = False) -> Dict[str, Any]:
+        """Validate canonical documentation, trace requirements, and detect schema drift."""
+        from src.openclone.engineering.docs import (
+            CanonicalDocumentValidator,
+            RequirementTracer,
+            DocumentationSynchronizer,
+        )
+        target_root = Path(workspace_root).resolve() if workspace_root else self.root
+        validator = CanonicalDocumentValidator(target_root)
+        tracer = RequirementTracer(target_root)
+        synchronizer = DocumentationSynchronizer(target_root)
+
+        validation_summary = validator.validate_all()
+        matrix = tracer.generate_traceability_matrix()
+        api_drift = synchronizer.detect_api_drift()
+        db_drift = synchronizer.detect_database_drift()
+
+        return {
+            "workspace": str(target_root),
+            "documents_evaluated": {doc: res.to_dict() for doc, res in validation_summary.items()},
+            "traceability": matrix,
+            "drift_detection": {
+                "api_drift": [d.to_dict() for d in api_drift],
+                "database_drift": [d.to_dict() for d in db_drift],
+            },
+            "clean": all(v.is_valid for v in validation_summary.values()) and len(api_drift) == 0 and len(db_drift) == 0,
+        }
+
     def call_tool(self, name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
         """Dispatch tool invocation with argument validation."""
         if name == "openclone_get_status":
@@ -974,6 +1139,28 @@ class OpenCloneMCPServer:
             if "prompt" not in arguments:
                 raise ValueError("Missing required argument: 'prompt'")
             return self.generate_package(arguments["prompt"], arguments.get("project_name", "project"))
+        elif name == "openclone_execute_methodology":
+            if "methodology_id" not in arguments and "pipeline" not in arguments:
+                raise ValueError("Missing required argument: 'methodology_id' or 'pipeline'")
+            return self.execute_methodology(
+                methodology_id=arguments.get("methodology_id", ""),
+                project_name=arguments.get("project_name", "OpenCloneProject"),
+                parameters=arguments.get("parameters"),
+                workspace_root=arguments.get("workspace_root"),
+                verifier_agent_id=arguments.get("verifier_agent_id"),
+                pipeline=arguments.get("pipeline"),
+            )
+        elif name == "openclone_list_methodologies":
+            return self.list_methodologies(arguments.get("category", "ALL"))
+        elif name == "openclone_get_methodology_contract":
+            if "methodology_id" not in arguments:
+                raise ValueError("Missing required argument: 'methodology_id'")
+            return self.get_methodology_contract(arguments["methodology_id"])
+        elif name == "openclone_sync_documentation":
+            return self.sync_documentation(
+                workspace_root=arguments.get("workspace_root"),
+                strict=arguments.get("strict", False),
+            )
         elif self.canonical_registry.get(name):
             return self.gateway.execute(self.default_auth, name, arguments)
         else:

@@ -130,6 +130,10 @@ class CanonicalDocumentValidator:
 
         return results
 
+    def validate_all(self, custom_locations: Optional[Dict[CanonicalDocType, Path]] = None) -> Dict[str, DocValidationResult]:
+        """Convenience alias for validate_workspace_canonical_documents."""
+        return self.validate_workspace_canonical_documents(custom_locations=custom_locations)
+
     def _infer_doc_type(self, filename: str) -> Optional[CanonicalDocType]:
         name_lower = filename.lower()
         if "prd" in name_lower or "requirements" in name_lower:

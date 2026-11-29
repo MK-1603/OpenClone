@@ -37,7 +37,8 @@ This self-contained plugin package equips any AI coding assistant or IDE with th
 - **16 Specialist Workforce Agents:** Orchestrator, Product Architect, Requirements Agent, Frontend Engineer, Backend Engineer, Database Engineer, Security Reviewer, Test Automation Engineer, and Independent Verifier.
 - **4 Deterministic Operating Rules:** AGENTS.md, Anti-Slop, Cryptographic Evidence, and SaaS Security Baseline.
 - **Universal Master Prompt Template:** `OPENCLONE-UNIVERSAL-MASTER-PROMPT-TEMPLATE.md` enforcing Phase 0 Sets A, B, C, D and human approval gates.
-- **22 Model Context Protocol (MCP) Tools:** Exposing project classification, architecture blueprinting, brand engineering, model routing, and workforce governance.
+- **26 Model Context Protocol (MCP) Tools:** Exposing project classification, architecture blueprinting, brand engineering, model routing, workforce governance, and the 20 canonical software engineering methodologies.
+- **20 Canonical Engineering Methodologies:** Codified lifecycle execution across Foundation, Development, Quality, and Operations with schema validation and cryptographic audit digests.
 
 ---
 

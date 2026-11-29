@@ -19,7 +19,7 @@ class MCPServerTests(unittest.TestCase):
         self.server = OpenCloneMCPServer(root=ROOT)
 
     def test_tools_list_count(self):
-        self.assertEqual(len(TOOLS), 22)
+        self.assertEqual(len(TOOLS), 26)
         tool_names = [t["name"] for t in TOOLS]
         self.assertIn("openclone_get_status", tool_names)
         self.assertIn("openclone_search_knowledge", tool_names)
@@ -43,6 +43,11 @@ class MCPServerTests(unittest.TestCase):
         self.assertIn("openclone_project_intelligence_status", tool_names)
         self.assertIn("openclone_evaluate_technology", tool_names)
         self.assertIn("openclone_generate_package", tool_names)
+        # EIS 4 MCP Tools (Milestone 4)
+        self.assertIn("openclone_execute_methodology", tool_names)
+        self.assertIn("openclone_list_methodologies", tool_names)
+        self.assertIn("openclone_get_methodology_contract", tool_names)
+        self.assertIn("openclone_sync_documentation", tool_names)
 
     def test_initialize_request(self):
         req = {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}
@@ -55,7 +60,7 @@ class MCPServerTests(unittest.TestCase):
     def test_tools_list_request(self):
         req = {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}
         resp = self.server.handle_request(req)
-        self.assertEqual(len(resp["result"]["tools"]), 22)
+        self.assertEqual(len(resp["result"]["tools"]), 26)
 
     def test_get_status_tool(self):
         status = self.server.call_tool("openclone_get_status", {})
@@ -99,6 +104,75 @@ class MCPServerTests(unittest.TestCase):
         self.assertEqual(len(res["workflows"]), 15)
         self.assertGreaterEqual(len(res["workforce_roles"]), 72)
         self.assertIn("antigravity", res["adapters"])
+
+    def test_eis_list_methodologies_tool(self):
+        req = {
+            "jsonrpc": "2.0",
+            "id": 10,
+            "method": "tools/call",
+            "params": {"name": "openclone_list_methodologies", "arguments": {"category": "ALL"}},
+        }
+        resp = self.server.handle_request(req)
+        self.assertNotIn("error", resp)
+        res = json.loads(resp["result"]["content"][0]["text"])
+        self.assertEqual(res["total_count"], 20)
+        self.assertEqual(len(res["methodologies"]), 20)
+
+    def test_eis_get_methodology_contract_tool(self):
+        req = {
+            "jsonrpc": "2.0",
+            "id": 11,
+            "method": "tools/call",
+            "params": {"name": "openclone_get_methodology_contract", "arguments": {"methodology_id": "DATABASE_DESIGN"}},
+        }
+        resp = self.server.handle_request(req)
+        self.assertNotIn("error", resp)
+        contract = json.loads(resp["result"]["content"][0]["text"])
+        self.assertEqual(contract["methodology_id"], "DATABASE_DESIGN")
+        self.assertEqual(contract["domain_lead"], "lead-database")
+
+    def test_eis_execute_methodology_tool(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmpdir:
+            req = {
+                "jsonrpc": "2.0",
+                "id": 12,
+                "method": "tools/call",
+                "params": {
+                    "name": "openclone_execute_methodology",
+                    "arguments": {
+                        "methodology_id": "PRD_CREATION",
+                        "project_name": "MCP-Test-App",
+                        "workspace_root": tmpdir,
+                    },
+                },
+            }
+            resp = self.server.handle_request(req)
+            self.assertNotIn("error", resp)
+            result = json.loads(resp["result"]["content"][0]["text"])
+            self.assertTrue(result["success"])
+            self.assertEqual(result["methodology_id"], "PRD_CREATION")
+            self.assertTrue((Path(tmpdir) / "PRD.md").is_file())
+
+    def test_eis_sync_documentation_tool(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmpdir:
+            # Create a sample PRD
+            (Path(tmpdir) / "PRD.md").write_text("# PRD: Sample\n\n## 1. Scope\nTest scope\n\n## 2. Functional Requirements\n- FR-001: User registration\n", encoding="utf-8")
+            req = {
+                "jsonrpc": "2.0",
+                "id": 13,
+                "method": "tools/call",
+                "params": {
+                    "name": "openclone_sync_documentation",
+                    "arguments": {"workspace_root": tmpdir},
+                },
+            }
+            resp = self.server.handle_request(req)
+            self.assertNotIn("error", resp)
+            data = json.loads(resp["result"]["content"][0]["text"])
+            self.assertIn("documents_evaluated", data)
+            self.assertIn("traceability", data)
 
     def test_invalid_tool_error(self):
         req = {
