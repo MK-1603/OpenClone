@@ -13,11 +13,11 @@
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6366f1?style=flat" alt="MIT License" /></a>
   &nbsp;
-  <a href="tests/"><img src="https://img.shields.io/badge/tests-747%20passing%20%7C%200%20failed-059669?style=flat" alt="747 Passing Tests" /></a>
+  <a href="tests/"><img src="https://img.shields.io/badge/tests-767%20passing%20%7C%200%20failed-059669?style=flat" alt="767 Passing Tests" /></a>
   &nbsp;
   <a href="security/scanners.lock.json"><img src="https://img.shields.io/badge/security-14%20scanners%20locked-ef4444?style=flat" alt="14 Scanners Locked" /></a>
   &nbsp;
-  <a href="src/openclone/mcp/server.py"><img src="https://img.shields.io/badge/mcp-22%20tools%20active-8b5cf6?style=flat" alt="MCP 22 Tools Active" /></a>
+  <a href="src/openclone/mcp/server.py"><img src="https://img.shields.io/badge/mcp-32%20tools%20active-8b5cf6?style=flat" alt="MCP 32 Tools Active" /></a>
 </p>
 
 <p align="center">
@@ -394,6 +394,7 @@ OpenClone maintains strict provider neutrality and host independence:
 | **Google Antigravity** | Native Plugin (`agy`) | Workspace & User | 16 Specialist Agents + Rules | **YES** (stdio MCP) | V0–V5 Evidence Checks | `Fully Supported` |
 | **Claude Code** | Marketplace Plugin | Workspace & User | Native Skills + `CLAUDE.md` | **YES** (stdio `.mcp.json`) | V0–V5 Evidence Checks | `Fully Supported` |
 | **OpenAI Codex** | Marketplace Plugin | Workspace & User | Codex Skills + Rules | **YES** (stdio MCP) | V0–V5 Evidence Checks | `Fully Supported` |
+| **OpenAI ChatGPT** | Custom GPT Action & Plugin | Cloud & Workspace | 32 REST OpenAPI Capabilities | **YES** (REST Action / OpenAPI 3.0) | V0–V5 Evidence Checks | `Fully Supported` |
 | **Cursor & Windsurf** | Workspace Adapter | Workspace | `.cursorrules` + `.cursor/rules/*.mdc` | **YES** (stdio MCP) | V0–V5 Evidence Checks | `Fully Supported` |
 | **Generic MCP** | Stdio / SSE JSON-RPC 2.0 | Process / Server | Standard Tool Registrations | 20 Tools | JSON-RPC Inspection | `Fully Supported` |
 
@@ -565,7 +566,7 @@ pip install -e ".[dev]"
 # 3. Verify repository integrity (56 engines, 31 domains, 0 broken links)
 python tools/validate_repository.py
 
-# 4. Run automated test suite (747 verified tests)
+# 4. Run automated test suite (767 verified tests)
 pytest tests/ -q
 ```
 
@@ -797,15 +798,14 @@ Explore authoritative specifications across the repository:
 ### ✅ Completed & Verified (`v2.0.0 Launch`)
 
 - [x] **Universal Master Engineering Orchestrator (UMEO-007):** Unified 3-tier hierarchy (Level 0 Master `OpenClonePlannerAgent`, 21 Level 1 Domain Leads, 73 Level 2 Specialists).
-- [x] **Global Capability Map:** 14 verified system capabilities mapped and integrated across all engineering domains.
+- [x] **Global Capability Map & 32 MCP Tools:** Full suite of 32 verified canonical engineering capabilities mapped and integrated across all engineering domains.
 - [x] **11 Master Lifecycle Operating Modes:** Full lifecycle orchestration (`DISCOVER`, `UNDERSTAND`, `PLAN`, `DESIGN`, `BUILD`, `TEST`, `DEBUG`, `VERIFY`, `UPGRADE`, `OPTIMIZE`, `DELIVER`).
-- [x] **Complete Test Verification:** 747/747 automated tests passing with 0 failures across all unit, integration, and security suites.
-- [x] **Shared MCP Server:** JSON-RPC 2.0 stdio/SSE engine with 22 registered tools conforming to MCP spec 2024-11-05.
-- [x] **Universal Framework Standard:** Unified specification across 31 engineering domains, 56 capability engines, and 155 engineering disciplines.
-- [x] **Model Intelligence Engine (MIE):** Multi-provider routing with OpenAI GPT-6 primary family, Claude 3.5, and Gemini 2.0.
-- [x] **Agency Agents Workforce Integration:** 14 specialist divisions integrated with strict workforce boundary isolation.
-- [x] **Taste Skill v2.6.0 & LEBIS:** Anti-slop design governance and automated vector brand engineering pipeline.
-- [x] **Real-World Demonstration Projects:** NoteDigest governed AI SaaS (`run_demo.py`) and PULSE Command Center Next.js frontend.
+- [x] **Design Intelligence & Experience Engineering (DIEE):** Multi-platform frontend architecture, website floorplan schemas, 20 component family blueprints, and 150+ primitives.
+- [x] **Core Error Taxonomy & Structured Logging (Phase 1):** Canonical `OpenCloneError` hierarchy, multi-pass secret redaction, host-safe logging isolation, and `contextvars` correlation propagation across async tasks, threads, and MCP tools.
+- [x] **Multi-Host Assistant Integrations:** Dedicated, verified plugins and adapters for **OpenAI ChatGPT** (Custom GPT Actions via OpenAPI 3.0), **Claude Code**, **Google Antigravity**, **OpenAI Codex**, and **Cursor/Windsurf**.
+- [x] **Taste Skill v2.6.0 & Anti-Slop Design Governance:** Complete standalone redistributable plugin package with local archive support, 13 design asset categories, and automated vector brand engineering pipeline.
+- [x] **Complete Test Verification:** 767/767 automated tests passing (100%) with 0 failures across all unit, integration, and security suites.
+- [x] **Repository Structural Integrity:** Strict repository validation (`validate_repository.py`) passes with 0 errors and 0 warnings across all 56 capability engines, 31 domains, and schemas.
 
 ### 🔄 In Progress
 
