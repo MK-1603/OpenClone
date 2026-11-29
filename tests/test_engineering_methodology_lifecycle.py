@@ -71,33 +71,34 @@ def test_foundation_methodologies_execution():
         # 1. PRD Creation
         res_prd = default_methodology_registry.execute(MethodologyId.PRD_CREATION, ctx)
         assert res_prd.success
-        assert (root / "PRD.md").is_file()
+        assert (root / "docs" / "PRD.md").is_file() or (root / "PRD.md").is_file()
         assert MethodologyId.DESIGN_SPEC in res_prd.next_recommended_phases
 
         # 2. Design Spec
         res_design = default_methodology_registry.execute(MethodologyId.DESIGN_SPEC, ctx)
         assert res_design.success
-        assert (root / "DESIGN.md").is_file()
+        assert (root / "docs" / "DESIGN.md").is_file() or (root / "DESIGN.md").is_file()
 
-        # 3. Architecture Design
+        # 3. Architecture Design & TRD
         res_arch = default_methodology_registry.execute(MethodologyId.ARCHITECTURE_DESIGN, ctx)
         assert res_arch.success
-        assert (root / "ARCHITECTURE.md").is_file()
+        assert (root / "docs" / "ARCHITECTURE.md").is_file() or (root / "ARCHITECTURE.md").is_file()
+        assert (root / "docs" / "TRD.md").is_file() or (root / "TRD.md").is_file()
 
         # 4. Database Design
         res_db = default_methodology_registry.execute(MethodologyId.DATABASE_DESIGN, ctx)
         assert res_db.success
-        assert (root / "DATABASE.md").is_file()
+        assert (root / "docs" / "DATABASE.md").is_file() or (root / "DATABASE.md").is_file()
 
         # 5. API Spec
         res_api = default_methodology_registry.execute(MethodologyId.API_SPEC, ctx)
         assert res_api.success
-        assert (root / "API.md").is_file()
+        assert (root / "docs" / "API.md").is_file() or (root / "API.md").is_file()
 
         # 6. Agents Spec
         res_agents = default_methodology_registry.execute(MethodologyId.AGENTS_SPEC, ctx)
         assert res_agents.success
-        assert (root / "AGENTS.md").is_file()
+        assert (root / "docs" / "AGENTS.md").is_file() or (root / "AGENTS.md").is_file()
 
 
 def test_development_methodologies_execution():
@@ -179,3 +180,51 @@ def test_operations_methodologies_execution():
         assert res_audit.status == "RELEASE_APPROVED"
         assert "immutable_digest" in res_audit.artifacts["audit_checklist"]
         assert len(res_audit.next_recommended_phases) == 0
+
+
+def test_archetype_sizing_and_content_customization():
+    """Verify detailed, formatted, tailored documentation generation across MINI, MOBILE, and AI archetypes."""
+    with tempfile.TemporaryDirectory() as tmpdir:
+        root = Path(tmpdir)
+
+        # 1. Test AI Archetype
+        ctx_ai = MethodologyContext(
+            project_name="Autonomous Agent Swarm",
+            workspace_root=root / "ai_proj",
+            description="Multi-agent reasoning with RAG vector search and LLM routing",
+            parameters={"app_type": "AI"},
+        )
+        res_ai = default_methodology_registry.execute(MethodologyId.PRD_CREATION, ctx_ai)
+        assert res_ai.success
+        ai_prd = (root / "ai_proj" / "docs" / "PRD.md").read_text(encoding="utf-8")
+        assert "AI & Agentic Swarm Archetype" in ai_prd
+        assert "FR-001: Multi-Modal Prompt Ingestion" in ai_prd
+        assert "Time-To-First-Token" in ai_prd
+
+        # 2. Test Mobile Archetype
+        ctx_mobile = MethodologyContext(
+            project_name="ShopMobile",
+            workspace_root=root / "mobile_proj",
+            description="Cross-platform iOS and Android mobile store",
+            parameters={"app_type": "MOBILE"},
+        )
+        res_mobile = default_methodology_registry.execute(MethodologyId.PRD_CREATION, ctx_mobile)
+        assert res_mobile.success
+        mobile_prd = (root / "mobile_proj" / "docs" / "PRD.md").read_text(encoding="utf-8")
+        assert "Mobile Application Archetype" in mobile_prd
+        assert "Biometric & Token-Based Authentication" in mobile_prd
+        assert "Frame rendering budget: 16.6ms" in mobile_prd
+
+        # 3. Test Mini Archetype
+        ctx_mini = MethodologyContext(
+            project_name="GitQuick",
+            workspace_root=root / "mini_proj",
+            description="Ultra-fast CLI git status helper utility",
+            parameters={"app_type": "MINI"},
+        )
+        res_mini = default_methodology_registry.execute(MethodologyId.PRD_CREATION, ctx_mini)
+        assert res_mini.success
+        mini_prd = (root / "mini_proj" / "docs" / "PRD.md").read_text(encoding="utf-8")
+        assert "Mini / Utility Archetype" in mini_prd
+        assert "Execution latency < 50ms" in mini_prd
+

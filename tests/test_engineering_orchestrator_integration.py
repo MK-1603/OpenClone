@@ -78,7 +78,7 @@ def test_orchestrator_execute_single_methodology_with_cross_verification():
         )
 
         assert result.success
-        assert (root / "PRD.md").is_file()
+        assert (root / "docs" / "PRD.md").is_file() or (root / "PRD.md").is_file()
         assert any("Cross-verified by lead-architecture" in ev for ev in result.evidence)
 
 
@@ -109,7 +109,7 @@ def test_orchestrator_execute_methodology_pipeline():
         assert report["phases_executed_count"] == 6
         assert len(report["executed_phases"]) == 6
 
-        # Check all canonical documentation files were generated
-        expected_files = ["PRD.md", "DESIGN.md", "ARCHITECTURE.md", "DATABASE.md", "API.md", "AGENTS.md"]
+        # Check all canonical documentation files were generated in docs/ (or root)
+        expected_files = ["PRD.md", "TRD.md", "DESIGN.md", "ARCHITECTURE.md", "DATABASE.md", "API.md", "AGENTS.md"]
         for fname in expected_files:
-            assert (root / fname).is_file()
+            assert (root / "docs" / fname).is_file() or (root / fname).is_file()

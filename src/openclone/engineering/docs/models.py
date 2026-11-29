@@ -8,8 +8,9 @@ from typing import Any, Dict, List, Optional
 
 
 class CanonicalDocType(str, Enum):
-    """The 6 canonical architectural documents in OpenClone."""
+    """The canonical architectural documents in OpenClone."""
     PRD = "PRD.md"
+    TRD = "TRD.md"
     DESIGN = "DESIGN.md"
     ARCHITECTURE = "ARCHITECTURE.md"
     DATABASE = "DATABASE.md"

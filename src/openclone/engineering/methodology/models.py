@@ -16,6 +16,14 @@ class MethodologyCategory(str, Enum):
     OPERATIONS = "OPERATIONS"
 
 
+class ApplicationArchetype(str, Enum):
+    """Application sizing and domain typology."""
+    MINI = "MINI"          # Lightweight tool, CLI, micro-service, MVP
+    BIG = "BIG"            # Full-scale enterprise SaaS, distributed cloud platform
+    MOBILE = "MOBILE"      # iOS, Android, Flutter, React Native, mobile UX
+    AI = "AI"              # AI-native, agent swarms, LLM pipelines, RAG
+
+
 class MethodologyId(str, Enum):
     """The 20 canonical software engineering methodologies."""
     # A. Product & Design Foundation
@@ -127,3 +135,46 @@ class BaseMethodology(ABC):
     def execute(self, context: MethodologyContext) -> MethodologyResult:
         """Execute the methodology logic against the provided project context."""
         pass
+
+
+def infer_archetype(context: MethodologyContext) -> ApplicationArchetype:
+    """Infer application sizing and domain archetype from context parameters, project name, or description."""
+    explicit = context.parameters.get("app_type") or context.parameters.get("archetype")
+    if explicit:
+        try:
+            return ApplicationArchetype(str(explicit).upper())
+        except ValueError:
+            pass
+
+    text = f"{context.project_name} {context.description}".lower()
+    if any(k in text for k in ["ai", "agent", "llm", "rag", "gpt", "model", "prompt", "swarm", "neural"]):
+        return ApplicationArchetype.AI
+    if any(k in text for k in ["mobile", "ios", "android", "flutter", "react native", "react-native", "phone", "tablet"]):
+        return ApplicationArchetype.MOBILE
+    if any(k in text for k in ["mini", "micro", "cli", "script", "tool", "utility", "mvp", "starter", "simple"]):
+        return ApplicationArchetype.MINI
+    return ApplicationArchetype.BIG
+
+
+def resolve_canonical_doc_path(context: MethodologyContext, filename: str) -> Path:
+    """Resolve destination path for a canonical document, prioritizing docs/ folder while preventing duplicates."""
+    # 1. Explicit override in existing_documents
+    if filename in context.existing_documents:
+        return context.existing_documents[filename]
+
+    # 2. If existing file exists in docs/ or root, reuse it (prevents duplicates)
+    docs_file = context.workspace_root / "docs" / filename
+    root_file = context.workspace_root / filename
+    if docs_file.is_file():
+        return docs_file
+    if root_file.is_file():
+        return root_file
+
+    # 3. If explicit doc_location is 'root', write to root
+    if context.parameters.get("doc_location") == "root":
+        return root_file
+
+    # 4. Standard OpenClone EIS location: docs/ folder
+    docs_dir = context.workspace_root / "docs"
+    docs_dir.mkdir(parents=True, exist_ok=True)
+    return docs_file

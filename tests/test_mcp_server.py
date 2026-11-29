@@ -152,7 +152,7 @@ class MCPServerTests(unittest.TestCase):
             result = json.loads(resp["result"]["content"][0]["text"])
             self.assertTrue(result["success"])
             self.assertEqual(result["methodology_id"], "PRD_CREATION")
-            self.assertTrue((Path(tmpdir) / "PRD.md").is_file())
+            self.assertTrue((Path(tmpdir) / "docs" / "PRD.md").is_file() or (Path(tmpdir) / "PRD.md").is_file())
 
     def test_eis_sync_documentation_tool(self):
         import tempfile

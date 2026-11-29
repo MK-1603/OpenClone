@@ -1,0 +1,316 @@
+"""Granular UI/UX Visual Engineering & Token System.
+
+Implements exact mathematical color intelligence (HEX, RGB, HSL, OKLCH, WCAG contrast),
+systematic typography scales, 22-step spacing scale, dimension matrix,
+border/radius specifications, elevation shadows, and interaction states.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Any, Dict, List, Optional, Tuple
+
+
+# ==============================================================================
+# 1. COLOR ENGINEERING (HEX, RGB, HSL, OKLCH, Contrast & Semantic Tokens)
+# ==============================================================================
+
+class ColorScaleStep(str, Enum):
+    STEP_50 = "50"
+    STEP_100 = "100"
+    STEP_200 = "200"
+    STEP_300 = "300"
+    STEP_400 = "400"
+    STEP_500 = "500"
+    STEP_600 = "600"
+    STEP_700 = "700"
+    STEP_800 = "800"
+    STEP_900 = "900"
+    STEP_950 = "950"
+
+
+@dataclass
+class OKLCHColor:
+    """OKLCH perceptual color space coordinates (L: 0-1, C: 0-0.4, H: 0-360)."""
+    lightness: float
+    chroma: float
+    hue: float
+
+    def to_css(self) -> str:
+        return f"oklch({self.lightness:.3f} {self.chroma:.3f} {self.hue:.1f})"
+
+
+@dataclass
+class ColorToken:
+    """Complete multi-representation color token."""
+    name: str
+    hex_code: str
+    rgb: Tuple[int, int, int]
+    hsl: Tuple[float, float, float]
+    oklch: OKLCHColor
+    role: str
+    relative_luminance: float
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "name": self.name,
+            "hex": self.hex_code,
+            "rgb": f"rgb({self.rgb[0]}, {self.rgb[1]}, {self.rgb[2]})",
+            "hsl": f"hsl({self.hsl[0]:.1f}, {self.hsl[1]:.1f}%, {self.hsl[2]:.1f}%)",
+            "oklch": self.oklch.to_css(),
+            "role": self.role,
+            "luminance": round(self.relative_luminance, 4),
+        }
+
+
+class ColorEngine:
+    """Mathematical color conversions, OKLCH approximations, and WCAG 2.2 contrast evaluation."""
+
+    @staticmethod
+    def hex_to_rgb(hex_code: str) -> Tuple[int, int, int]:
+        clean = hex_code.lstrip("#").strip()
+        if len(clean) == 3:
+            clean = "".join([c * 2 for c in clean])
+        if len(clean) != 6:
+            raise ValueError(f"Invalid hex code: '{hex_code}'")
+        return int(clean[0:2], 16), int(clean[2:4], 16), int(clean[4:6], 16)
+
+    @staticmethod
+    def rgb_to_hex(r: int, g: int, b: int) -> str:
+        r = max(0, min(255, int(r)))
+        g = max(0, min(255, int(g)))
+        b = max(0, min(255, int(b)))
+        return f"#{r:02X}{g:02X}{b:02X}"
+
+    @classmethod
+    def rgb_to_hsl(cls, r: int, g: int, b: int) -> Tuple[float, float, float]:
+        r_norm, g_norm, b_norm = r / 255.0, g / 255.0, b / 255.0
+        c_max = max(r_norm, g_norm, b_norm)
+        c_min = min(r_norm, g_norm, b_norm)
+        delta = c_max - c_min
+
+        l = (c_max + c_min) / 2.0
+
+        if delta == 0:
+            h = 0.0
+            s = 0.0
+        else:
+            s = delta / (1.0 - abs(2.0 * l - 1.0))
+            if c_max == r_norm:
+                h = 60.0 * (((g_norm - b_norm) / delta) % 6.0)
+            elif c_max == g_norm:
+                h = 60.0 * (((b_norm - r_norm) / delta) + 2.0)
+            else:
+                h = 60.0 * (((r_norm - g_norm) / delta) + 4.0)
+
+        return round(h, 1), round(s * 100.0, 1), round(l * 100.0, 1)
+
+    @classmethod
+    def relative_luminance(cls, r: int, g: int, b: int) -> float:
+        """WCAG standard relative luminance."""
+        def channel_lum(val: int) -> float:
+            c = val / 255.0
+            return c / 12.92 if c <= 0.03928 else math.pow((c + 0.055) / 1.055, 2.4)
+
+        return 0.2126 * channel_lum(r) + 0.7152 * channel_lum(g) + 0.0722 * channel_lum(b)
+
+    @classmethod
+    def rgb_to_oklch(cls, r: int, g: int, b: int) -> OKLCHColor:
+        """Calculate OKLCH color coordinates from sRGB via linear RGB and LMS color matrices."""
+        # Step 1: sRGB to linear sRGB
+        def to_linear(c: float) -> float:
+            return c / 12.92 if c <= 0.04045 else math.pow((c + 0.055) / 1.055, 2.4)
+
+        lr, lg, lb = to_linear(r / 255.0), to_linear(g / 255.0), to_linear(b / 255.0)
+
+        # Step 2: Linear sRGB to approximate LMS coordinates
+        l_ = math.pow(max(0.0, 0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb), 1.0 / 3.0)
+        m_ = math.pow(max(0.0, 0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb), 1.0 / 3.0)
+        s_ = math.pow(max(0.0, 0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb), 1.0 / 3.0)
+
+        # Step 3: Oklab L, a, b coordinates
+        L = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_
+        a = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_
+        b_coord = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_
+
+        # Step 4: Polar coordinates Chroma and Hue
+        C = math.sqrt(a * a + b_coord * b_coord)
+        H = (math.atan2(b_coord, a) * 180.0 / math.pi) % 360.0
+
+        return OKLCHColor(lightness=round(L, 3), chroma=round(C, 3), hue=round(H, 1))
+
+    @classmethod
+    def calculate_contrast(cls, hex1: str, hex2: str) -> float:
+        """Compute WCAG 2.1 contrast ratio between two hex colors."""
+        lum1 = cls.relative_luminance(*cls.hex_to_rgb(hex1))
+        lum2 = cls.relative_luminance(*cls.hex_to_rgb(hex2))
+        lighter, darker = max(lum1, lum2), min(lum1, lum2)
+        return round((lighter + 0.05) / (darker + 0.05), 2)
+
+    @classmethod
+    def create_color_token(cls, name: str, hex_code: str, role: str) -> ColorToken:
+        rgb = cls.hex_to_rgb(hex_code)
+        hsl = cls.rgb_to_hsl(*rgb)
+        oklch = cls.rgb_to_oklch(*rgb)
+        lum = cls.relative_luminance(*rgb)
+        return ColorToken(name=name, hex_code=hex_code, rgb=rgb, hsl=hsl, oklch=oklch, role=role, relative_luminance=lum)
+
+
+# ==============================================================================
+# 2. TYPOGRAPHY SCALES & TOKENS
+# ==============================================================================
+
+@dataclass
+class TypographyToken:
+    name: str
+    font_size_px: int
+    font_size_rem: float
+    line_height_px: int
+    line_height_ratio: float
+    font_weight: int
+    letter_spacing_em: float
+    text_transform: str = "none"
+    role: str = ""
+
+    def to_css(self) -> str:
+        return (
+            f"font-size: {self.font_size_rem:.3f}rem; "
+            f"line-height: {self.line_height_px}px; "
+            f"font-weight: {self.font_weight}; "
+            f"letter-spacing: {self.letter_spacing_em:.3f}em;"
+        )
+
+
+CANONICAL_TYPOGRAPHY_SCALE: Dict[str, TypographyToken] = {
+    "display-xl": TypographyToken("display-xl", 48, 3.0, 56, 1.167, 700, -0.03, role="Hero headline on desktop"),
+    "display-lg": TypographyToken("display-lg", 40, 2.5, 48, 1.200, 700, -0.025, role="Primary page hero"),
+    "display-md": TypographyToken("display-md", 36, 2.25, 44, 1.222, 700, -0.025, role="Prominent section title"),
+    "heading-h1": TypographyToken("heading-h1", 32, 2.0, 40, 1.250, 600, -0.02, role="H1 Page Heading"),
+    "heading-h2": TypographyToken("heading-h2", 24, 1.5, 32, 1.333, 600, -0.02, role="H2 Section Heading"),
+    "heading-h3": TypographyToken("heading-h3", 20, 1.25, 28, 1.400, 600, -0.015, role="H3 Subsection Heading"),
+    "heading-h4": TypographyToken("heading-h4", 18, 1.125, 26, 1.444, 600, -0.01, role="H4 Card Heading"),
+    "heading-h5": TypographyToken("heading-h5", 16, 1.0, 24, 1.500, 600, -0.005, role="H5 Subsection / Modal Title"),
+    "heading-h6": TypographyToken("heading-h6", 14, 0.875, 20, 1.429, 600, 0.0, role="H6 Small Heading / Overline"),
+    "body-xl": TypographyToken("body-xl", 18, 1.125, 28, 1.556, 400, -0.005, role="Lead body text / Subheading"),
+    "body-lg": TypographyToken("body-lg", 16, 1.0, 24, 1.500, 400, 0.0, role="Featured reading body copy"),
+    "body-md": TypographyToken("body-md", 14, 0.875, 20, 1.429, 400, 0.0, role="Standard application body text"),
+    "body-sm": TypographyToken("body-sm", 12, 0.75, 16, 1.333, 400, 0.005, role="Secondary body text"),
+    "caption": TypographyToken("caption", 11, 0.6875, 14, 1.273, 500, 0.01, role="Form hints, timestamps, footer copy"),
+    "overline": TypographyToken("overline", 11, 0.6875, 14, 1.273, 600, 0.05, text_transform="uppercase", role="Category pill / Section kicker"),
+    "label": TypographyToken("label", 13, 0.8125, 18, 1.385, 500, 0.0, role="Input form labels & table headers"),
+    "helper-text": TypographyToken("helper-text", 12, 0.75, 16, 1.333, 400, 0.0, role="Form field validation helper"),
+    "code-text": TypographyToken("code-text", 13, 0.8125, 18, 1.385, 400, 0.0, role="Monospaced code & tabular numerics"),
+}
+
+
+# ==============================================================================
+# 3. SPACING SCALE (22 Granular Steps)
+# ==============================================================================
+
+CANONICAL_SPACING_SCALE: Dict[int, str] = {
+    0: "0px",
+    1: "1px",
+    2: "2px",
+    4: "4px",
+    6: "6px",
+    8: "8px",
+    10: "10px",
+    12: "12px",
+    14: "14px",
+    16: "16px",
+    20: "20px",
+    24: "24px",
+    28: "28px",
+    32: "32px",
+    40: "40px",
+    48: "48px",
+    56: "56px",
+    64: "64px",
+    72: "72px",
+    80: "80px",
+    96: "96px",
+    128: "128px",
+}
+
+
+# ==============================================================================
+# 4. DIMENSION ENGINEERING (Exact Heights, Widths, Boundaries)
+# ==============================================================================
+
+@dataclass
+class ComponentDimensionSpec:
+    name: str
+    height: str
+    padding_x: str
+    padding_y: str
+    font_size: str
+    icon_size: str
+    border_radius: str
+
+
+BUTTON_DIMENSIONS: Dict[str, ComponentDimensionSpec] = {
+    "sm": ComponentDimensionSpec("button-sm", "28px", "10px", "4px", "12px", "14px", "6px"),
+    "md": ComponentDimensionSpec("button-md", "36px", "14px", "6px", "14px", "16px", "8px"),
+    "lg": ComponentDimensionSpec("button-lg", "44px", "18px", "8px", "16px", "18px", "8px"),
+    "xl": ComponentDimensionSpec("button-xl", "52px", "24px", "12px", "18px", "20px", "10px"),
+}
+
+INPUT_DIMENSIONS: Dict[str, ComponentDimensionSpec] = {
+    "sm": ComponentDimensionSpec("input-sm", "28px", "8px", "4px", "12px", "14px", "6px"),
+    "md": ComponentDimensionSpec("input-md", "36px", "12px", "6px", "14px", "16px", "8px"),
+    "lg": ComponentDimensionSpec("input-lg", "44px", "16px", "8px", "16px", "18px", "8px"),
+}
+
+CONTAINER_MAX_WIDTHS: Dict[str, str] = {
+    "compact": "448px",      # Form dialogs, login cards
+    "standard": "896px",     # Document reading, articles
+    "dashboard": "1280px",   # Standard SaaS application grid
+    "fluid-wide": "1536px",  # Full analytical dashboards
+}
+
+
+# ==============================================================================
+# 5. BORDERS, RADII, AND ELEVATION SHADOWS
+# ==============================================================================
+
+BORDER_RADII: Dict[str, str] = {
+    "none": "0px",
+    "xs": "4px",
+    "sm": "6px",
+    "md": "8px",
+    "lg": "12px",
+    "xl": "16px",
+    "2xl": "24px",
+    "full": "9999px",
+}
+
+ELEVATION_SHADOWS: Dict[int, str] = {
+    0: "none",
+    1: "0 1px 2px 0 rgba(0, 0, 0, 0.4)",
+    2: "0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.5)",
+    3: "0 10px 15px -3px rgba(0, 0, 0, 0.6), 0 4px 6px -4px rgba(0, 0, 0, 0.6)",
+    4: "0 20px 25px -5px rgba(0, 0, 0, 0.7), 0 8px 10px -6px rgba(0, 0, 0, 0.7)",
+    5: "0 25px 50px -12px rgba(0, 0, 0, 0.85)",
+}
+
+SPECULAR_TOP_LIGHT: str = "inset 0 1px 0 0 rgba(255, 255, 255, 0.06)"
+
+
+# ==============================================================================
+# 6. INTERACTION STATES MATRIX
+# ==============================================================================
+
+class InteractionState(str, Enum):
+    DEFAULT = "default"
+    HOVER = "hover"
+    FOCUS = "focus"
+    ACTIVE = "active"
+    PRESSED = "pressed"
+    SELECTED = "selected"
+    DISABLED = "disabled"
+    LOADING = "loading"
+    SUCCESS = "success"
+    ERROR = "error"
+    EMPTY = "empty"

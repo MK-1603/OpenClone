@@ -49,9 +49,10 @@ OpenClone bridges this gap by embedding **Taste Skill v2.6.0** (`skills/taste-sk
 ## Navigation & Core Guides
 
 1. [`TASTE-SKILL-GUIDE.md`](file:///TASTE-SKILL-GUIDE.md) — Step-by-step developer and agent guide to executing Taste Skill commands, pre-build gates, and browser verification inside OpenClone.
-2. [`USER-CHOICE-DESIGN-PATTERNS.md`](file:///USER-CHOICE-DESIGN-PATTERNS.md) — Comprehensive technical reference for user-chosen styles (Glassmorphism, Neumorphism/UI Morphism, Swiss Minimalism, Brutalism). Details how Taste Skill evaluates them (REQUIRED/JUSTIFIED vs UNNECESSARY) and exact CSS token implementations.
-3. [`ANTI-AI-SLOP-STANDARDS.md`](file:///ANTI-AI-SLOP-STANDARDS.md) — The OpenClone Anti-AI-Slop Manifesto. Detailed comparative breakdown of generic AI tropes vs human-crafted UI engineering.
-4. [`HUMAN-CRAFTED-DESIGN-SYSTEM.md`](HUMAN-CRAFTED-DESIGN-SYSTEM.md) — Canonical design tokens, typography scales, elevation systems, surface hierarchies, and micro-interaction timing curves.
+2. [`60FPS-AND-21DEV-UIUX-STANDARDS.md`](file:///../../docs/reference/guidance/60fps-and-21dev-uiux-standards.md) — Canonical standard for 60fps fluid spring physics, tactile buttons, 21.dev obsidian layering, and command palettes.
+3. [`USER-CHOICE-DESIGN-PATTERNS.md`](file:///USER-CHOICE-DESIGN-PATTERNS.md) — Comprehensive technical reference for user-chosen styles (Glassmorphism, Neumorphism/UI Morphism, Swiss Minimalism, Brutalism). Details how Taste Skill evaluates them (REQUIRED/JUSTIFIED vs UNNECESSARY) and exact CSS token implementations.
+4. [`ANTI-AI-SLOP-STANDARDS.md`](file:///ANTI-AI-SLOP-STANDARDS.md) — The OpenClone Anti-AI-Slop Manifesto. Detailed comparative breakdown of generic AI tropes vs human-crafted UI engineering.
+5. [`HUMAN-CRAFTED-DESIGN-SYSTEM.md`](HUMAN-CRAFTED-DESIGN-SYSTEM.md) — Canonical design tokens, typography scales, elevation systems, surface hierarchies, and micro-interaction timing curves.
 5. [`LOGO-ENGINEERING-AND-BRAND-IDENTITY.md`](LOGO-ENGINEERING-AND-BRAND-IDENTITY.md) — Complete specification of the Logo Engineering & Brand Identity System (LEBIS), the 10 specialized engines, vector SVG generation, and automated QA gating.
 6. [`MANDATORY-RESPONSIVE-UI-ENGINEERING-STANDARD.md`](MANDATORY-RESPONSIVE-UI-ENGINEERING-STANDARD.md) — Mandatory mobile-first responsive engineering standard, 6-tier breakpoint matrix, touch-target gating (44px), and completion verification.
 7. [`../../skills/ux-pro/SKILL.md`](../../skills/ux-pro/SKILL.md) — UX Pro Specialist Skill: User research, product UX, information architecture, primary user journeys, and usability inspection.

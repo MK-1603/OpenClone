@@ -14,6 +14,7 @@ logger = logging.getLogger("openclone.engineering.docs.validator")
 # Default schema mapping relative to repository root
 SCHEMA_MAPPINGS = {
     CanonicalDocType.PRD: "framework/schemas/prd.schema.json",
+    CanonicalDocType.TRD: "framework/schemas/architecture.schema.json",
     CanonicalDocType.DESIGN: "framework/schemas/design.schema.json",
     CanonicalDocType.ARCHITECTURE: "framework/schemas/architecture.schema.json",
     CanonicalDocType.DATABASE: "framework/schemas/database.schema.json",
@@ -27,6 +28,12 @@ REQUIRED_HEADINGS = {
         r"##\s+(?:2\.\s+)?User\s+Personas",
         r"##\s+(?:3\.\s+)?Functional\s+Requirements",
         r"##\s+(?:4\.\s+)?Non-Functional\s+Requirements",
+    ],
+    CanonicalDocType.TRD: [
+        r"##\s+(?:1\.\s+)?(?:Technical\s+Overview|Architecture\s+Pattern|System\s+Topology)",
+        r"##\s+(?:2\.\s+)?Tech\s+Stack",
+        r"##\s+(?:3\.\s+)?(?:C4\s+(?:Model|Diagrams)|System\s+Components|Architecture)",
+        r"##\s+(?:4\.\s+)?(?:Boundaries|Modular\s+Decomposition|Technical\s+Requirements)",
     ],
     CanonicalDocType.DESIGN: [
         r"##\s+(?:1\.\s+)?Design\s+Tokens",
@@ -99,10 +106,10 @@ class CanonicalDocumentValidator:
         # 2. Extract domain-specific metadata & checks
         if inferred_type == CanonicalDocType.PRD:
             metadata = self._extract_prd_metadata(content, errors, warnings)
+        elif inferred_type in (CanonicalDocType.ARCHITECTURE, CanonicalDocType.TRD):
+            metadata = self._extract_architecture_metadata(content, errors, warnings)
         elif inferred_type == CanonicalDocType.DESIGN:
             metadata = self._extract_design_metadata(content, errors, warnings)
-        elif inferred_type == CanonicalDocType.ARCHITECTURE:
-            metadata = self._extract_architecture_metadata(content, errors, warnings)
         elif inferred_type == CanonicalDocType.DATABASE:
             metadata = self._extract_database_metadata(content, errors, warnings)
         elif inferred_type == CanonicalDocType.API:
@@ -120,12 +127,16 @@ class CanonicalDocumentValidator:
         )
 
     def validate_workspace_canonical_documents(self, custom_locations: Optional[Dict[CanonicalDocType, Path]] = None) -> Dict[str, DocValidationResult]:
-        """Validate all 6 canonical documents for a project (at root or custom paths)."""
+        """Validate all canonical documents for a project (prioritizing docs/ folder, fallback to root)."""
         results: Dict[str, DocValidationResult] = {}
         locations = custom_locations or {}
 
         for doc_type in CanonicalDocType:
-            path = locations.get(doc_type, self.workspace_root / doc_type.value)
+            path = locations.get(doc_type)
+            if not path:
+                docs_file = self.workspace_root / "docs" / doc_type.value
+                root_file = self.workspace_root / doc_type.value
+                path = docs_file if docs_file.is_file() else (root_file if root_file.is_file() else docs_file)
             results[doc_type.value] = self.validate_file(path, doc_type=doc_type)
 
         return results
@@ -136,6 +147,8 @@ class CanonicalDocumentValidator:
 
     def _infer_doc_type(self, filename: str) -> Optional[CanonicalDocType]:
         name_lower = filename.lower()
+        if "trd" in name_lower or "technical_requirements" in name_lower:
+            return CanonicalDocType.TRD
         if "prd" in name_lower or "requirements" in name_lower:
             return CanonicalDocType.PRD
         if "design" in name_lower or "ui" in name_lower:
