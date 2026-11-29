@@ -14,5 +14,6 @@
     "skills/ui-ux-engineering",
     "skills/secure-engineering",
     "skills/testing-verification"
-  ]
+  ],
+  "mcpServers": "./.mcp.json"
 }

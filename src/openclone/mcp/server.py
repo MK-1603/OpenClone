@@ -23,17 +23,9 @@ ROOT = Path(__file__).resolve().parents[3]
 SERVER_NAME = "openclone-mcp-server"
 SERVER_VERSION = "2.0.0"
 
-REDACTIONS = [
-    (re.compile(r"(?i)\b(api[_-]?key|secret[_-]?key|secret|token|passw(?:or)?d)\b(\s*[=:]\s*)([^\s'\"]+)"), r"\1\2[REDACTED]"),
-    (re.compile(r"AKIA[0-9A-Z]{16}"), "[REDACTED-AWS-KEY]"),
-    (re.compile(r"ghp_[A-Za-z0-9]{36}"), "[REDACTED-GITHUB-TOKEN]"),
-]
-
-def redact(text: str) -> str:
-    """Redact sensitive keys and secrets from text."""
-    for pattern, replacement in REDACTIONS:
-        text = pattern.sub(replacement, text)
-    return text
+from openclone.core.errors import OpenCloneError
+from openclone.logging.context import get_correlation_id, root_execution_context
+from openclone.logging.redaction import REDACTIONS, redact
 
 def safe_relative_path(target: Path, base: Path = ROOT) -> bool:
     """Ensure path does not escape repository root."""
@@ -990,6 +982,11 @@ class OpenCloneMCPServer:
     def handle_request(self, req: Dict[str, Any]) -> Dict[str, Any]:
         """Handle a single JSON-RPC 2.0 request."""
         req_id = req.get("id")
+        with root_execution_context(mcp_request_id=str(req_id) if req_id is not None else None):
+            return self._handle_request_internal(req)
+
+    def _handle_request_internal(self, req: Dict[str, Any]) -> Dict[str, Any]:
+        req_id = req.get("id")
         method = req.get("method")
         params = req.get("params", {})
 
@@ -1231,19 +1228,38 @@ class OpenCloneMCPServer:
                 return {
                     "jsonrpc": "2.0",
                     "id": req_id,
-                    "error": {"code": -32601, "message": str(e)},
+                    "error": {"code": -32601, "message": redact(str(e))},
                 }
             except ValueError as e:
                 return {
                     "jsonrpc": "2.0",
                     "id": req_id,
-                    "error": {"code": -32602, "message": str(e)},
+                    "error": {"code": -32602, "message": redact(str(e))},
+                }
+            except OpenCloneError as e:
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": f"Error: {e.safe_message}",
+                            }
+                        ],
+                        "isError": True,
+                        "_meta": {"error": e.to_public_dict()},
+                    },
                 }
             except Exception as e:
                 return {
                     "jsonrpc": "2.0",
                     "id": req_id,
-                    "error": {"code": -32603, "message": f"Internal execution error: {str(e)}"},
+                    "error": {
+                        "code": -32603,
+                        "message": f"Internal execution error: {redact(str(e))}",
+                        "data": {"correlation_id": get_correlation_id()},
+                    },
                 }
 
         # Notifications (ping, etc.)

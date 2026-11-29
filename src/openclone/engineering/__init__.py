@@ -39,6 +39,16 @@ from src.openclone.engineering.technologies import (
     TechnologyCategory,
     TechnologyCatalogRegistry,
 )
+from src.openclone.engineering.docs import (
+    CanonicalDocType,
+    DocValidationResult,
+    DriftReport,
+    DriftSeverity,
+    RequirementTrace,
+    CanonicalDocumentValidator,
+    RequirementTracer,
+    DocumentationSynchronizer,
+)
 
 __all__ = [
     "MasterSector",
@@ -64,4 +74,12 @@ __all__ = [
     "TechnologyItem",
     "TechnologyCategory",
     "TechnologyCatalogRegistry",
+    "CanonicalDocType",
+    "DocValidationResult",
+    "DriftReport",
+    "DriftSeverity",
+    "RequirementTrace",
+    "CanonicalDocumentValidator",
+    "RequirementTracer",
+    "DocumentationSynchronizer",
 ]

@@ -67,10 +67,5 @@
     "Run the 22-phase engineering checklist and report evidence-backed status.",
     "Coordinate specialist agents to implement, test, and independently verify this task."
   ],
-  "mcpServers": {
-    "openclone": {
-      "command": "python",
-      "args": ["-m", "src.openclone.mcp.server"]
-    }
-  }
+  "mcpServers": "./.mcp.json"
 }

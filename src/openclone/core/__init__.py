@@ -8,6 +8,15 @@ from src.openclone.core.system import OpenCloneCore, SystemState, SystemEvent, E
 from src.openclone.core.modules import ModuleManager, ModuleMetadata, ModuleState
 from src.openclone.core.capabilities import UnifiedCapabilityRegistry, CoreCapability
 from src.openclone.core.dependencies import DependencyGraphAnalyzer, DependencyNode, DependencyType
+from src.openclone.core.errors import (
+    OpenCloneError,
+    OpenCloneRuntimeError,
+    OpenCloneSecurityError,
+    OpenCloneValidationError,
+    OpenCloneProviderError,
+    ErrorCategory,
+    ErrorCode,
+)
 
 __all__ = [
     "OpenCloneCore",
@@ -22,4 +31,11 @@ __all__ = [
     "DependencyGraphAnalyzer",
     "DependencyNode",
     "DependencyType",
+    "OpenCloneError",
+    "OpenCloneRuntimeError",
+    "OpenCloneSecurityError",
+    "OpenCloneValidationError",
+    "OpenCloneProviderError",
+    "ErrorCategory",
+    "ErrorCode",
 ]

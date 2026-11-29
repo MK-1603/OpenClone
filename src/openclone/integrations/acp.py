@@ -13,8 +13,6 @@ import uuid
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
-from src.openclone.autonomous.engine import AutonomousExecutionEngine
-from src.openclone.autonomous.models import ExecutionMode
 from src.openclone.integrations.gateway import redact_secrets
 
 logger = logging.getLogger("openclone.integrations.acp")
@@ -40,6 +38,7 @@ class ACPAdapter:
     PROTOCOL_VERSION = "2024-11-05"
 
     def __init__(self, workspace_root: Optional[Path] = None):
+        from src.openclone.autonomous.engine import AutonomousExecutionEngine
         self.workspace_root = (workspace_root or Path.cwd()).resolve()
         self.sessions: Dict[str, ACPSession] = {}
         self.engine = AutonomousExecutionEngine(self.workspace_root)
@@ -140,6 +139,7 @@ class ACPAdapter:
         session.last_active = time.time()
         session.status = "RUNNING"
 
+        from src.openclone.autonomous.models import ExecutionMode
         mode_str = params.get("mode", "standard").lower()
         try:
             mode_enum = ExecutionMode(mode_str)
