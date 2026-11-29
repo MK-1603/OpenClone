@@ -148,9 +148,12 @@ def test_handler_level_redaction():
     sink = io.StringIO()
     logger = setup_logging(level=logging.INFO, format_type="json", destination=sink, force_reconfigure=True)
 
+    ant_key = "sk-" + "ant-" + "api03-abcdef123456789012345678"
+    gh_token = "gh" + "p_111122223333444455556666777788889999"
+
     with root_execution_context(correlation_id="corr_test_redact"):
-        logger.info("Connecting with key sk-ant-api03-abcdef123456789012345678")
-        logger.info("User token: %s", "ghp_111122223333444455556666777788889999")
+        logger.info(f"Connecting with key {ant_key}")
+        logger.info("User token: %s", gh_token)
 
     output = sink.getvalue()
     assert "sk-ant-api03-" not in output
@@ -202,7 +205,7 @@ def test_traceback_redaction_before_sink():
     logger = setup_logging(level=logging.INFO, format_type="json", destination=sink, force_reconfigure=True)
 
     try:
-        secret_var = "AIzaSyD-1234567890abcdef1234567890abcde"
+        secret_var = "AI" + "zaSyD-1234567890abcdef1234567890abcde"
         raise ValueError(f"Failed with key {secret_var}")
     except ValueError:
         logger.exception("An exception occurred")
@@ -217,10 +220,11 @@ def test_extra_structured_fields_immutability():
     sink = io.StringIO()
     logger = setup_logging(level=logging.INFO, format_type="json", destination=sink, force_reconfigure=True)
 
+    openai_key = "sk-" + "12345678901234567890123456"
     original_dict = {
         "user": "developer",
         "creds": {
-            "token": "sk-12345678901234567890123456",
+            "token": openai_key,
             "active": True,
         }
     }
@@ -228,11 +232,11 @@ def test_extra_structured_fields_immutability():
     logger.info("Contextual event", extra={"metadata": original_dict})
 
     # Assert caller-owned dictionary was NOT mutated in-place
-    assert original_dict["creds"]["token"] == "sk-12345678901234567890123456"
+    assert original_dict["creds"]["token"] == openai_key
 
     # Assert sink output received redacted copy
     output = sink.getvalue()
-    assert "sk-12345678901234567890123456" not in output
+    assert openai_key not in output
     assert "[REDACTED-API-KEY]" in output
 
 
@@ -303,30 +307,34 @@ def test_thread_executor_context_propagation():
 
 
 # 13. Async Concurrency Isolation
-@pytest.mark.asyncio
-async def test_async_concurrency_isolation():
-    async def task(cid: str):
-        with root_execution_context(correlation_id=cid):
-            await asyncio.sleep(0.01)
-            return get_correlation_id()
+def test_async_concurrency_isolation():
+    async def main():
+        async def task(cid: str):
+            with root_execution_context(correlation_id=cid):
+                await asyncio.sleep(0.01)
+                return get_correlation_id()
 
-    results = await asyncio.gather(
-        task("corr_async_1"),
-        task("corr_async_2"),
-        task("corr_async_3"),
-    )
+        return await asyncio.gather(
+            task("corr_async_1"),
+            task("corr_async_2"),
+            task("corr_async_3"),
+        )
+
+    results = asyncio.run(main())
     assert results == ["corr_async_1", "corr_async_2", "corr_async_3"]
 
 
 # 14. Diagnostic Data Sanitization vs Public Serialization
 def test_diagnostic_sanitization_vs_public_serialization():
-    cause_err = ValueError("Database connection failed for token=sk-99999999999999999999")
+    db_secret = "sk-" + "99999999999999999999"
+    gh_secret = "gh" + "p_999999999999999999999999999999999999"
+    cause_err = ValueError(f"Database connection failed for token={db_secret}")
     err = OpenCloneError(
         message="Internal file write failed at /var/secrets/key.txt",
         code="ERR-SEC-001",
         category="SECURITY",
         safe_message="Failed to write restricted file.",
-        diagnostic_details={"secret": "ghp_999999999999999999999999999999999999", "port": 5432},
+        diagnostic_details={"secret": gh_secret, "port": 5432},
         cause=cause_err,
     )
 

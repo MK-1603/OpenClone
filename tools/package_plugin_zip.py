@@ -211,14 +211,51 @@ def build_plugin_bundle():
             "Assemble a specialist engineering team with topological handoff dependencies.",
             "Run automated verification gate and check audit ledger integrity."
         ],
+        "mcpServers": "./.mcp.json"
+    }
+    (BUILD_DIR / "plugin.json").write_text(json.dumps(plugin_manifest, indent=2), encoding="utf-8")
+
+    # .mcp.json configuration
+    mcp_config = {
         "mcpServers": {
             "openclone": {
                 "command": "python",
-                "args": ["-m", "src.openclone.mcp.server"]
+                "args": ["-m", "src.openclone.mcp.server"],
+                "env": {}
             }
         }
     }
-    (BUILD_DIR / "plugin.json").write_text(json.dumps(plugin_manifest, indent=2), encoding="utf-8")
+    (BUILD_DIR / ".mcp.json").write_text(json.dumps(mcp_config, indent=2), encoding="utf-8")
+
+    # Codex, Agent, and Claude manifests
+    codex_manifest = {
+        "id": "openclone-universal-engineering-suite",
+        "name": "openclone-engineering",
+        "version": "2.0.0",
+        "description": "Enterprise-grade autonomous AI software engineering framework, multi-agent workforce, and architecture governance for OpenAI Codex and ChatGPT.",
+        "author": "OpenClone Architecture Group",
+        "homepage": "https://github.com/MK-1603/OpenClone",
+        "repository": "https://github.com/MK-1603/OpenClone",
+        "license": "MIT",
+        "skills": [
+            "./skills/taste-skill",
+            "./skills/universal-project-intelligence",
+            "./skills/product-discovery",
+            "./skills/requirements-engineering",
+            "./skills/architecture-design",
+            "./skills/ui-ux-engineering",
+            "./skills/secure-engineering",
+            "./skills/testing-verification",
+            "./"
+        ],
+        "mcpServers": "./.mcp.json"
+    }
+    (BUILD_DIR / ".codex-plugin").mkdir(parents=True, exist_ok=True)
+    (BUILD_DIR / ".codex-plugin" / "plugin.json").write_text(json.dumps(codex_manifest, indent=2), encoding="utf-8")
+    (BUILD_DIR / ".agent-plugin").mkdir(parents=True, exist_ok=True)
+    (BUILD_DIR / ".agent-plugin" / "plugin.json").write_text(json.dumps(codex_manifest, indent=2), encoding="utf-8")
+    (BUILD_DIR / ".claude-plugin").mkdir(parents=True, exist_ok=True)
+    (BUILD_DIR / ".claude-plugin" / "plugin.json").write_text(json.dumps(codex_manifest, indent=2), encoding="utf-8")
 
     # 2. Assets (logo & icons)
     assets_dir = BUILD_DIR / "assets"
@@ -297,7 +334,8 @@ def build_plugin_bundle():
 
     # 9. Create ZIP
     DIST_ZIP.parent.mkdir(parents=True, exist_ok=True)
-    for zip_path in [OUTPUT_ZIP, DIST_ZIP]:
+    UNIVERSAL_ZIP = ROOT / "dist" / "openclone-universal-ai-suite.zip"
+    for zip_path in [OUTPUT_ZIP, DIST_ZIP, UNIVERSAL_ZIP]:
         with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
             for root_path, dirs, files in os.walk(BUILD_DIR):
                 for f in files:
