@@ -8,14 +8,9 @@ from typing import List, Optional, Dict, Any, Tuple
 from openclone.memory.models import MemoryRecord, MemoryScope
 
 
-from openclone.core.errors import OpenCloneSecurityError
-
-
-class MemorySecurityError(PermissionError, OpenCloneSecurityError):
+class MemorySecurityError(PermissionError):
     """Raised when an operation violates memory security or scope boundaries."""
-    def __init__(self, message: str):
-        PermissionError.__init__(self, message)
-        OpenCloneSecurityError.__init__(self, message, code="ERR-SEC-009", category="SECURITY")
+    pass
 
 
 class MemorySecurityGuard:

@@ -28,14 +28,10 @@ class OperationClassification(str, enum.Enum):
     TARGET_PRODUCTION_DEPLOYMENT = "TARGET_PRODUCTION_DEPLOYMENT"
 
 
-from openclone.core.errors import OpenCloneSecurityError
-
-
-class Phase0BoundaryViolation(PermissionError, OpenCloneSecurityError):
+class Phase0BoundaryViolation(PermissionError):
     """Raised when an operation violates the Phase 0 Planning-Only boundary."""
     def __init__(self, message: str, operation: Optional[str] = None, audit_code: str = "ERR_PHASE0_BOUNDARY_VIOLATION"):
-        PermissionError.__init__(self, message)
-        OpenCloneSecurityError.__init__(self, message, code="ERR-SEC-001", category="SECURITY")
+        super().__init__(message)
         self.operation = operation
         self.audit_code = audit_code
 

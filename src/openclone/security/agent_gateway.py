@@ -13,13 +13,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set
 
 
-from openclone.core.errors import OpenCloneSecurityError
-
-
-class AgentSecurityViolationError(OpenCloneSecurityError):
+class AgentSecurityViolationError(Exception):
     """Raised when an AI agent attempts an unauthorized action."""
-    def __init__(self, message: str):
-        super().__init__(message, code="ERR-SEC-003", category="SECURITY")
+    pass
 
 
 # Prompt Injection Heuristic Patterns

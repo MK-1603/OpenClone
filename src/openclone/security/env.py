@@ -11,14 +11,9 @@ from pathlib import Path
 from typing import Dict, List, Optional, Set
 
 
-from openclone.core.errors import OpenCloneSecurityError
-
-
-class SecurityValidationError(ValueError, OpenCloneSecurityError):
+class SecurityValidationError(ValueError):
     """Raised when environment or configuration violates security constraints."""
-    def __init__(self, message: str):
-        ValueError.__init__(self, message)
-        OpenCloneSecurityError.__init__(self, message, code="ERR-SEC-008", category="SECURITY")
+    pass
 
 
 # Allowed execution environments

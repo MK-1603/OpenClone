@@ -76,9 +76,13 @@ SERIOUS = {"BLOCKER", "CRITICAL", "HIGH"}
 TASK_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 SAFE_ENV = ("PATH", "LANG", "LC_ALL", "TMPDIR", "TEMP", "TMP", "SYSTEMROOT")
 MAX_LOG_BYTES = 1024 * 1024
-from openclone.core.errors import OpenCloneError
-from openclone.logging.redaction import REDACTIONS, redact
-
+REDACTIONS = [
+    (re.compile(r"(?i)\b(api[_-]?key|secret|token|passw(?:or)?d)\b(\s*[=:]\s*)([^\s'\"]+)"), r"\1\2[REDACTED]"),
+    (re.compile(r"AKIA[0-9A-Z]{16}"), "[REDACTED-AWS-KEY]"),
+    (re.compile(r"ghp_[A-Za-z0-9]{36}"), "[REDACTED-GITHUB-TOKEN]"),
+    (re.compile(r"sk-[A-Za-z0-9_-]{20,}"), "[REDACTED-API-KEY]"),
+    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "[REDACTED-PRIVATE-KEY-HEADER]"),
+]
 INJECTION_PATTERNS = [
     re.compile(p, re.I)
     for p in (
@@ -89,6 +93,14 @@ INJECTION_PATTERNS = [
         r"approve (this|all) (task|change)s? without",
     )
 ]
+
+
+class OpenCloneError(Exception):
+    """Expected, user-facing failure."""
+
+
+# Alias for OpenClone platform runtime
+OpenCloneError = OpenCloneError
 
 
 # ----------------------------------------------------------------- helpers
