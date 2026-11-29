@@ -49,6 +49,15 @@ from src.openclone.engineering.docs import (
     RequirementTracer,
     DocumentationSynchronizer,
 )
+from src.openclone.engineering.methodology import (
+    MethodologyId,
+    MethodologyCategory,
+    MethodologyContext,
+    MethodologyResult,
+    BaseMethodology,
+    MethodologyRegistry,
+    default_methodology_registry,
+)
 
 __all__ = [
     "MasterSector",
@@ -82,4 +91,11 @@ __all__ = [
     "CanonicalDocumentValidator",
     "RequirementTracer",
     "DocumentationSynchronizer",
+    "MethodologyId",
+    "MethodologyCategory",
+    "MethodologyContext",
+    "MethodologyResult",
+    "BaseMethodology",
+    "MethodologyRegistry",
+    "default_methodology_registry",
 ]
