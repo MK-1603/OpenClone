@@ -12,9 +12,14 @@ from openclone.memory.models import MemoryRecord, MemoryType, MemoryStatus, Clas
 SCHEMA_PATH = Path(__file__).resolve().parent.parent.parent.parent / "framework" / "schemas" / "memory-record.schema.json"
 
 
-class SchemaValidationError(ValueError):
+from openclone.core.errors import OpenCloneValidationError
+
+
+class SchemaValidationError(ValueError, OpenCloneValidationError):
     """Raised when a memory record violates the canonical schema."""
-    pass
+    def __init__(self, message: str):
+        ValueError.__init__(self, message)
+        OpenCloneValidationError.__init__(self, message, code="ERR-VAL-001", category="VALIDATION")
 
 
 class MemorySchemaValidator:

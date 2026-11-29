@@ -17,9 +17,13 @@ from typing import Any, Dict, List, Optional
 from src.openclone.mie.telemetry import redact_secrets
 
 
-class SecurityLedgerTamperError(Exception):
+from openclone.core.errors import OpenCloneSecurityError
+
+
+class SecurityLedgerTamperError(OpenCloneSecurityError):
     """Raised when an audit ledger hash-chain integrity verification fails."""
-    pass
+    def __init__(self, message: str):
+        super().__init__(message, code="ERR-SEC-006", category="SECURITY")
 
 
 class SecurityMonitor:

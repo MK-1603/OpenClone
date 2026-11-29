@@ -6,11 +6,9 @@
   "plugins": [
     {
       "name": "taste-skill",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/Leonxlnx/taste-skill.git",
-        "ref": "main"
-      },
+      "description": "tasteskill 2.6: professional company websites at the figma.com and x.ai level, checked in a real browser.",
+      "version": "2.6.0",
+      "source": "./",
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"

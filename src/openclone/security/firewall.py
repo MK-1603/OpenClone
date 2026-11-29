@@ -12,14 +12,20 @@ from typing import Dict, List, Optional, Set
 from urllib.parse import urlparse
 
 
-class FirewallSecurityError(Exception):
+from openclone.core.errors import OpenCloneSecurityError
+
+
+class FirewallSecurityError(OpenCloneSecurityError):
     """Raised when network traffic violates firewall policy."""
-    pass
+    def __init__(self, message: str):
+        super().__init__(message, code="ERR-SEC-002", category="SECURITY")
 
 
 class SSRFSecurityError(FirewallSecurityError):
     """Raised when an outbound URL violates SSRF protection rules."""
-    pass
+    def __init__(self, message: str):
+        super().__init__(message)
+        self.code = "ERR-SEC-005"
 
 
 # Default allowed inbound application ports
