@@ -1,10 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MK-1603/OpenClone/main/assets/branding/openclone-logo.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MK-1603/OpenClone/main/assets/branding/logo/light/openclone-logo-light.png">
-  <img src="https://raw.githubusercontent.com/MK-1603/OpenClone/main/assets/branding/openclone-logo.png" alt="OpenClone — Universal Autonomous Software Engineering Framework" width="850" />
-</picture>
+<a href="https://github.com/MK-1603/OpenClone">
+  <img src="assets/branding/openclone-logo.png" alt="OpenClone — Universal Autonomous Software Engineering Framework" width="850" />
+</a>
 
 <br /><br />
 
@@ -35,12 +33,21 @@
 
 ---
 
-### 📦 Universal AI Suite Release (Global Plugin Package)
+### 📦 Official Universal AI Suite Download (Multi-Assistant Plugin)
 Install OpenClone natively across all AI development platforms without local path dependencies:
 
-[![Download OpenClone Universal AI Suite](https://img.shields.io/badge/Download%20Universal%20Plugin-openclone--universal--ai--suite.zip-blueviolet?style=for-the-badge&logo=zip&logoColor=white)](https://github.com/MK-1603/OpenClone/raw/main/dist/openclone-universal-ai-suite.zip)
+<br />
 
-**SHA-256 Checksum Verified · Multi-Manifest Packaging · 100% Zero-Path Independent**
+<p align="center">
+  <a href="dist/openclone-universal-ai-suite.zip">
+    <img src="https://img.shields.io/badge/⚡%20DOWNLOAD%20UNIVERSAL%20AI%20SUITE-openclone--universal--ai--suite.zip-blueviolet?style=for-the-badge&logo=zip&logoColor=white" alt="Download OpenClone Universal AI Suite" height="42" />
+  </a>
+</p>
+
+<p align="center">
+  <strong>Direct Download Link:</strong> <a href="dist/openclone-universal-ai-suite.zip"><code>dist/openclone-universal-ai-suite.zip</code></a><br />
+  <em>SHA-256 Checksum Verified · Multi-Manifest Packaging · 100% Zero-Path Independent</em>
+</p>
 
 ---
 
@@ -216,9 +223,13 @@ OpenClone publishes a single, universal redistributable package designed to powe
 <div align="center">
 
 ### 📦 Universal AI Suite Archive
-**File:** `openclone-universal-ai-suite.zip` · **Protocol:** Multi-Host Unified Specification
+**File:** [`dist/openclone-universal-ai-suite.zip`](dist/openclone-universal-ai-suite.zip) · **Protocol:** Multi-Host Unified Specification
 
-[![Download OpenClone Universal AI Suite](https://img.shields.io/badge/Download%20Universal%20Plugin-openclone--universal--ai--suite.zip-blueviolet?style=for-the-badge&logo=zip&logoColor=white)](https://github.com/MK-1603/OpenClone/raw/main/dist/openclone-universal-ai-suite.zip)
+<p align="center">
+  <a href="dist/openclone-universal-ai-suite.zip">
+    <img src="https://img.shields.io/badge/⚡%20DOWNLOAD%20UNIVERSAL%20AI%20SUITE-openclone--universal--ai--suite.zip-blueviolet?style=for-the-badge&logo=zip&logoColor=white" alt="Download OpenClone Universal AI Suite" height="42" />
+  </a>
+</p>
 
 </div>
 
@@ -234,20 +245,20 @@ OpenClone publishes a single, universal redistributable package designed to powe
 #### 2. Claude Code (Anthropic)
 Run in your terminal:
 ```bash
-claude plugin add path/to/openclone-universal-ai-suite.zip
+claude plugin add dist/openclone-universal-ai-suite.zip
 ```
 Or register the included `.mcp.json` in your project root. All 32 MCP tools are active instantly.
 
 #### 3. Google Gemini & Antigravity IDE
 Install directly through the Antigravity plugin manager:
 ```bash
-agy plugin install path/to/openclone-universal-ai-suite.zip
+agy plugin install dist/openclone-universal-ai-suite.zip
 ```
 Antigravity automatically loads all 16 specialist engineering agents, security rules, and the background MCP engine.
 
 #### 4. OpenAI Codex & Autonomous Agent Platforms
 ```bash
-codex plugin install path/to/openclone-universal-ai-suite.zip
+codex plugin install dist/openclone-universal-ai-suite.zip
 ```
 Codex automatically detects `.codex-plugin/plugin.json` and loads the architecture standards and verification gates.
 
