@@ -11,9 +11,13 @@ from collections import defaultdict, deque
 from typing import Any, Dict, List, NamedTuple, Optional, Set
 
 
-class WafSecurityError(Exception):
+from openclone.core.errors import OpenCloneSecurityError
+
+
+class WafSecurityError(OpenCloneSecurityError):
     """Raised when an incoming request violates WAF security policy."""
-    pass
+    def __init__(self, message: str):
+        super().__init__(message, code="ERR-SEC-007", category="SECURITY")
 
 
 class WafFinding(NamedTuple):

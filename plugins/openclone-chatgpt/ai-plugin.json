@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "OpenClone Universal Engineering",
+  "name_for_model": "openclone",
+  "description_for_human": "Autonomous AI software engineering platform: architecture, verification, code analysis, and design.",
+  "description_for_model": "OpenClone provides production-grade software engineering intelligence. Use this tool for architecture analysis, requirements verification, defect creation, security checks, and code generation.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://localhost:8000/api/v1/connector/openapi"
+  },
+  "logo_url": "https://raw.githubusercontent.com/MK-1603/OpenClone/main/assets/branding/openclone-logo.png",
+  "contact_email": "architecture@openclone.dev",
+  "legal_info_url": "https://github.com/MK-1603/OpenClone/blob/main/LICENSE"
+}

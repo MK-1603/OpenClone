@@ -13,10 +13,20 @@ from typing import Any, Dict, List, Optional
 from src.openclone.mie.models import ModelRecord, ProviderTier
 
 
-class ProviderError(Exception):
+from openclone.core.errors import OpenCloneProviderError
+
+
+class ProviderError(OpenCloneProviderError):
     """Base exception for provider communication errors."""
     def __init__(self, message: str, provider_id: str, status_code: Optional[int] = None, retryable: bool = False):
-        super().__init__(f"[{provider_id}] {message} (status: {status_code})")
+        formatted_msg = f"[{provider_id}] {message} (status: {status_code})"
+        super().__init__(
+            formatted_msg,
+            code="ERR-MIE-001",
+            category="PROVIDER",
+            safe_message=f"Provider request error: [{provider_id}]",
+            http_status=status_code or 502,
+        )
         self.provider_id = provider_id
         self.status_code = status_code
         self.retryable = retryable
@@ -26,6 +36,7 @@ class ProviderRateLimitError(ProviderError):
     """Raised when an HTTP 429 rate limit is encountered."""
     def __init__(self, message: str, provider_id: str, retry_after_s: Optional[float] = None):
         super().__init__(message, provider_id, status_code=429, retryable=True)
+        self.code = "ERR-MIE-002"
         self.retry_after_s = retry_after_s
 
 
@@ -33,12 +44,14 @@ class ProviderAuthenticationError(ProviderError):
     """Raised when credentials or tokens are invalid (HTTP 401/403)."""
     def __init__(self, message: str, provider_id: str):
         super().__init__(message, provider_id, status_code=401, retryable=False)
+        self.code = "ERR-MIE-004"
 
 
 class ProviderTimeoutError(ProviderError):
     """Raised when an inference connection or read times out."""
     def __init__(self, message: str, provider_id: str):
         super().__init__(message, provider_id, status_code=408, retryable=True)
+        self.code = "ERR-MIE-003"
 
 
 class CircuitBreakerOpenError(ProviderError):
@@ -50,6 +63,7 @@ class CircuitBreakerOpenError(ProviderError):
             status_code=503,
             retryable=False,
         )
+        self.code = "ERR-MIE-005"
         self.cooldown_remaining_s = cooldown_remaining_s
 
 

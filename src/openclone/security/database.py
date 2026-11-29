@@ -9,9 +9,13 @@ import re
 from typing import Any, Dict, List, Optional, Set
 
 
-class DatabaseSecurityError(Exception):
+from openclone.core.errors import OpenCloneSecurityError
+
+
+class DatabaseSecurityError(OpenCloneSecurityError):
     """Raised when database query or configuration violates security policy."""
-    pass
+    def __init__(self, message: str):
+        super().__init__(message, code="ERR-SEC-004", category="SECURITY")
 
 
 # Unsafe dynamic SQL concatenation indicators
