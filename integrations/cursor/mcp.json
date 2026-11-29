@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "openclone": {
-      "command": "oc.exe",
-      "args": ["mcp"]
-    }
-  }
-}
