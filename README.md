@@ -1,13 +1,21 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MK-1603/OpenClone/main/assets/branding/openclone-logo.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MK-1603/OpenClone/main/assets/branding/logo/light/openclone-logo-light.png">
+  <img src="https://raw.githubusercontent.com/MK-1603/OpenClone/main/assets/branding/openclone-logo.png" alt="OpenClone — Universal Autonomous Software Engineering Framework" width="850" />
+</picture>
+
+<br /><br />
+
 # 🌌 OPENCLONE
 ### The Universal Autonomous Software Engineering Framework
-**AISDF v2.0.0 · Enterprise Edition · Provider-Neutral · Zero-Trust Security Architecture**
+**AISDF v2.0.0 · Tier-1 Enterprise Edition · Provider-Neutral · Zero-Trust Security Architecture**
 
 <br />
 
 <p align="center">
-  <a href="https://github.com/MK-1603/OpenClone/releases" title="Release Version 2.0.0"><img src="https://img.shields.io/badge/version-2.0.0%20Enterprise-38bdf8?style=for-the-badge&logo=github&logoColor=white" alt="Version 2.0.0" /></a>
+  <a href="https://github.com/MK-1603/OpenClone/releases" title="Release Version 2.0.0"><img src="https://img.shields.io/badge/version-2.0.0%20Tier--1%20Enterprise-38bdf8?style=for-the-badge&logo=github&logoColor=white" alt="Version 2.0.0" /></a>
   &nbsp;
   <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.15-10b981?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" /></a>
   &nbsp;
@@ -20,17 +28,17 @@
 
 <p align="center">
   <strong>Transform High-Level Product Intent into Production-Grade, Formally Verified Software Systems.</strong><br />
-  <em>One Universal Standard Powering ChatGPT, Claude Code, Google Gemini, Antigravity, OpenAI Codex, and Autonomous Agent Fleets.</em>
+  <em>One Universal Engineering Standard Powering ChatGPT, Claude Code, Google Gemini, Antigravity, OpenAI Codex, and Autonomous Agent Fleets.</em>
 </p>
 
 <br />
 
 ---
 
-### 📦 Official Universal AI Suite Release
-Download the unified global package built for seamless installation into any AI assistant:
+### 📦 Universal AI Suite Release (Global Plugin Package)
+Install OpenClone natively across all AI development platforms without local path dependencies:
 
-[![Download OpenClone Universal AI Suite](https://img.shields.io/badge/Download-openclone--universal--ai--suite.zip-blueviolet?style=for-the-badge&logo=zip&logoColor=white)](https://github.com/MK-1603/OpenClone/raw/main/dist/openclone-universal-ai-suite.zip)
+[![Download OpenClone Universal AI Suite](https://img.shields.io/badge/Download%20Universal%20Plugin-openclone--universal--ai--suite.zip-blueviolet?style=for-the-badge&logo=zip&logoColor=white)](https://github.com/MK-1603/OpenClone/raw/main/dist/openclone-universal-ai-suite.zip)
 
 **SHA-256 Checksum Verified · Multi-Manifest Packaging · 100% Zero-Path Independent**
 
@@ -209,6 +217,8 @@ OpenClone publishes a single, universal redistributable package designed to powe
 
 ### 📦 Universal AI Suite Archive
 **File:** `openclone-universal-ai-suite.zip` · **Protocol:** Multi-Host Unified Specification
+
+[![Download OpenClone Universal AI Suite](https://img.shields.io/badge/Download%20Universal%20Plugin-openclone--universal--ai--suite.zip-blueviolet?style=for-the-badge&logo=zip&logoColor=white)](https://github.com/MK-1603/OpenClone/raw/main/dist/openclone-universal-ai-suite.zip)
 
 </div>
 
