@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aisdf.dev/schemas/database.schema.json",
+  "title": "Database & Persistence Specification",
+  "description": "Schema for OpenClone DATABASE.md documents",
+  "type": "object",
+  "required": [
+    "engine",
+    "entities",
+    "relationships",
+    "indexes",
+    "migrations_strategy"
+  ],
+  "properties": {
+    "engine": {
+      "type": "string",
+      "enum": ["PostgreSQL", "SQLite", "MySQL", "MongoDB", "Redis", "Dual-Storage"]
+    },
+    "entities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["table_name", "columns", "primary_key"],
+        "properties": {
+          "table_name": { "type": "string" },
+          "primary_key": { "type": "string" },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "data_type", "nullable"],
+              "properties": {
+                "name": { "type": "string" },
+                "data_type": { "type": "string" },
+                "nullable": { "type": "boolean" },
+                "default": { "type": "string" },
+                "description": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from_table", "from_column", "to_table", "to_column", "type"],
+        "properties": {
+          "from_table": { "type": "string" },
+          "from_column": { "type": "string" },
+          "to_table": { "type": "string" },
+          "to_column": { "type": "string" },
+          "type": { "enum": ["ONE_TO_ONE", "ONE_TO_MANY", "MANY_TO_MANY"] },
+          "on_delete": { "enum": ["CASCADE", "SET NULL", "RESTRICT", "NO ACTION"], "default": "RESTRICT" }
+        }
+      }
+    },
+    "indexes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["table_name", "columns", "unique"],
+        "properties": {
+          "table_name": { "type": "string" },
+          "columns": { "type": "array", "items": { "type": "string" } },
+          "unique": { "type": "boolean" },
+          "index_type": { "type": "string", "default": "BTREE" }
+        }
+      }
+    },
+    "concurrency_control": {
+      "type": "object",
+      "properties": {
+        "strategy": { "enum": ["OPTIMISTIC", "PESSIMISTIC", "DISTRIBUTED_LOCK"] },
+        "lock_provider": { "type": "string" }
+      }
+    },
+    "migrations_strategy": {
+      "type": "object",
+      "required": ["tool", "version_control"],
+      "properties": {
+        "tool": { "type": "string" },
+        "version_control": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aisdf.dev/schemas/design.schema.json",
+  "title": "Design & UI/UX Specification",
+  "description": "Schema for OpenClone DESIGN.md enforcing Taste Skill v2.6.0 Anti-Slop standards",
+  "type": "object",
+  "required": [
+    "project_name",
+    "design_tokens",
+    "typography",
+    "spatial_grid",
+    "component_hierarchy",
+    "accessibility"
+  ],
+  "properties": {
+    "project_name": { "type": "string" },
+    "design_tokens": {
+      "type": "object",
+      "required": ["colors", "shadows", "radii"],
+      "properties": {
+        "colors": {
+          "type": "object",
+          "required": ["background", "surface", "text_primary", "text_secondary", "accent"],
+          "properties": {
+            "background": { "type": "string" },
+            "surface": { "type": "string" },
+            "text_primary": { "type": "string" },
+            "text_secondary": { "type": "string" },
+            "accent": { "type": "string" },
+            "border": { "type": "string" },
+            "destructive": { "type": "string" }
+          }
+        },
+        "shadows": { "type": "object" },
+        "radii": { "type": "object" }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": ["font_family_sans", "scale"],
+      "properties": {
+        "font_family_sans": { "type": "string" },
+        "font_family_mono": { "type": "string" },
+        "scale": {
+          "type": "object",
+          "required": ["heading_1", "body", "caption"],
+          "properties": {
+            "heading_1": { "type": "string" },
+            "heading_2": { "type": "string" },
+            "body": { "type": "string" },
+            "caption": { "type": "string" }
+          }
+        }
+      }
+    },
+    "spatial_grid": {
+      "type": "object",
+      "required": ["baseline_unit", "scale"],
+      "properties": {
+        "baseline_unit": { "type": "integer", "enum": [4, 8], "default": 8 },
+        "scale": {
+          "type": "array",
+          "items": { "type": "integer" }
+        }
+      }
+    },
+    "component_hierarchy": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "purpose", "states"],
+        "properties": {
+          "name": { "type": "string" },
+          "purpose": { "type": "string" },
+          "states": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "required": ["standard", "min_contrast_ratio"],
+      "properties": {
+        "standard": { "type": "string", "enum": ["WCAG_2.1_AA", "WCAG_2.1_AAA"] },
+        "min_contrast_ratio": { "type": "number", "minimum": 4.5 }
+      }
+    }
+  }
+}
