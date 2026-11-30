@@ -19,7 +19,7 @@ class MCPServerTests(unittest.TestCase):
         self.server = OpenCloneMCPServer(root=ROOT)
 
     def test_tools_list_count(self):
-        self.assertEqual(len(TOOLS), 32)
+        self.assertEqual(len(TOOLS), 40)
         tool_names = [t["name"] for t in TOOLS]
         self.assertIn("openclone_get_status", tool_names)
         self.assertIn("openclone_search_knowledge", tool_names)
@@ -56,6 +56,15 @@ class MCPServerTests(unittest.TestCase):
         # Premium Bundle Tools (Milestone 6)
         self.assertIn("openclone_generate_project_bundle", tool_names)
         self.assertIn("openclone_generate_llm_audit_prompt", tool_names)
+        # Engineering Intelligence Core & External Integrations (v2.0 Enhancement)
+        self.assertIn("openclone_list_integrations", tool_names)
+        self.assertIn("openclone_discover_capabilities", tool_names)
+        self.assertIn("openclone_recommend_ml_model", tool_names)
+        self.assertIn("openclone_explain_ml_algorithm", tool_names)
+        self.assertIn("openclone_index_codebase", tool_names)
+        self.assertIn("openclone_audit_ui_impeccable", tool_names)
+        self.assertIn("openclone_generate_diagram", tool_names)
+        self.assertIn("openclone_humanize_prose", tool_names)
 
     def test_initialize_request(self):
         req = {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}
@@ -68,7 +77,7 @@ class MCPServerTests(unittest.TestCase):
     def test_tools_list_request(self):
         req = {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}
         resp = self.server.handle_request(req)
-        self.assertEqual(len(resp["result"]["tools"]), 32)
+        self.assertEqual(len(resp["result"]["tools"]), 40)
 
     def test_get_status_tool(self):
         status = self.server.call_tool("openclone_get_status", {})
@@ -203,6 +212,69 @@ class MCPServerTests(unittest.TestCase):
         resp = self.server.handle_request(req)
         self.assertIn("error", resp)
         self.assertEqual(resp["error"]["code"], -32602)
+
+    def test_list_integrations_tool(self):
+        res = self.server.call_tool("openclone_list_integrations", {})
+        self.assertIn("total_integrations", res)
+        self.assertGreaterEqual(res["total_integrations"], 10)
+        integ_ids = [i["integration_id"] for i in res["integrations"]]
+        self.assertIn("ponytail", integ_ids)
+        self.assertIn("hallmark", integ_ids)
+        self.assertIn("impeccable", integ_ids)
+        self.assertIn("last30days", integ_ids)
+        self.assertIn("scrapling", integ_ids)
+
+    def test_discover_capabilities_tool(self):
+        res = self.server.call_tool("openclone_discover_capabilities", {"user_intent": "Build high-craft e-commerce frontend with accessible typography"})
+        self.assertIn("identified_sectors", res)
+        self.assertIn("selected_skills", res)
+        self.assertIn("selected_agents", res)
+        self.assertGreater(len(res["selected_skills"]), 0)
+
+    def test_recommend_ml_model_tool(self):
+        res = self.server.call_tool("openclone_recommend_ml_model", {
+            "task_type": "binary_classification",
+            "dataset_sample_count": 50000,
+            "feature_dimension_count": 40,
+            "data_distribution": "tabular_dense",
+        })
+        self.assertIn("recommended_algorithm", res)
+        self.assertIn(res["recommended_algorithm"], ["xgboost", "random_forest", "gradient_boosting", "logistic_regression"])
+
+    def test_explain_ml_algorithm_tool(self):
+        res = self.server.call_tool("openclone_explain_ml_algorithm", {"algorithm_id": "linear_regression"})
+        self.assertEqual(res["name"], "Linear Regression")
+        self.assertIn("mathematical_foundation", res)
+        self.assertIn("complexity", res)
+
+    def test_index_codebase_tool(self):
+        res = self.server.call_tool("openclone_index_codebase", {"query": "server"})
+        self.assertIn("indexing_summary", res)
+        self.assertIn("status", res["indexing_summary"])
+
+    def test_audit_ui_impeccable_tool(self):
+        markup = '<div class="p-[13px] bg-zinc-900 text-zinc-600">Sample</div>'
+        res = self.server.call_tool("openclone_audit_ui_impeccable", {"content": markup, "target_name": "TestCard"})
+        self.assertIn("grid_compliance_pct", res)
+        self.assertIn("grade", res)
+        self.assertFalse(res["wcag_contrast_pass"])
+
+    def test_generate_diagram_tool(self):
+        res = self.server.call_tool("openclone_generate_diagram", {
+            "title": "System Topology",
+            "diagram_type": "architecture",
+            "entities": [{"id": "gw", "label": "API Gateway", "technology": "FastAPI"}],
+            "connections": [{"source_id": "gw", "target_id": "gw", "label": "loopback"}],
+        })
+        self.assertIn("mermaid_code", res)
+        self.assertIn("flowchart", res["mermaid_code"])
+
+    def test_humanize_prose_tool(self):
+        text = "In today's fast-paced digital world, it is crucial to delve into this paradigm shift."
+        res = self.server.call_tool("openclone_humanize_prose", {"text": text})
+        self.assertIn("readability_grade", res)
+        self.assertIn("humanized_prose", res)
+        self.assertNotIn("delve into", res["humanized_prose"])
 
     def test_redaction(self):
         sensitive = "secret_key = super_secret_12345"

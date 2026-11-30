@@ -1,31 +1,40 @@
 """OpenClone Universal AI Engineering Intelligence Platform Package."""
-from src.openclone.intelligence.blueprints import BlueprintManager
-from src.openclone.intelligence.classifier import (
+from .blueprints import BlueprintManager
+from .classifier import (
     ProjectClassifier,
     ProjectComplexity,
     ProjectProfile,
 )
-from src.openclone.intelligence.composer import ProjectTemplateComposer
-from src.openclone.intelligence.generator import ProjectPackageGenerator
-from src.openclone.intelligence.router import (
+from .composer import ProjectTemplateComposer
+from .generator import ProjectPackageGenerator
+from .router import (
     ApprovalGateItem,
     CapabilityItem,
     ProjectRouter,
     RoutingDecision,
     WorkflowStageItem,
 )
-from src.openclone.intelligence.taxonomy import (
+from .taxonomy import (
     ArchetypeDefinition,
     CategoryDefinition,
     ProjectFamilyDefinition,
     ProjectTypeDefinition,
     TaxonomyRegistry,
 )
-from src.openclone.intelligence.technology import (
+from .technology import (
     TechnologyDecision,
     TechnologyIntelligenceEngine,
     TechnologyOption,
 )
+from .core import (
+    EngineeringIntelligenceCore,
+    get_intelligence_core,
+)
+from .skill_registry import SkillRegistry, SkillDescriptor
+from .tool_registry import ToolRegistry, ToolDescriptor
+from .agent_registry import AgentRegistry, AgentDescriptor
+from .integration_registry import IntegrationRegistry, IntegrationDescriptor
+from .capability_discovery import CapabilityDiscoveryEngine, CapabilityDiscoveryPlan
 
 __all__ = [
     "ApprovalGateItem",
@@ -47,4 +56,16 @@ __all__ = [
     "TechnologyIntelligenceEngine",
     "TechnologyOption",
     "WorkflowStageItem",
+    "EngineeringIntelligenceCore",
+    "get_intelligence_core",
+    "SkillRegistry",
+    "SkillDescriptor",
+    "ToolRegistry",
+    "ToolDescriptor",
+    "AgentRegistry",
+    "AgentDescriptor",
+    "IntegrationRegistry",
+    "IntegrationDescriptor",
+    "CapabilityDiscoveryEngine",
+    "CapabilityDiscoveryPlan",
 ]

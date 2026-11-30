@@ -48,7 +48,7 @@ Install OpenClone globally across any AI development platform directly from GitH
 
 <p align="center">
   <strong>Global Release Asset:</strong> <a href="https://github.com/MK-1603/OpenClone/releases/latest/download/openclone-universal-ai-suite.zip"><code>openclone-universal-ai-suite.zip</code></a><br />
-  <em>GitHub Releases Direct Download · Zero-Clone Global Installation · 32 MCP Tools · Multi-Host Support</em>
+  <em>GitHub Releases Direct Download · Zero-Clone Global Installation · 40 MCP Tools · 10 Integrated Repositories · Multi-Host Support</em>
 </p>
 
 ---
@@ -72,8 +72,9 @@ Install OpenClone globally across any AI development platform directly from GitH
 8. [Two-Stage Approval & Cryptographic Governance](#08-two-stage-approval--cryptographic-governance)
 9. [One-Click Autonomous Deployment & Global SEO Engine](#09-one-click-autonomous-deployment--global-seo-engine)
 10. [Universal AI Suite Installation (Antigravity, Claude Code, Codex, ChatGPT)](#10-universal-ai-suite-installation)
-11. [Enterprise Verification & Verification Proofs](#11-enterprise-verification--verification-proofs)
-12. [License & Ecosystem Governance](#12-license--ecosystem-governance)
+11. [Universal Engineering Intelligence & Upstream Ecosystem](#11-universal-engineering-intelligence--upstream-ecosystem)
+12. [Enterprise Verification & Verification Proofs](#12-enterprise-verification--verification-proofs)
+13. [License & Ecosystem Governance](#13-license--ecosystem-governance)
 
 <br />
 
@@ -274,7 +275,7 @@ Install OpenClone directly into Claude Code from its public GitHub registry:
 # Method B: Direct install via Git repository URL
 claude plugin install https://github.com/MK-1603/OpenClone.git
 ```
-Claude Code automatically discovers `.claude-plugin/plugin.json`, loads all specialist agents, and mounts the **32 MCP engineering tools**.
+Claude Code automatically discovers `.claude-plugin/plugin.json`, loads all specialist agents, and mounts the **40 MCP engineering tools**.
 
 #### 2. Google Gemini & Antigravity IDE
 Antigravity automatically discovers and activates plugins placed in your local user configuration directory (`~/.gemini/config/plugins/`).
@@ -342,11 +343,41 @@ Register OpenClone in your `.cursor/mcp.json` or `claude_desktop_config.json`:
 
 ---
 
-## 11. Enterprise Verification & Verification Proofs
+## 11. Universal Engineering Intelligence & Upstream Ecosystem
+
+OpenClone integrates a sovereign **Engineering Intelligence Core** coordinating 4 central registries, 10 upstream repositories, 20 machine learning algorithms, and 20 specialized engineering departments through 40 host-neutral MCP tools:
+
+### The 10 Integrated Upstream Repositories
+1. **Ponytail (`DietrichGebert/ponytail`)**: Enforces laser-focused, minimal code diffs and eliminates speculative abstractions.
+2. **Hallmark (`Nutlope/hallmark`)**: Enforces high-craft frontend implementations and eliminates generic AI landing page templates.
+3. **Last30Days (`mvanhorn/last30days-skill`)**: Researches recent tech trends, Reddit developer consensus, and updates from the last 30 days without fabrication.
+4. **Humanizer (`blader/humanizer`)**: Transforms robotic, repetitive tech prose into natural, cadence-balanced developer documentation.
+5. **Impeccable (`pbakaus/impeccable`)**: Audits HTML/CSS/JSX for 4px/8px harmonic grid adherence, typography contrast, and visual design polish.
+6. **REA (`morluto/rea`)**: Controlled reverse engineering, binary analysis, and symbol table recovery under cryptographic authorization digests.
+7. **Graphify (`Graphify-Labs/graphify`)**: Incremental AST indexing, dependency call graph construction, and change-impact analysis.
+8. **Taste Skill (`senlindesign/taste-skill`)**: Design token extraction, luxury dark palettes, and 60fps tactile spring physics.
+9. **Scrapling (`D4Vinci/Scrapling`)**: Resilient web documentation scraping with strict domain allowlists, rate limiting, and timeout safeguards.
+10. **Diagram Design (`cathrynlavery/diagram-design`)**: Generates publication-grade Mermaid diagrams (architecture, sequence, ER, workflow).
+
+### 20-Algorithm Machine Learning & Model Selection Engine
+- **Regression & Classification (5)**: Linear Regression, Logistic Regression, K-Nearest Neighbors, Naive Bayes, Decision Trees (CART).
+- **Ensemble Learning (4)**: Random Forest, Gradient Boosting Machines (GBM), AdaBoost, XGBoost.
+- **Clustering & Dimensionality (5)**: K-Means, Hierarchical Clustering (Agglomerative), DBSCAN, PCA, Gaussian Mixture Models (GMM).
+- **Deep Learning (6)**: Multilayer Perceptron (MLP), Convolutional Neural Networks (CNN), Recurrent Neural Networks (LSTM), Autoencoders (Dense/VAE), Transformers (Self-Attention), Graph Neural Networks (GNN/GCN).
+- **Model Selection Engine**: Evaluates task type, dataset size, feature dimensions, latency constraints, and interpretability requirements to output ranked algorithm candidates with fit scores and trade-offs.
+
+### 20 Specialized Engineering Departments
+1. Software Architecture · 2. Foundation Engineering · 3. Frontend Engineering · 4. Backend Engineering · 5. Database Engineering · 6. Infrastructure Engineering · 7. DevOps Engineering · 8. Security Engineering · 9. AI Engineering · 10. Machine Learning Engineering · 11. Data Engineering · 12. MLOps · 13. UI/UX Engineering · 14. Product Management · 15. Quality Assurance · 16. Technical Documentation · 17. Reverse Engineering · 18. Research Intelligence · 19. Codebase Intelligence · 20. Technical Visualization.
+
+<br />
+
+---
+
+## 12. Enterprise Verification & Verification Proofs
 
 Every release of OpenClone undergoes continuous automated verification:
 
-- **Automated Test Baseline:** **432 / 432 passing automated tests** (100% passing across all core, IIPD, and UI/UX test suites).
+- **Automated Test Baseline:** **450 / 450 passing automated tests** (100% passing across all core, IIPD, ML intelligence, integrations, and UI/UX test suites).
 - **Zero-Trust Secret Scanner:** Scans all tracked files with **0 secrets and 0 exposed credentials detected**.
 - **Pure Standard Library Core:** Error taxonomy, AST secret redaction, and context propagation execute with zero external third-party dependencies.
 - **Deterministic Packaging:** Reproducible `.zip` engine with normalized timestamps guaranteeing bit-level artifact integrity.
@@ -355,7 +386,7 @@ Every release of OpenClone undergoes continuous automated verification:
 
 ---
 
-## 12. License & Ecosystem Governance
+## 13. License & Ecosystem Governance
 
 OpenClone is open-source software licensed under the **[MIT License](LICENSE)**.  
 Copyright (c) 2026 OpenClone Contributors.

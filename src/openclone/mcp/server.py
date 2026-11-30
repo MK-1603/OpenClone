@@ -650,6 +650,129 @@ TOOLS = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "openclone_list_integrations",
+        "description": "List all 10 external integrated repositories and their real-time statuses, categories, and methods.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "category": {"type": "string", "description": "Optional integration category filter."},
+                "status": {"type": "string", "description": "Optional status filter (e.g. READY, CONFIGURED)."},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_discover_capabilities",
+        "description": "Analyze user intent and selectively discover and activate matching skills, tools, and integrations.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "user_intent": {"type": "string", "description": "Natural language engineering request or project goal."},
+            },
+            "required": ["user_intent"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_recommend_ml_model",
+        "description": "Evaluate and recommend optimal machine learning and deep learning algorithms from the 20-model inventory.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "task_type": {
+                    "type": "string",
+                    "enum": [
+                        "regression",
+                        "binary_classification",
+                        "multiclass_classification",
+                        "clustering",
+                        "dimensionality_reduction",
+                        "density_estimation",
+                        "computer_vision",
+                        "nlp",
+                        "time_series",
+                        "graph_analysis",
+                    ],
+                    "description": "Target ML task type.",
+                },
+                "dataset_sample_count": {"type": "integer", "default": 1000, "description": "Estimated dataset sample count."},
+                "feature_dimension_count": {"type": "integer", "default": 10, "description": "Number of feature dimensions."},
+                "data_distribution": {"type": "string", "default": "tabular_dense", "description": "Data distribution format."},
+                "interpretability_priority": {"type": "string", "enum": ["high", "medium", "low"], "default": "medium", "description": "Interpretability requirement."},
+            },
+            "required": ["task_type"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_explain_ml_algorithm",
+        "description": "Retrieve comprehensive mathematical foundation, complexity, use cases, and code for any of the 20 ML algorithms.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "algorithm_id": {"type": "string", "description": "Algorithm ID (e.g. 'linear_regression', 'xgboost', 'k_means', 'transformers', 'gnn')."},
+            },
+            "required": ["algorithm_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_index_codebase",
+        "description": "Incrementally index codebase AST, mapping functions, classes, and module dependencies via Graphify.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "workspace_path": {"type": "string", "description": "Path to workspace root to index. Defaults to repository root."},
+                "query": {"type": "string", "description": "Optional symbol or file query to inspect relationships for."},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_audit_ui_impeccable",
+        "description": "Audit HTML/CSS/JSX markup against 4px/8px harmonic grid, typography scales, contrast, and anti-slop rules via Impeccable.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "content": {"type": "string", "description": "HTML, CSS, or JSX component content to audit."},
+                "target_name": {"type": "string", "default": "Component", "description": "Name or identifier of component."},
+            },
+            "required": ["content"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_generate_diagram",
+        "description": "Generate publication-grade Mermaid diagrams (architecture, sequence, ER, workflow) via Diagram Design.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "title": {"type": "string", "description": "Title of the diagram."},
+                "diagram_type": {
+                    "type": "string",
+                    "enum": ["architecture", "sequence", "database_er", "workflow", "state_machine", "component"],
+                    "default": "architecture",
+                },
+                "entities": {"type": "array", "items": {"type": "object"}, "description": "List of diagram entities {id, label, technology, subsystem}."},
+                "connections": {"type": "array", "items": {"type": "object"}, "description": "List of connections {source_id, target_id, label, protocol}."},
+            },
+            "required": ["title", "entities", "connections"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_humanize_prose",
+        "description": "Audit and refine technical documentation into natural, cadence-balanced professional prose eliminating robotic AI buzzwords.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "text": {"type": "string", "description": "Technical prose or markdown documentation draft to polish."},
+            },
+            "required": ["text"],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -1358,6 +1481,138 @@ class OpenCloneMCPServer:
             "instructions": "Copy and paste this markdown text directly into ChatGPT, Claude.ai, or Gemini for an external peer review.",
         }
 
+    def list_integrations(self, category: Optional[str] = None, status: Optional[str] = None) -> Dict[str, Any]:
+        """List all 10 external integrated repositories and their real-time statuses."""
+        from src.openclone.intelligence.integration_registry import IntegrationRegistry, IntegrationCategory, IntegrationStatus
+        reg = IntegrationRegistry()
+        cat = IntegrationCategory(category) if category else None
+        st = IntegrationStatus(status) if status else None
+        items = reg.list_all(category=cat, status=st)
+        return {"total_integrations": len(items), "integrations": [i.to_dict() for i in items]}
+
+    def discover_capabilities(self, user_intent: str) -> Dict[str, Any]:
+        """Selectively discover and activate matching capabilities without over-activation."""
+        from src.openclone.intelligence.core import get_intelligence_core
+        core = get_intelligence_core(self.root)
+        plan = core.plan_capabilities(user_intent)
+        return plan.to_dict()
+
+    def recommend_ml_model(
+        self,
+        task_type: str,
+        dataset_sample_count: int = 1000,
+        feature_dimension_count: int = 10,
+        data_distribution: str = "tabular_dense",
+        interpretability_priority: str = "medium",
+    ) -> Dict[str, Any]:
+        """Recommend optimal ML/DL algorithms from the 20-algorithm inventory."""
+        from src.openclone.intelligence.ml import ModelSelectionEngine, ModelRecommendationRequest, MLTaskType, InterpretabilityLevel
+        selector = ModelSelectionEngine()
+        req = ModelRecommendationRequest(
+            task_type=MLTaskType(task_type),
+            dataset_sample_count=dataset_sample_count,
+            feature_dimension_count=feature_dimension_count,
+            data_distribution=data_distribution,
+            interpretability_priority=InterpretabilityLevel(interpretability_priority),
+        )
+        candidates = selector.recommend_model(req)
+        return {
+            "recommended_algorithm": candidates[0].algorithm_id if candidates else None,
+            "ranked_candidates": [
+                {
+                    "algorithm_id": c.algorithm_id,
+                    "name": c.name,
+                    "fit_score": c.fit_score,
+                    "category": c.category.value,
+                    "rationale": c.rationale,
+                    "tradeoffs": c.tradeoffs,
+                }
+                for c in candidates
+            ],
+        }
+
+    def explain_ml_algorithm(self, algorithm_id: str) -> Dict[str, Any]:
+        """Explain mathematical foundation, complexity, and code for any of the 20 ML algorithms."""
+        from src.openclone.intelligence.ml import get_all_algorithms
+        algos = get_all_algorithms()
+        algo = algos.get(algorithm_id.lower())
+        if not algo:
+            raise ValueError(f"Unknown ML algorithm: '{algorithm_id}'. Must be one of: {list(algos.keys())}")
+        return algo.to_dict()
+
+    def index_codebase(self, workspace_path: Optional[str] = None, query: Optional[str] = None) -> Dict[str, Any]:
+        """Incrementally index codebase AST via Graphify."""
+        from src.openclone.intelligence.graphify_indexer import GraphifyCodebaseEngine
+        ws = Path(workspace_path) if workspace_path else self.root
+        engine = GraphifyCodebaseEngine(ws)
+        summary = engine.scan_and_index(max_files=100)
+        rel_results = engine.query_relationships(query) if query else {}
+        return {
+            "indexing_summary": summary,
+            "query_results": {
+                k: {
+                    "node_id": v["node"].id,
+                    "type": v["node"].node_type,
+                    "file": v["node"].file_path,
+                    "outgoing": v["outgoing_relations"],
+                    "incoming": v["incoming_relations"],
+                }
+                for k, v in rel_results.items()
+            },
+        }
+
+    def audit_ui_impeccable(self, content: str, target_name: str = "Component") -> Dict[str, Any]:
+        """Audit markup against 4px/8px harmonic grid and typography standards via Impeccable."""
+        from src.openclone.uiux.impeccable_auditor import ImpeccableAuditor
+        auditor = ImpeccableAuditor()
+        report = auditor.audit_css_or_markup(content, target_name)
+        return {
+            "target": report.target_name,
+            "grid_compliance_pct": report.grid_compliance_pct,
+            "typography_score": report.typography_score,
+            "wcag_contrast_pass": report.wcag_contrast_pass,
+            "grade": report.overall_quality_grade,
+            "spacing_anomalies": report.detected_spacing_anomalies,
+            "recommendations": report.typography_recommendations,
+        }
+
+    def generate_diagram(
+        self,
+        title: str,
+        diagram_type: str,
+        entities: List[Dict[str, Any]],
+        connections: List[Dict[str, Any]],
+    ) -> Dict[str, Any]:
+        """Generate publication-ready Mermaid diagrams via Diagram Design."""
+        from src.openclone.intelligence.diagrams import DiagramDesignEngine, DiagramSpecification, DiagramType, DiagramEntity, DiagramConnection
+        engine = DiagramDesignEngine()
+        spec = DiagramSpecification(
+            title=title,
+            diagram_type=DiagramType(diagram_type),
+            entities=[DiagramEntity(**e) for e in entities],
+            connections=[DiagramConnection(**c) for c in connections],
+        )
+        mermaid_code = engine.render_mermaid(spec)
+        return {
+            "title": title,
+            "diagram_type": diagram_type,
+            "mermaid_code": mermaid_code,
+        }
+
+    def humanize_prose(self, text: str) -> Dict[str, Any]:
+        """Audit and refine technical prose into cadence-balanced natural writing via Humanizer."""
+        from src.openclone.intelligence.docs import HumanizerDocumentationEngine
+        engine = HumanizerDocumentationEngine()
+        scorecard = engine.audit_prose(text)
+        polished = engine.humanize_text(text)
+        return {
+            "readability_grade": scorecard.final_readability_grade,
+            "cadence_score": scorecard.cadence_score,
+            "flagged_phrases": scorecard.flagged_robotic_phrases,
+            "suggestions": scorecard.suggested_improvements,
+            "humanized_prose": polished,
+        }
+
     def call_tool(self, name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
         """Dispatch tool invocation with argument validation."""
         if name == "openclone_get_status":
@@ -1497,6 +1752,45 @@ class OpenCloneMCPServer:
                 workspace_root=arguments.get("workspace_root"),
                 strict=arguments.get("strict", False),
             )
+        elif name == "openclone_list_integrations":
+            return self.list_integrations(arguments.get("category"), arguments.get("status"))
+        elif name == "openclone_discover_capabilities":
+            if "user_intent" not in arguments:
+                raise ValueError("Missing required argument: 'user_intent'")
+            return self.discover_capabilities(arguments["user_intent"])
+        elif name == "openclone_recommend_ml_model":
+            if "task_type" not in arguments:
+                raise ValueError("Missing required argument: 'task_type'")
+            return self.recommend_ml_model(
+                task_type=arguments["task_type"],
+                dataset_sample_count=arguments.get("dataset_sample_count", 1000),
+                feature_dimension_count=arguments.get("feature_dimension_count", 10),
+                data_distribution=arguments.get("data_distribution", "tabular_dense"),
+                interpretability_priority=arguments.get("interpretability_priority", "medium"),
+            )
+        elif name == "openclone_explain_ml_algorithm":
+            if "algorithm_id" not in arguments:
+                raise ValueError("Missing required argument: 'algorithm_id'")
+            return self.explain_ml_algorithm(arguments["algorithm_id"])
+        elif name == "openclone_index_codebase":
+            return self.index_codebase(arguments.get("workspace_path"), arguments.get("query"))
+        elif name == "openclone_audit_ui_impeccable":
+            if "content" not in arguments:
+                raise ValueError("Missing required argument: 'content'")
+            return self.audit_ui_impeccable(arguments["content"], arguments.get("target_name", "Component"))
+        elif name == "openclone_generate_diagram":
+            if "title" not in arguments or "entities" not in arguments or "connections" not in arguments:
+                raise ValueError("Missing required arguments for openclone_generate_diagram")
+            return self.generate_diagram(
+                title=arguments["title"],
+                diagram_type=arguments.get("diagram_type", "architecture"),
+                entities=arguments["entities"],
+                connections=arguments["connections"],
+            )
+        elif name == "openclone_humanize_prose":
+            if "text" not in arguments:
+                raise ValueError("Missing required argument: 'text'")
+            return self.humanize_prose(arguments["text"])
         elif self.canonical_registry.get(name):
             return self.gateway.execute(self.default_auth, name, arguments)
         else:
