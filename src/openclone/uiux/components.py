@@ -58,7 +58,6 @@ CANONICAL_COMPONENT_CATALOG: Dict[str, ComponentSpec] = {
             InteractionState.HOVER,
             InteractionState.FOCUS,
             InteractionState.ACTIVE,
-            InteractionState.PRESSED,
             InteractionState.DISABLED,
             InteractionState.LOADING,
         ],

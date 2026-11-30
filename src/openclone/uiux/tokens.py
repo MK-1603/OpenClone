@@ -1,8 +1,8 @@
-"""Granular UI/UX Visual Engineering & Token System.
+"""Granular UI/UX Visual Engineering & Token System (v2.0).
 
 Implements exact mathematical color intelligence (HEX, RGB, HSL, OKLCH, WCAG contrast),
 systematic typography scales, 22-step spacing scale, dimension matrix,
-border/radius specifications, elevation shadows, and interaction states.
+border/radius specifications, elevation shadows, and the complete 15 UI operational states.
 """
 
 from __future__ import annotations
@@ -119,23 +119,19 @@ class ColorEngine:
     @classmethod
     def rgb_to_oklch(cls, r: int, g: int, b: int) -> OKLCHColor:
         """Calculate OKLCH color coordinates from sRGB via linear RGB and LMS color matrices."""
-        # Step 1: sRGB to linear sRGB
         def to_linear(c: float) -> float:
             return c / 12.92 if c <= 0.04045 else math.pow((c + 0.055) / 1.055, 2.4)
 
         lr, lg, lb = to_linear(r / 255.0), to_linear(g / 255.0), to_linear(b / 255.0)
 
-        # Step 2: Linear sRGB to approximate LMS coordinates
         l_ = math.pow(max(0.0, 0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb), 1.0 / 3.0)
         m_ = math.pow(max(0.0, 0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb), 1.0 / 3.0)
         s_ = math.pow(max(0.0, 0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb), 1.0 / 3.0)
 
-        # Step 3: Oklab L, a, b coordinates
         L = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_
         a = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_
         b_coord = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_
 
-        # Step 4: Polar coordinates Chroma and Hue
         C = math.sqrt(a * a + b_coord * b_coord)
         H = (math.atan2(b_coord, a) * 180.0 / math.pi) % 360.0
 
@@ -236,7 +232,7 @@ CANONICAL_SPACING_SCALE: Dict[int, str] = {
 
 
 # ==============================================================================
-# 4. DIMENSION ENGINEERING (Exact Heights, Widths, Boundaries)
+# 4. DIMENSION ENGINEERING
 # ==============================================================================
 
 @dataclass
@@ -264,10 +260,10 @@ INPUT_DIMENSIONS: Dict[str, ComponentDimensionSpec] = {
 }
 
 CONTAINER_MAX_WIDTHS: Dict[str, str] = {
-    "compact": "448px",      # Form dialogs, login cards
-    "standard": "896px",     # Document reading, articles
-    "dashboard": "1280px",   # Standard SaaS application grid
-    "fluid-wide": "1536px",  # Full analytical dashboards
+    "compact": "448px",
+    "standard": "896px",
+    "dashboard": "1280px",
+    "fluid-wide": "1536px",
 }
 
 
@@ -299,18 +295,146 @@ SPECULAR_TOP_LIGHT: str = "inset 0 1px 0 0 rgba(255, 255, 255, 0.06)"
 
 
 # ==============================================================================
-# 6. INTERACTION STATES MATRIX
+# 6. COMPLETE 15 UI OPERATIONAL STATES (v2.0)
 # ==============================================================================
 
-class InteractionState(str, Enum):
+class UIState(str, Enum):
+    """The complete 15 canonical operational UI states."""
     DEFAULT = "default"
     HOVER = "hover"
     FOCUS = "focus"
     ACTIVE = "active"
-    PRESSED = "pressed"
     SELECTED = "selected"
     DISABLED = "disabled"
     LOADING = "loading"
-    SUCCESS = "success"
-    ERROR = "error"
+    SKELETON = "skeleton"
     EMPTY = "empty"
+    ERROR = "error"
+    SUCCESS = "success"
+    VALIDATION = "validation"
+    OFFLINE = "offline"
+    PERMISSION_DENIED = "permission_denied"
+    PARTIAL_DATA = "partial_data"
+
+
+# Backward compatibility alias
+InteractionState = UIState
+
+
+@dataclass
+class UIStateSpecification:
+    """Canonical specification and CSS rules for an operational UI state."""
+    state: UIState
+    description: str
+    visual_feedback: str
+    accessibility_requirement: str
+    example_css: str
+
+
+CANONICAL_UI_STATES: Dict[UIState, UIStateSpecification] = {
+    UIState.DEFAULT: UIStateSpecification(
+        state=UIState.DEFAULT,
+        description="Resting state under normal operating conditions.",
+        visual_feedback="Base surface tone, standard 1px border, subtle resting shadow.",
+        accessibility_requirement="Baseline text contrast >= 4.5:1 (7:1 for obsidian).",
+        example_css="background: var(--surface-2); border: 1px solid var(--border-subtle);",
+    ),
+    UIState.HOVER: UIStateSpecification(
+        state=UIState.HOVER,
+        description="Pointer hovering over interactive target.",
+        visual_feedback="2px lift (translateY(-2px)) or surface illumination step.",
+        accessibility_requirement="Must also be accessible via keyboard focus.",
+        example_css="transform: translateY(-2px); border-color: var(--border-strong);",
+    ),
+    UIState.FOCUS: UIStateSpecification(
+        state=UIState.FOCUS,
+        description="Keyboard or programmatic focus-visible landed on control.",
+        visual_feedback="High-contrast 2px outline in primary accent with 2px offset.",
+        accessibility_requirement="Strict WCAG 2.4.7 focus visibility; never suppress outline.",
+        example_css="outline: 2px solid var(--accent-primary); outline-offset: 2px;",
+    ),
+    UIState.ACTIVE: UIStateSpecification(
+        state=UIState.ACTIVE,
+        description="Control actively pressed / clicked by user.",
+        visual_feedback="1px downward depression (translateY(1px) scale(0.985)) with instant 90ms release.",
+        accessibility_requirement="Tactile feedback confirmation for touch and pointer.",
+        example_css="transform: translateY(1px) scale(0.985);",
+    ),
+    UIState.SELECTED: UIStateSpecification(
+        state=UIState.SELECTED,
+        description="Item or row actively chosen or toggled on.",
+        visual_feedback="Accent surface tint (5-10% opacity) and distinct checkmark or border.",
+        accessibility_requirement="Declare aria-selected='true' or aria-checked='true'.",
+        example_css="background: rgba(59, 130, 246, 0.1); border-color: #3B82F6;",
+    ),
+    UIState.DISABLED: UIStateSpecification(
+        state=UIState.DISABLED,
+        description="Control temporarily inactive or unavailable.",
+        visual_feedback="Opacity 0.45, cursor: not-allowed, pointer-events: none.",
+        accessibility_requirement="Declare aria-disabled='true'; explain why if clicked.",
+        example_css="opacity: 0.45; cursor: not-allowed; pointer-events: none;",
+    ),
+    UIState.LOADING: UIStateSpecification(
+        state=UIState.LOADING,
+        description="Action in progress with indeterminate or progress duration.",
+        visual_feedback="Compact spinner or inline progress bar inside button.",
+        accessibility_requirement="Declare aria-busy='true' and announce via screen reader.",
+        example_css="cursor: wait; opacity: 0.8;",
+    ),
+    UIState.SKELETON: UIStateSpecification(
+        state=UIState.SKELETON,
+        description="Initial load placeholder matching incoming content layout.",
+        visual_feedback="Shimmering animated gradient mask running strictly on GPU compositor.",
+        accessibility_requirement="Preserve fixed container bounds (CLS < 0.05).",
+        example_css="background: linear-gradient(90deg, #18181C 25%, #27272A 50%, #18181C 75%);",
+    ),
+    UIState.EMPTY: UIStateSpecification(
+        state=UIState.EMPTY,
+        description="Container or table has zero data records.",
+        visual_feedback="Structured empty state card with authentic vector mark and primary CTA.",
+        accessibility_requirement="Clear explanation that zero items currently exist.",
+        example_css="padding: 48px; text-align: center;",
+    ),
+    UIState.ERROR: UIStateSpecification(
+        state=UIState.ERROR,
+        description="Input validation failed or operation encountered failure.",
+        visual_feedback="High-contrast rose border (#EF4444) and helper error message.",
+        accessibility_requirement="Declare aria-invalid='true' and link error via aria-describedby.",
+        example_css="border-color: #EF4444; color: #FCA5A5;",
+    ),
+    UIState.SUCCESS: UIStateSpecification(
+        state=UIState.SUCCESS,
+        description="Operation completed or input validated successfully.",
+        visual_feedback="Emerald border (#10B981) and subtle checkmark icon.",
+        accessibility_requirement="Announce success state via polite live region.",
+        example_css="border-color: #10B981; color: #6EE7B7;",
+    ),
+    UIState.VALIDATION: UIStateSpecification(
+        state=UIState.VALIDATION,
+        description="Asynchronous inline field validation in progress.",
+        visual_feedback="Subtle pulsating dot next to input field.",
+        accessibility_requirement="Do not lock UI while validating in background.",
+        example_css="border-color: #F59E0B;",
+    ),
+    UIState.OFFLINE: UIStateSpecification(
+        state=UIState.OFFLINE,
+        description="Network connection lost; operating in local cached mode.",
+        visual_feedback="Yellow/Amber banner with offline indicator and retry button.",
+        accessibility_requirement="Inform user that mutations will sync upon reconnect.",
+        example_css="background: rgba(245, 158, 11, 0.15); border-color: #F59E0B;",
+    ),
+    UIState.PERMISSION_DENIED: UIStateSpecification(
+        state=UIState.PERMISSION_DENIED,
+        description="Authenticated user lacks necessary role privileges.",
+        visual_feedback="Shield lock icon with 'Access Restricted' title and request link.",
+        accessibility_requirement="Provide clear explanation and contact administrator CTA.",
+        example_css="background: var(--surface-1); border: 1px dashed var(--border-strong);",
+    ),
+    UIState.PARTIAL_DATA: UIStateSpecification(
+        state=UIState.PARTIAL_DATA,
+        description="Secondary service degraded; primary data loaded with fallback.",
+        visual_feedback="Telemetry card loaded with subtle 'Service Degraded' warning badge.",
+        accessibility_requirement="Differentiate between verified and unverified telemetry.",
+        example_css="opacity: 0.9;",
+    ),
+}

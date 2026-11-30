@@ -1,15 +1,18 @@
-"""OpenClone UI/UX Engineering Intelligence System.
+"""OpenClone UI/UX Engineering Intelligence System (v2.0).
 
 Centralized subsystem providing professional-grade visual, structural, and lifecycle engineering:
 - 16 Design Phases across 6 Stages
 - Design Lifecycle Orchestrator with 3 Operating Modes (A: New Product, B: Redesign, C: Design-to-Code)
-- 20 UI/UX Engineering Domains
+- 20 UI/UX Engineering Domains (v2.0 Master Taxonomy)
 - 28 Outdated Design Anti-Patterns Registry & Static Scanner
 - 6 Sequential Quality Checkpoints & Centralized Design Quality Gate
 - 14 Modern Design Patterns Registry (Bento, Command Palette, Minimalist, Data-Dense)
+- Complete 15 Canonical Operational UI States
+- Specialized Engineering (AI UX, Data Visualization, Form UX, Platform Conventions)
+- Post-Launch UX Intelligence & Continuous Optimization
 - Granular Color, Typography, Spacing, Dimension, and Elevation Tokens
-- Reusable Component Specifications with 6-State Operational Matrices
-- 17 Specialized UI/UX Engineering Agent Roles
+- Reusable Component Specifications with 15-State Operational Coverage
+- 21 Specialized UI/UX Engineering Agent Roles
 """
 
 from openclone.uiux.phases import (
@@ -57,6 +60,7 @@ from openclone.uiux.tokens import (
     BUTTON_DIMENSIONS,
     CANONICAL_SPACING_SCALE,
     CANONICAL_TYPOGRAPHY_SCALE,
+    CANONICAL_UI_STATES,
     ColorEngine,
     ColorScaleStep,
     ColorToken,
@@ -67,6 +71,8 @@ from openclone.uiux.tokens import (
     OKLCHColor,
     SPECULAR_TOP_LIGHT,
     TypographyToken,
+    UIState,
+    UIStateSpecification,
 )
 from openclone.uiux.components import (
     CANONICAL_COMPONENT_CATALOG,
@@ -84,6 +90,21 @@ from openclone.uiux.quality import (
     QualityScorecard,
     QualitySeverity,
     UIUXQualityAuditor,
+)
+from openclone.uiux.specialized import (
+    AIUXSpecification,
+    CANONICAL_CHART_SPECS,
+    CANONICAL_PLATFORM_SPECS,
+    DataVizChartSpec,
+    FormUXRules,
+    PlatformUXSpec,
+    TargetPlatform,
+)
+from openclone.uiux.analytics import (
+    DesignImprovementProposal,
+    PostLaunchUXIntelligenceEngine,
+    UXInteractionTelemetry,
+    UXIssueCategory,
 )
 from openclone.uiux.registry import (
     CANONICAL_UIUX_AGENTS,
@@ -124,6 +145,23 @@ __all__ = [
     "CANONICAL_DESIGN_PATTERNS",
     "ModernDesignPattern",
     "PatternCategory",
+    # 15 Operational States
+    "UIState",
+    "UIStateSpecification",
+    "CANONICAL_UI_STATES",
+    "InteractionState",
+    # Specialized Engineering & Analytics
+    "AIUXSpecification",
+    "DataVizChartSpec",
+    "CANONICAL_CHART_SPECS",
+    "FormUXRules",
+    "TargetPlatform",
+    "PlatformUXSpec",
+    "CANONICAL_PLATFORM_SPECS",
+    "UXInteractionTelemetry",
+    "DesignImprovementProposal",
+    "UXIssueCategory",
+    "PostLaunchUXIntelligenceEngine",
     # Tokens & Scales
     "ColorEngine",
     "ColorScaleStep",
@@ -137,7 +175,6 @@ __all__ = [
     "CONTAINER_MAX_WIDTHS",
     "ELEVATION_SHADOWS",
     "SPECULAR_TOP_LIGHT",
-    "InteractionState",
     "ComponentCategory",
     "ComponentSpec",
     "CANONICAL_COMPONENT_CATALOG",

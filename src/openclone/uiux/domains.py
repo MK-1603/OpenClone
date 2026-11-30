@@ -1,8 +1,26 @@
-"""The 20 UI/UX Engineering Domains of OpenClone.
+"""The 20 UI/UX Engineering Domains of OpenClone (v2.0 Master Architecture).
 
-Defines the centralized UI/UX Engineering Department covering the complete design lifecycle:
-From Design Strategy and UX Research to Granular Component Architecture, Accessibility,
-and Design Optimization.
+Centralizes the UI/UX Engineering Department covering:
+01. Design Strategy & Product Discovery
+02. UX Research & User Intelligence
+03. Information Architecture
+04. User Journey & Flow Engineering
+05. Content Design & UX Writing
+06. Wireframe Engineering
+07. Visual Design Engineering
+08. Design System Engineering
+09. Typography & Color Engineering
+10. Layout & Dimension Engineering
+11. Component Engineering
+12. Interaction & Motion Engineering
+13. Responsive & Adaptive Engineering
+14. Accessibility Engineering
+15. AI UX Engineering
+16. Data Visualization Engineering
+17. Platform-Specific UX Engineering
+18. Design Validation & Testing
+19. Design Operations & Governance
+20. UX Analytics & Continuous Optimization
 """
 
 from __future__ import annotations
@@ -16,23 +34,23 @@ class UIUXDomainId(str, Enum):
     D01_DESIGN_STRATEGY = "01-design-strategy"
     D02_UX_RESEARCH = "02-ux-research"
     D03_INFORMATION_ARCHITECTURE = "03-information-architecture"
-    D04_USER_EXPERIENCE_ARCHITECTURE = "04-user-experience-architecture"
-    D05_USER_FLOW_ENGINEERING = "05-user-flow-engineering"
+    D04_USER_JOURNEY_FLOW = "04-user-journey-flow-engineering"
+    D05_CONTENT_DESIGN = "05-content-design-ux-writing"
     D06_WIREFRAME_ENGINEERING = "06-wireframe-engineering"
-    D07_VISUAL_INTERFACE_DESIGN = "07-visual-interface-design"
+    D07_VISUAL_DESIGN = "07-visual-design-engineering"
     D08_DESIGN_SYSTEM_ENGINEERING = "08-design-system-engineering"
-    D09_COMPONENT_ARCHITECTURE = "09-component-architecture"
-    D10_INTERACTION_DESIGN = "10-interaction-design"
-    D11_RESPONSIVE_ENGINEERING = "11-responsive-engineering"
-    D12_TYPOGRAPHY_ENGINEERING = "12-typography-engineering"
-    D13_COLOR_ENGINEERING = "13-color-engineering"
-    D14_LAYOUT_ENGINEERING = "14-layout-engineering"
-    D15_ACCESSIBILITY_ENGINEERING = "15-accessibility-engineering"
-    D16_MOTION_ANIMATION_ENGINEERING = "16-motion-animation-engineering"
-    D17_DESIGN_TO_CODE_ENGINEERING = "17-design-to-code-engineering"
-    D18_VISUAL_QUALITY_ASSURANCE = "18-visual-quality-assurance"
-    D19_USABILITY_TESTING = "19-usability-testing"
-    D20_DESIGN_OPTIMIZATION = "20-design-optimization"
+    D09_TYPOGRAPHY_COLOR = "09-typography-color-engineering"
+    D10_LAYOUT_DIMENSION = "10-layout-dimension-engineering"
+    D11_COMPONENT_ENGINEERING = "11-component-engineering"
+    D12_INTERACTION_MOTION = "12-interaction-motion-engineering"
+    D13_RESPONSIVE_ADAPTIVE = "13-responsive-adaptive-engineering"
+    D14_ACCESSIBILITY_ENGINEERING = "14-accessibility-engineering"
+    D15_AI_UX_ENGINEERING = "15-ai-ux-engineering"
+    D16_DATA_VISUALIZATION = "16-data-visualization-engineering"
+    D17_PLATFORM_SPECIFIC_UX = "17-platform-specific-ux-engineering"
+    D18_DESIGN_VALIDATION = "18-design-validation-testing"
+    D19_DESIGN_OPERATIONS = "19-design-operations-governance"
+    D20_UX_ANALYTICS = "20-ux-analytics-optimization"
 
 
 @dataclass
@@ -65,22 +83,22 @@ class UIUXDomainDefinition:
 CANONICAL_UIUX_DOMAINS: Dict[UIUXDomainId, UIUXDomainDefinition] = {
     UIUXDomainId.D01_DESIGN_STRATEGY: UIUXDomainDefinition(
         domain_id=UIUXDomainId.D01_DESIGN_STRATEGY,
-        title="Design Strategy",
+        title="Design Strategy & Product Discovery",
         lead_role="Principal UI/UX Architect",
-        description="Aligns product market goals, brand aesthetics, competitive landscape, and UX vision into clear engineering principles.",
+        description="Aligns product vision, target audience, business goals, and competitive UX differentiation into an actionable design strategy.",
         responsibilities=[
             "Establish product archetype (SaaS, Mobile, Developer Tool, AI Swarm).",
             "Define visual aesthetic direction (Obsidian Luxury, Swiss Minimalist, Technical Utility).",
-            "Set measurable UX metrics (Task Completion Time, Error Rates, Cognitive Load).",
+            "Formulate measurable UX KPIs (Task Completion Time, Error Rates, Cognitive Load).",
         ],
         inputs=["Business Requirements", "Market Context", "Product Archetype"],
-        outputs=["Design Strategy Brief", "UX Vision Document"],
-        skills=["design-taste-frontend", "ux-pro"],
+        outputs=["PRODUCT_DESIGN_BRIEF.md", "UX Vision Document"],
+        skills=["product-discovery", "design-taste-frontend", "ux-pro"],
         dependencies=[],
     ),
     UIUXDomainId.D02_UX_RESEARCH: UIUXDomainDefinition(
         domain_id=UIUXDomainId.D02_UX_RESEARCH,
-        title="UX Research",
+        title="UX Research & User Intelligence",
         lead_role="UX Researcher",
         description="Conducts discovery, user problem framing, behavioral modeling, Jobs-To-Be-Done (JTBD), and persona definitions.",
         responsibilities=[
@@ -88,8 +106,8 @@ CANONICAL_UIUX_DOMAINS: Dict[UIUXDomainId, UIUXDomainDefinition] = {
             "Map user pain points and workflow bottlenecks.",
             "Validate mental models for technical and operational users.",
         ],
-        inputs=["Design Strategy Brief", "User Interviews", "Analytics Data"],
-        outputs=["User Personas", "JTBD Matrix", "Research Insights Report"],
+        inputs=["PRODUCT_DESIGN_BRIEF.md", "User Interviews", "Analytics Data"],
+        outputs=["USER_RESEARCH_REPORT.md", "JTBD Matrix"],
         skills=["ux-pro"],
         dependencies=[UIUXDomainId.D01_DESIGN_STRATEGY],
     ),
@@ -101,42 +119,42 @@ CANONICAL_UIUX_DOMAINS: Dict[UIUXDomainId, UIUXDomainDefinition] = {
         responsibilities=[
             "Design site maps, navigation drawer trees, and breadcrumb structures.",
             "Classify content into primary, secondary, and contextual tiers.",
-            "Eliminate dead ends and deep nesting.",
+            "Eliminate dead ends and keep click depth <= 3 clicks.",
         ],
-        inputs=["Research Insights Report", "Product Features List"],
-        outputs=["Site Map", "Navigation Hierarchy", "Taxonomy Specification"],
+        inputs=["USER_RESEARCH_REPORT.md", "Product Features List"],
+        outputs=["INFORMATION_ARCHITECTURE.md", "Sitemap Tree"],
         skills=["ux-pro"],
         dependencies=[UIUXDomainId.D02_UX_RESEARCH],
     ),
-    UIUXDomainId.D04_USER_EXPERIENCE_ARCHITECTURE: UIUXDomainDefinition(
-        domain_id=UIUXDomainId.D04_USER_EXPERIENCE_ARCHITECTURE,
-        title="User Experience Architecture",
-        lead_role="UX Architect",
-        description="Governs page-level floorplans, spatial section pacing, container models, and cognitive focus.",
-        responsibilities=[
-            "Enforce one primary hero per screen height (1440x900).",
-            "Establish progressive disclosure patterns for complex data.",
-            "Define application workspace layout schemas (Master-Detail, Full-Bleed Canvas, Single-Pane Deck).",
-        ],
-        inputs=["Navigation Hierarchy", "Taxonomy Specification"],
-        outputs=["Workspace Layout Schemas", "Page Floorplan Manifest"],
-        skills=["ux-pro", "design-taste-frontend"],
-        dependencies=[UIUXDomainId.D03_INFORMATION_ARCHITECTURE],
-    ),
-    UIUXDomainId.D05_USER_FLOW_ENGINEERING: UIUXDomainDefinition(
-        domain_id=UIUXDomainId.D05_USER_FLOW_ENGINEERING,
-        title="User Flow Engineering",
+    UIUXDomainId.D04_USER_JOURNEY_FLOW: UIUXDomainDefinition(
+        domain_id=UIUXDomainId.D04_USER_JOURNEY_FLOW,
+        title="User Journey & Flow Engineering",
         lead_role="User Flow Designer",
-        description="Maps step-by-step task completion pathways, decision points, validation gates, and error recovery routes.",
+        description="Constructs end-to-end user journeys, decision trees, task completion pathways, and guaranteed error recovery routes.",
         responsibilities=[
             "Construct end-to-end user journey diagrams with branching logic.",
             "Ensure recovery paths for every potential error or network failure.",
-            "Minimize click count and form friction on critical conversion tasks.",
+            "Map authentication, permission gating, and empty state transitions.",
         ],
-        inputs=["Page Floorplan Manifest", "JTBD Matrix"],
-        outputs=["User Flow Diagrams", "Decision & Validation Trees"],
+        inputs=["INFORMATION_ARCHITECTURE.md", "JTBD Matrix"],
+        outputs=["USER_PERSONAS_AND_JOURNEYS.md", "USER_FLOW_SPECIFICATION.md"],
         skills=["ux-pro"],
-        dependencies=[UIUXDomainId.D04_USER_EXPERIENCE_ARCHITECTURE],
+        dependencies=[UIUXDomainId.D03_INFORMATION_ARCHITECTURE],
+    ),
+    UIUXDomainId.D05_CONTENT_DESIGN: UIUXDomainDefinition(
+        domain_id=UIUXDomainId.D05_CONTENT_DESIGN,
+        title="Content Design & UX Writing",
+        lead_role="Content Strategist",
+        description="Authors concise, truthful, human-crafted microcopy, action labels, empty states, and compassionate error recovery guidance.",
+        responsibilities=[
+            "Eliminate generic AI buzzwords (e.g. 'Unleash Power', 'Magical Experience').",
+            "Write clear, actionable error messages with recovery links.",
+            "Standardize terminology glossary across all views and buttons.",
+        ],
+        inputs=["USER_FLOW_SPECIFICATION.md"],
+        outputs=["SCREEN_CONTENT_SPECIFICATION.md", "UX Microcopy Inventory"],
+        skills=["ux-pro", "design-taste-frontend"],
+        dependencies=[UIUXDomainId.D04_USER_JOURNEY_FLOW],
     ),
     UIUXDomainId.D06_WIREFRAME_ENGINEERING: UIUXDomainDefinition(
         domain_id=UIUXDomainId.D06_WIREFRAME_ENGINEERING,
@@ -146,25 +164,25 @@ CANONICAL_UIUX_DOMAINS: Dict[UIUXDomainId, UIUXDomainDefinition] = {
         responsibilities=[
             "Define layout zoning for desktop (1440px), tablet (1024px), and mobile (390px).",
             "Position essential inputs, primary CTA anchors, and telemetry feeds.",
-            "Verify information hierarchy before styling begins.",
+            "Produce low-fidelity macro layouts and high-fidelity dimensional compositions.",
         ],
-        inputs=["User Flow Diagrams", "Workspace Layout Schemas"],
-        outputs=["Structural Wireframes", "Layout Zoning Blueprints"],
-        skills=["ux-pro"],
-        dependencies=[UIUXDomainId.D05_USER_FLOW_ENGINEERING],
+        inputs=["SCREEN_CONTENT_SPECIFICATION.md"],
+        outputs=["LOW_FIDELITY_WIREFRAMES.md", "HIGH_FIDELITY_WIREFRAMES.md"],
+        skills=["ux-pro", "responsive-engineering"],
+        dependencies=[UIUXDomainId.D05_CONTENT_DESIGN],
     ),
-    UIUXDomainId.D07_VISUAL_INTERFACE_DESIGN: UIUXDomainDefinition(
-        domain_id=UIUXDomainId.D07_VISUAL_INTERFACE_DESIGN,
-        title="Visual Interface Design",
-        lead_role="UI Designer",
-        description="Crafts high-fidelity visual representations, surfaces, borders, iconography, and luxury aesthetic details.",
+    UIUXDomainId.D07_VISUAL_DESIGN: UIUXDomainDefinition(
+        domain_id=UIUXDomainId.D07_VISUAL_DESIGN,
+        title="Visual Design Engineering",
+        lead_role="Senior UI Designer",
+        description="Crafts high-fidelity visual representations, obsidian surfaces, specular edge highlights, and luxury aesthetic details.",
         responsibilities=[
-            "Implement obsidian surface elevation hierarchy with top specular edge lights.",
-            "Design authentic data displays, cards, badges, and controls.",
-            "Eliminate AI tropes (purple gradient slop, unmotivated blur blobs).",
+            "Curate moodboards and establish visual aesthetic style.",
+            "Implement obsidian surface elevation hierarchy (#050506 canvas, #111114 card).",
+            "Incorporate genuine vector iconography and authentic interface fragments.",
         ],
-        inputs=["Structural Wireframes", "Design Strategy Brief"],
-        outputs=["High-Fidelity UI Specs", "Visual Theme Profiles"],
+        inputs=["HIGH_FIDELITY_WIREFRAMES.md", "PRODUCT_DESIGN_BRIEF.md"],
+        outputs=["VISUAL_DIRECTION.md", "HIGH_FIDELITY_UI_SPECIFICATION.md"],
         skills=["design-taste-frontend", "design-system-engineering"],
         dependencies=[UIUXDomainId.D06_WIREFRAME_ENGINEERING],
     ),
@@ -178,189 +196,189 @@ CANONICAL_UIUX_DOMAINS: Dict[UIUXDomainId, UIUXDomainDefinition] = {
             "Provide light, dark, and system theme mode persistence.",
             "Compile design tokens into CSS variables, Tailwind configs, and JSON artifacts.",
         ],
-        inputs=["High-Fidelity UI Specs", "Visual Theme Profiles"],
-        outputs=["Design Tokens Registry", "CSS Theme Custom Properties", "Tailwind Theme Extension"],
+        inputs=["VISUAL_DIRECTION.md"],
+        outputs=["DESIGN_SYSTEM.md", "CSS Theme Custom Properties", "Tailwind Theme Extension"],
         skills=["design-system-engineering"],
-        dependencies=[UIUXDomainId.D07_VISUAL_INTERFACE_DESIGN],
+        dependencies=[UIUXDomainId.D07_VISUAL_DESIGN],
     ),
-    UIUXDomainId.D09_COMPONENT_ARCHITECTURE: UIUXDomainDefinition(
-        domain_id=UIUXDomainId.D09_COMPONENT_ARCHITECTURE,
-        title="Component Architecture",
-        lead_role="Component Architect",
-        description="Specifies granular component contracts, variants, dimensional bounding boxes, and slots.",
+    UIUXDomainId.D09_TYPOGRAPHY_COLOR: UIUXDomainDefinition(
+        domain_id=UIUXDomainId.D09_TYPOGRAPHY_COLOR,
+        title="Typography & Color Engineering",
+        lead_role="Typography & Color Specialist",
+        description="Manages 18-token modular type scales, negative tracking, tabular numerics, and multi-color-space OKLCH color palettes.",
         responsibilities=[
-            "Specify button, input, card, modal, and data table variants.",
-            "Define explicit dimensions (sm: 28px, md: 36px, lg: 44px, xl: 52px).",
-            "Enforce strict prop contracts and composability.",
+            "Calculate exact WCAG relative luminance and contrast ratios (>= 4.5:1 text, >= 14:1 obsidian).",
+            "Generate 50-950 color steps with perceptual lightness grading.",
+            "Enforce tight negative header tracking and tabular numerics for real-time telemetry.",
         ],
-        inputs=["Design Tokens Registry"],
-        outputs=["Component Specification Library", "Component Props Contract"],
-        skills=["design-system-engineering", "frontend-engineering"],
-        dependencies=[UIUXDomainId.D08_DESIGN_SYSTEM_ENGINEERING],
-    ),
-    UIUXDomainId.D10_INTERACTION_DESIGN: UIUXDomainDefinition(
-        domain_id=UIUXDomainId.D10_INTERACTION_DESIGN,
-        title="Interaction Design",
-        lead_role="Interaction Designer",
-        description="Engineers discrete interaction states (Hover, Active, Focus, Pressed, Disabled) and tactile feedback.",
-        responsibilities=[
-            "Implement 1px button depression and scale 0.985 on `:active`.",
-            "Provide 2px lift and soft shadow expansion on linked cards.",
-            "Ensure keyboard focus-visible rings with 2px offset.",
-        ],
-        inputs=["Component Specification Library"],
-        outputs=["6-State Component Matrix", "Tactile Interaction Rules"],
-        skills=["motion-design", "design-taste-frontend"],
-        dependencies=[UIUXDomainId.D09_COMPONENT_ARCHITECTURE],
-    ),
-    UIUXDomainId.D11_RESPONSIVE_ENGINEERING: UIUXDomainDefinition(
-        domain_id=UIUXDomainId.D11_RESPONSIVE_ENGINEERING,
-        title="Responsive Engineering",
-        lead_role="Responsive Design Engineer",
-        description="Governs multi-viewport adaptations, fluid layouts, touch targets, and mobile-first ergonomics.",
-        responsibilities=[
-            "Enforce 48px minimum touch targets on mobile viewports.",
-            "Adapt layouts seamlessly across 320px, 390px, 768px, 1024px, 1440px, and ultrawide.",
-            "Eliminate horizontal scroll overflows.",
-        ],
-        inputs=["Component Specification Library", "Layout Zoning Blueprints"],
-        outputs=["Responsive Breakpoint Matrix", "Touch Target Audit Report"],
-        skills=["responsive-engineering"],
-        dependencies=[UIUXDomainId.D09_COMPONENT_ARCHITECTURE],
-    ),
-    UIUXDomainId.D12_TYPOGRAPHY_ENGINEERING: UIUXDomainDefinition(
-        domain_id=UIUXDomainId.D12_TYPOGRAPHY_ENGINEERING,
-        title="Typography Engineering",
-        lead_role="Typography Specialist",
-        description="Manages modular type scales, line-height ratios, negative tracking, and tabular numeric telemetry.",
-        responsibilities=[
-            "Implement Major Third modular scale with tight negative header tracking.",
-            "Enforce `tabular-nums` for all real-time metrics, counters, and prices.",
-            "Configure variable font loading and robust fallback font stacks.",
-        ],
-        inputs=["Design Tokens Registry"],
-        outputs=["Typography Token Scale", "Font Face Configuration"],
+        inputs=["DESIGN_SYSTEM.md"],
+        outputs=["Color Token Palette", "Typography Token Scale", "WCAG Contrast Audit"],
         skills=["typography-standards", "design-system-engineering"],
         dependencies=[UIUXDomainId.D08_DESIGN_SYSTEM_ENGINEERING],
     ),
-    UIUXDomainId.D13_COLOR_ENGINEERING: UIUXDomainDefinition(
-        domain_id=UIUXDomainId.D13_COLOR_ENGINEERING,
-        title="Color Engineering",
-        lead_role="Color System Specialist",
-        description="Generates mathematically balanced color palettes across HEX, RGB, HSL, and OKLCH with WCAG contrast verification.",
-        responsibilities=[
-            "Calculate exact WCAG 2.1 relative luminance and contrast ratios.",
-            "Generate 50-950 color steps with perceptual lightness grading.",
-            "Map semantic roles (Success, Warning, Error, Info, Surface, Text).",
-        ],
-        inputs=["Visual Theme Profiles"],
-        outputs=["Full Color Token Palette", "Contrast Verification Matrix"],
-        skills=["design-system-engineering"],
-        dependencies=[UIUXDomainId.D08_DESIGN_SYSTEM_ENGINEERING],
-    ),
-    UIUXDomainId.D14_LAYOUT_ENGINEERING: UIUXDomainDefinition(
-        domain_id=UIUXDomainId.D14_LAYOUT_ENGINEERING,
-        title="Layout Engineering",
+    UIUXDomainId.D10_LAYOUT_DIMENSION: UIUXDomainDefinition(
+        domain_id=UIUXDomainId.D10_LAYOUT_DIMENSION,
+        title="Layout & Dimension Engineering",
         lead_role="Layout Engineer",
-        description="Executes Flexbox, CSS Grid, container queries, and the 22-step spacing scale.",
+        description="Executes Flexbox, CSS Grid, container queries, exact bounding boxes, and the 22-step spatial scale.",
         responsibilities=[
             "Implement CSS Grid systems with consistent gap tokens.",
             "Enforce maximum content boundaries (compact: 448px, standard: 896px, dashboard: 1280px).",
             "Govern Z-index stacking context tiers (0-1000).",
         ],
-        inputs=["Workspace Layout Schemas", "Design Tokens Registry"],
-        outputs=["Layout Grid Templates", "Spacing Constraint Matrix"],
+        inputs=["HIGH_FIDELITY_WIREFRAMES.md", "DESIGN_SYSTEM.md"],
+        outputs=["Layout Grid Templates", "22-Step Spacing Constraint Matrix"],
         skills=["responsive-engineering", "frontend-engineering"],
         dependencies=[UIUXDomainId.D08_DESIGN_SYSTEM_ENGINEERING],
     ),
-    UIUXDomainId.D15_ACCESSIBILITY_ENGINEERING: UIUXDomainDefinition(
-        domain_id=UIUXDomainId.D15_ACCESSIBILITY_ENGINEERING,
+    UIUXDomainId.D11_COMPONENT_ENGINEERING: UIUXDomainDefinition(
+        domain_id=UIUXDomainId.D11_COMPONENT_ENGINEERING,
+        title="Component Engineering",
+        lead_role="Component Architect",
+        description="Specifies granular component contracts, dimensional bounds, variants, and complete 15-state operational coverage.",
+        responsibilities=[
+            "Specify button, input, card, modal, and data table variants.",
+            "Define explicit dimensions (sm: 28px, md: 36px, lg: 44px, xl: 52px).",
+            "Enforce strict prop contracts, slots, and accessible composability.",
+        ],
+        inputs=["DESIGN_SYSTEM.md", "HIGH_FIDELITY_UI_SPECIFICATION.md"],
+        outputs=["Component Specification Library", "Component Props Contracts"],
+        skills=["design-system-engineering", "frontend-engineering"],
+        dependencies=[UIUXDomainId.D10_LAYOUT_DIMENSION],
+    ),
+    UIUXDomainId.D12_INTERACTION_MOTION: UIUXDomainDefinition(
+        domain_id=UIUXDomainId.D12_INTERACTION_MOTION,
+        title="Interaction & Motion Engineering",
+        lead_role="Motion Designer",
+        description="Engineers discrete interaction states, 1px active press depression, and 60fps compositor spring physics.",
+        responsibilities=[
+            "Animate strictly 'transform' and 'opacity' to prevent layout thrashing.",
+            "Implement snappy (400/30) and smooth (260/24) harmonic springs.",
+            "Enforce prefers-reduced-motion instant cut fallbacks.",
+        ],
+        inputs=["Component Specification Library"],
+        outputs=["INTERACTION_AND_MOTION_SPECIFICATION.md", "Spring Animation Library"],
+        skills=["motion-design", "design-taste-frontend"],
+        dependencies=[UIUXDomainId.D11_COMPONENT_ENGINEERING],
+    ),
+    UIUXDomainId.D13_RESPONSIVE_ADAPTIVE: UIUXDomainDefinition(
+        domain_id=UIUXDomainId.D13_RESPONSIVE_ADAPTIVE,
+        title="Responsive & Adaptive Engineering",
+        lead_role="Responsive Design Engineer",
+        description="Governs multi-viewport adaptations, fluid layouts, touch targets (>= 48px), and mobile-first ergonomics.",
+        responsibilities=[
+            "Enforce 48px minimum touch targets on mobile viewports.",
+            "Adapt layouts seamlessly across 320px, 390px, 768px, 1024px, 1440px, and ultrawide.",
+            "Eliminate horizontal scroll overflows and restructure desktop tables into mobile summary cards.",
+        ],
+        inputs=["HIGH_FIDELITY_UI_SPECIFICATION.md"],
+        outputs=["Responsive Breakpoint Matrix", "Touch Target Audit Report"],
+        skills=["responsive-engineering"],
+        dependencies=[UIUXDomainId.D11_COMPONENT_ENGINEERING],
+    ),
+    UIUXDomainId.D14_ACCESSIBILITY_ENGINEERING: UIUXDomainDefinition(
+        domain_id=UIUXDomainId.D14_ACCESSIBILITY_ENGINEERING,
         title="Accessibility Engineering",
         lead_role="Accessibility Auditor",
-        description="Validates WCAG 2.2 AA/AAA compliance, screen reader tree, ARIA attributes, and keyboard traps.",
+        description="Validates WCAG 2.2 AA/AAA compliance, screen reader tree, ARIA attributes, and keyboard focus traps.",
         responsibilities=[
-            "Verify minimum 4.5:1 text contrast (7:1 for high-contrast obsidian).",
-            "Ensure full keyboard navigation with visible focus indicators.",
+            "Verify minimum 4.5:1 text contrast (7:1 for obsidian luxury text).",
+            "Ensure full keyboard navigation with visible 2px focus indicators.",
             "Validate semantic landmarks and ARIA live regions for streaming content.",
         ],
-        inputs=["High-Fidelity UI Specs", "Full Color Token Palette"],
-        outputs=["WCAG Compliance Audit", "Accessibility Remediation Plan"],
+        inputs=["HIGH_FIDELITY_UI_SPECIFICATION.md", "Color Token Palette"],
+        outputs=["WCAG 2.2 Compliance Audit", "Accessibility Remediation Plan"],
         skills=["accessibility-engineering"],
-        dependencies=[UIUXDomainId.D13_COLOR_ENGINEERING],
+        dependencies=[UIUXDomainId.D09_TYPOGRAPHY_COLOR],
     ),
-    UIUXDomainId.D16_MOTION_ANIMATION_ENGINEERING: UIUXDomainDefinition(
-        domain_id=UIUXDomainId.D16_MOTION_ANIMATION_ENGINEERING,
-        title="Motion and Animation Engineering",
-        lead_role="Motion Designer",
-        description="Implements 60fps compositor physics springs, entrance choreography, and `prefers-reduced-motion`.",
+    UIUXDomainId.D15_AI_UX_ENGINEERING: UIUXDomainDefinition(
+        domain_id=UIUXDomainId.D15_AI_UX_ENGINEERING,
+        title="AI UX Engineering",
+        lead_role="AI UX Architect",
+        description="Designs streaming markdown feeds, agent reasoning collapsibles, prompt command decks, citations, and human-in-the-loop sign-offs.",
         responsibilities=[
-            "Animate strictly `transform` and `opacity` to avoid reflows.",
-            "Implement snappy (400/30) and smooth (260/24) harmonic springs.",
-            "Enforce zero-motion instant cut fallbacks for reduced-motion users.",
+            "Design streaming token rendering with non-flickering cursor.",
+            "Construct collapsible reasoning drawers showing agent thoughts and tool arguments.",
+            "Integrate cryptographic approval digest badges for high-risk operations.",
         ],
-        inputs=["Component Specification Library", "Tactile Interaction Rules"],
-        outputs=["Motion Tokens Configuration", "Spring Animation Library"],
-        skills=["motion-design"],
-        dependencies=[UIUXDomainId.D10_INTERACTION_DESIGN],
+        inputs=["HIGH_FIDELITY_UI_SPECIFICATION.md"],
+        outputs=["AI Interface Blueprint", "Human-in-the-Loop Interaction Specification"],
+        skills=["ai-engineering", "design-taste-frontend"],
+        dependencies=[UIUXDomainId.D11_COMPONENT_ENGINEERING],
     ),
-    UIUXDomainId.D17_DESIGN_TO_CODE_ENGINEERING: UIUXDomainDefinition(
-        domain_id=UIUXDomainId.D17_DESIGN_TO_CODE_ENGINEERING,
-        title="Design-to-Code Engineering",
-        lead_role="Design-to-Code Engineer",
-        description="Translates design specs, token mappings, and component blueprints into production React, Vue, Svelte, or HTML/CSS.",
+    UIUXDomainId.D16_DATA_VISUALIZATION: UIUXDomainDefinition(
+        domain_id=UIUXDomainId.D16_DATA_VISUALIZATION,
+        title="Data Visualization Engineering",
+        lead_role="Data Visualization Specialist",
+        description="Designs accessible SVG sparklines, time-series charts, tabular data grids, and real-time telemetry gauges.",
         responsibilities=[
-            "Generate type-safe component code with clean prop interfaces.",
-            "Bind CSS theme variables to JSX/HTML without hardcoded hex values.",
-            "Include proper ARIA attributes and 6-state styling.",
+            "Ensure accessible color palettes for multi-series charts.",
+            "Enforce tabular numeric alignment (`tabular-nums`) for jitter-free real-time updates.",
+            "Design empty and partial data fallbacks for all chart containers.",
         ],
-        inputs=["Component Specification Library", "Design Tokens Registry", "Motion Tokens Configuration"],
-        outputs=["Production UI Components", "Component Unit Tests"],
-        skills=["frontend-engineering", "design-taste-frontend"],
-        dependencies=[UIUXDomainId.D09_COMPONENT_ARCHITECTURE, UIUXDomainId.D16_MOTION_ANIMATION_ENGINEERING],
+        inputs=["DESIGN_SYSTEM.md", "Component Specification Library"],
+        outputs=["Data Visualization Standards", "Telemetry Widget Blueprint"],
+        skills=["data-engineering", "design-system-engineering"],
+        dependencies=[UIUXDomainId.D11_COMPONENT_ENGINEERING],
     ),
-    UIUXDomainId.D18_VISUAL_QUALITY_ASSURANCE: UIUXDomainDefinition(
-        domain_id=UIUXDomainId.D18_VISUAL_QUALITY_ASSURANCE,
-        title="Visual Quality Assurance",
-        lead_role="Visual QA Engineer",
-        description="Performs headless CDP browser audits, pixel regression checks, and anti-AI-slop rule enforcement.",
+    UIUXDomainId.D17_PLATFORM_SPECIFIC_UX: UIUXDomainDefinition(
+        domain_id=UIUXDomainId.D17_PLATFORM_SPECIFIC_UX,
+        title="Platform-Specific UX Engineering",
+        lead_role="Platform UX Specialist",
+        description="Adapts interface patterns to native platform conventions across Web, PWA, iOS, Android, and Desktop.",
         responsibilities=[
-            "Capture screenshots across 1440, 1024, 768, and 390 viewports.",
-            "Run static anti-slop code scans (`scripts/audit-slop.mjs`).",
+            "Respect iOS safe-area insets (`env(safe-area-inset-bottom)`).",
+            "Configure Android back-gesture ergonomics and PWA offline manifests.",
+            "Integrate desktop hotkeys (`Cmd+K`, `Esc`) and multi-window windowing bounds.",
+        ],
+        inputs=["Component Specification Library"],
+        outputs=["Platform Adaptation Matrix", "Native Gesture Specification"],
+        skills=["responsive-engineering", "frontend-engineering"],
+        dependencies=[UIUXDomainId.D13_RESPONSIVE_ADAPTIVE],
+    ),
+    UIUXDomainId.D18_DESIGN_VALIDATION: UIUXDomainDefinition(
+        domain_id=UIUXDomainId.D18_DESIGN_VALIDATION,
+        title="Design Validation & Testing",
+        lead_role="Design QA Engineer",
+        description="Performs automated headless CDP browser audits, 6 quality checkpoints, and anti-pattern enforcement.",
+        responsibilities=[
+            "Evaluate Checkpoints A through F across the 16 design phases.",
+            "Scan for the 28 outdated design anti-patterns (AP-001 to AP-028).",
             "Verify finish gate compliance (`scripts/gate.mjs -> GATE: PASS`).",
         ],
-        inputs=["Production UI Components", "High-Fidelity UI Specs"],
-        outputs=["Visual QA Scorecard", "Pixel Difference Report"],
+        inputs=["HIGH_FIDELITY_UI_SPECIFICATION.md", "DESIGN_SYSTEM.md"],
+        outputs=["DESIGN_VALIDATION_REPORT.md", "Checkpoint Evaluation Scorecards"],
         skills=["testing-verification", "design-taste-frontend"],
-        dependencies=[UIUXDomainId.D17_DESIGN_TO_CODE_ENGINEERING],
+        dependencies=[UIUXDomainId.D14_ACCESSIBILITY_ENGINEERING, UIUXDomainId.D12_INTERACTION_MOTION],
     ),
-    UIUXDomainId.D19_USABILITY_TESTING: UIUXDomainDefinition(
-        domain_id=UIUXDomainId.D19_USABILITY_TESTING,
-        title="Usability Testing",
-        lead_role="Usability Specialist",
-        description="Executes cognitive walkthroughs, task completion verification, and friction audits.",
+    UIUXDomainId.D19_DESIGN_OPERATIONS: UIUXDomainDefinition(
+        domain_id=UIUXDomainId.D19_DESIGN_OPERATIONS,
+        title="Design Operations & Governance",
+        lead_role="Design Governance Lead",
+        description="Governs design decision records (DDRs), token versioning, component change impact analysis, and developer handoff packages.",
         responsibilities=[
-            "Test primary conversion flows against acceptance criteria.",
-            "Identify cognitive hesitation points and ambiguous label copy.",
-            "Verify error recovery and field validation messaging.",
+            "Track design decision records (DDRs) with rationale and impact analysis.",
+            "Assemble production developer handoff package with token code exports.",
+            "Manage design debt and token deprecation lifecycles.",
         ],
-        inputs=["Production UI Components", "User Flow Diagrams"],
-        outputs=["Usability Friction Report", "Task Success Metrics"],
-        skills=["ux-pro"],
-        dependencies=[UIUXDomainId.D17_DESIGN_TO_CODE_ENGINEERING],
+        inputs=["DESIGN_VALIDATION_REPORT.md", "DESIGN_SYSTEM.md"],
+        outputs=["DESIGN_HANDOFF_PACKAGE.md", "Design Decision Records"],
+        skills=["design-system-engineering", "frontend-engineering"],
+        dependencies=[UIUXDomainId.D18_DESIGN_VALIDATION],
     ),
-    UIUXDomainId.D20_DESIGN_OPTIMIZATION: UIUXDomainDefinition(
-        domain_id=UIUXDomainId.D20_DESIGN_OPTIMIZATION,
-        title="Design Optimization",
-        lead_role="Design Optimization Specialist",
-        description="Optimizes Core Web Vitals (CLS < 0.05, INP < 150ms, LCP < 1.5s), CSS bundle size, and render performance.",
+    UIUXDomainId.D20_UX_ANALYTICS: UIUXDomainDefinition(
+        domain_id=UIUXDomainId.D20_UX_ANALYTICS,
+        title="UX Analytics & Continuous Optimization",
+        lead_role="UX Optimization Specialist",
+        description="Directs post-launch user telemetry, funnel completion analysis, Core Web Vitals audits, and continuous design experimentation.",
         responsibilities=[
-            "Eliminate Cumulative Layout Shift by reserving image and container heights.",
-            "Purge unused CSS and optimize font subsets.",
-            "Audit frame rate budget to guarantee 60 FPS on standard displays.",
+            "Monitor Core Web Vitals (CLS < 0.05, INP < 150ms, LCP < 1.5s).",
+            "Analyze user task completion drop-offs without invading user privacy.",
+            "Formulate evidence-based design optimization proposals for the next iteration.",
         ],
-        inputs=["Production UI Components", "Visual QA Scorecard"],
-        outputs=["Performance Optimization Report", "Optimized Asset Bundle"],
-        skills=["performance-engineering", "frontend-engineering"],
-        dependencies=[UIUXDomainId.D18_VISUAL_QUALITY_ASSURANCE],
+        inputs=["Production User Telemetry", "DESIGN_HANDOFF_PACKAGE.md"],
+        outputs=["UX Analytics & Optimization Report", "Continuous Iteration Plan"],
+        skills=["performance-engineering", "ux-pro"],
+        dependencies=[UIUXDomainId.D19_DESIGN_OPERATIONS],
     ),
 }

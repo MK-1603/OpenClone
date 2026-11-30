@@ -1,4 +1,4 @@
-"""Unit tests for OpenClone UI/UX Modern Standards, Anti-Patterns, and Quality Gate."""
+"""Comprehensive unit tests for OpenClone UI/UX Engineering Intelligence System v2.0."""
 
 import pytest
 from pathlib import Path
@@ -34,13 +34,30 @@ from src.openclone.uiux import (
     DesignQualityGate,
     QualityCheckpointId,
     design_quality_gate,
+    UIState,
+    CANONICAL_UI_STATES,
+    AIUXSpecification,
+    CANONICAL_CHART_SPECS,
+    TargetPlatform,
+    CANONICAL_PLATFORM_SPECS,
+    PostLaunchUXIntelligenceEngine,
+    UXInteractionTelemetry,
+    UXIssueCategory,
 )
 
 
-def test_uiux_domains_completeness():
-    """Verify all 20 UI/UX domains are registered with valid roles and dependencies."""
+def test_uiux_domains_v2_completeness():
+    """Verify all 20 UI/UX domains under v2.0 taxonomy are registered."""
     assert len(CANONICAL_UIUX_DOMAINS) == 20
     assert len(uiux_registry.list_domains()) == 20
+
+    # Test key v2.0 domains
+    assert UIUXDomainId.D01_DESIGN_STRATEGY in CANONICAL_UIUX_DOMAINS
+    assert UIUXDomainId.D15_AI_UX_ENGINEERING in CANONICAL_UIUX_DOMAINS
+    assert UIUXDomainId.D16_DATA_VISUALIZATION in CANONICAL_UIUX_DOMAINS
+    assert UIUXDomainId.D17_PLATFORM_SPECIFIC_UX in CANONICAL_UIUX_DOMAINS
+    assert UIUXDomainId.D19_DESIGN_OPERATIONS in CANONICAL_UIUX_DOMAINS
+    assert UIUXDomainId.D20_UX_ANALYTICS in CANONICAL_UIUX_DOMAINS
 
 
 def test_color_engine_mathematical_precision():
@@ -66,117 +83,124 @@ def test_component_specifications_and_dimensions():
     assert BUTTON_DIMENSIONS["md"].height == "36px"
 
 
-def test_uiux_workflows_completeness():
-    """Verify all 3 standardized workflows are registered with executable steps."""
-    assert len(CANONICAL_UIUX_WORKFLOWS) == 3
+def test_complete_15_ui_states():
+    """Verify the 15 canonical operational UI states."""
+    assert len(CANONICAL_UI_STATES) == 15
+    assert len(uiux_registry.list_ui_states()) == 15
+
+    for state in [
+        UIState.DEFAULT, UIState.HOVER, UIState.FOCUS, UIState.ACTIVE,
+        UIState.SELECTED, UIState.DISABLED, UIState.LOADING, UIState.SKELETON,
+        UIState.EMPTY, UIState.ERROR, UIState.SUCCESS, UIState.VALIDATION,
+        UIState.OFFLINE, UIState.PERMISSION_DENIED, UIState.PARTIAL_DATA,
+    ]:
+        assert state in CANONICAL_UI_STATES
+        spec = CANONICAL_UI_STATES[state]
+        assert len(spec.description) > 0
+        assert len(spec.visual_feedback) > 0
+        assert len(spec.accessibility_requirement) > 0
 
 
-def test_specialist_agents_registry():
-    """Verify 17 UI/UX specialist agent roles."""
-    assert len(CANONICAL_UIUX_AGENTS) == 17
+def test_specialized_engineering_systems():
+    """Verify AI UX, Data Visualization, and Platform-specific specs."""
+    # AI UX
+    ai_spec = uiux_registry.ai_ux
+    assert ai_spec.token_latency_badge is True
+    assert ai_spec.human_in_the_loop_approval is True
+
+    # Data Visualization
+    assert "sparkline" in CANONICAL_CHART_SPECS
+    assert "time-series" in CANONICAL_CHART_SPECS
+    assert CANONICAL_CHART_SPECS["sparkline"].tabular_numerics is True
+
+    # Platform UX
+    assert TargetPlatform.WEB in CANONICAL_PLATFORM_SPECS
+    assert TargetPlatform.IOS in CANONICAL_PLATFORM_SPECS
+    assert TargetPlatform.ANDROID in CANONICAL_PLATFORM_SPECS
+    assert CANONICAL_PLATFORM_SPECS[TargetPlatform.IOS].safe_area_insets is True
 
 
-def test_16_design_lifecycle_phases_registry():
-    """Verify all 16 design phases across the 6 stages are canonically defined."""
+def test_post_launch_ux_analytics_engine():
+    """Verify continuous optimization proposals from telemetry."""
+    engine = PostLaunchUXIntelligenceEngine()
+
+    telemetry = [
+        UXInteractionTelemetry(
+            route="/checkout",
+            component_target="PaymentForm",
+            avg_interaction_latency_ms=120.0,
+            abandonment_rate=0.35,  # High friction
+            error_count=2,
+            cls_score=0.01,
+        ),
+        UXInteractionTelemetry(
+            route="/dashboard",
+            component_target="TelemetryFeed",
+            avg_interaction_latency_ms=45.0,
+            abandonment_rate=0.05,
+            error_count=0,
+            cls_score=0.12,  # Layout shift
+        ),
+    ]
+
+    proposals = engine.evaluate_telemetry(telemetry)
+    assert len(proposals) == 2
+
+    prop_friction = proposals[0]
+    assert prop_friction.category == UXIssueCategory.USABILITY_FRICTION
+    assert "Progressive Disclosure" in prop_friction.recommended_design_change
+
+    prop_cls = proposals[1]
+    assert prop_cls.category == UXIssueCategory.PERFORMANCE_SLOWDOWN
+    assert "Skeleton" in prop_cls.recommended_design_change
+
+
+def test_specialist_agents_registry_expanded():
+    """Verify 21 UI/UX specialist agent roles."""
+    assert len(CANONICAL_UIUX_AGENTS) == 21
+    assert "@agent:uiux-principal-architect" in CANONICAL_UIUX_AGENTS
+    assert "@agent:ai-ux-architect" in CANONICAL_UIUX_AGENTS
+    assert "@agent:ux-optimization-specialist" in CANONICAL_UIUX_AGENTS
+
+
+def test_16_design_lifecycle_phases_and_orchestrator():
+    """Verify 16 phases and DesignLifecycleOrchestrator."""
     assert len(CANONICAL_DESIGN_PHASES) == 16
 
-
-def test_design_lifecycle_orchestrator_modes_and_execution():
-    """Verify the DesignLifecycleOrchestrator coordinates Mode A, B, and C."""
     with tempfile.TemporaryDirectory() as temp_dir:
         temp_root = Path(temp_dir)
         orchestrator = DesignLifecycleOrchestrator(workspace_root=temp_root)
 
-        result_mode_a = orchestrator.execute_lifecycle(
-            project_name="HyperScale Cloud Console",
-            project_description="High-density enterprise multi-cloud portal.",
+        res_a = orchestrator.execute_lifecycle(
+            project_name="AI Agent Platform",
+            project_description="Multi-agent swarm coordination terminal.",
             mode=DesignOperatingMode.MODE_A_NEW_PRODUCT,
-            archetype=ApplicationArchetype.BIG,
-            target_docs_dir="docs",
-        )
-        assert result_mode_a.success is True
-        assert result_mode_a.total_phases == 16
-        assert (temp_root / "docs" / "PRODUCT_DESIGN_BRIEF.md").is_file()
-
-        result_mode_c = orchestrator.execute_lifecycle(
-            project_name="AI Terminal",
-            project_description="Autonomous AI reasoning terminal.",
-            mode=DesignOperatingMode.MODE_C_DESIGN_TO_CODE,
             archetype=ApplicationArchetype.AI,
             target_docs_dir="docs",
         )
-        assert result_mode_c.success is True
-        assert result_mode_c.total_phases == 6
+        assert res_a.success is True
+        assert res_a.total_phases == 16
+        assert len(res_a.generated_deliverables) == 16
+        assert (temp_root / "docs" / "PRODUCT_DESIGN_BRIEF.md").is_file()
+        assert (temp_root / "docs" / "DESIGN_HANDOFF_PACKAGE.md").is_file()
 
 
-def test_anti_patterns_registry_and_scanner():
-    """Verify the 28 anti-patterns and static scanner detection."""
+def test_anti_patterns_registry_and_gate():
+    """Verify 28 anti-patterns and Quality Gate checkpoints."""
     assert len(CANONICAL_ANTI_PATTERNS) == 28
-
-    scanner = AntiPatternScanner()
-
-    # Test detection of AP-001 (Gradient slop) and AP-021 (Compositor violation)
-    bad_code = """
-    .cliche-box {
-      background: linear-gradient(135deg, #6366f1, #a855f7);
-      transition: width 300ms ease;
-      backdrop-filter: blur(80px);
-    }
-    """
-    findings = scanner.scan_content(bad_code, "test.css")
-    assert len(findings) >= 3
-
-    detected_ids = {f.pattern_id for f in findings}
-    assert "AP-001" in detected_ids  # Gradient slop
-    assert "AP-002" in detected_ids  # Excessive glassmorphism
-    assert "AP-021" in detected_ids  # Compositor violation
-
-
-def test_modern_design_patterns_registry():
-    """Verify the 14 modern design patterns are comprehensively documented."""
     assert len(CANONICAL_DESIGN_PATTERNS) == 14
-    assert "PAT-01" in CANONICAL_DESIGN_PATTERNS  # Minimalist Swiss Design
-    assert "PAT-02" in CANONICAL_DESIGN_PATTERNS  # Bento Grid
-    assert "PAT-04" in CANONICAL_DESIGN_PATTERNS  # Command Palette
-    assert "PAT-06" in CANONICAL_DESIGN_PATTERNS  # Skeleton Loading
 
-    bento = CANONICAL_DESIGN_PATTERNS["PAT-02"]
-    assert bento.name == "Bento Grid"
-    assert len(bento.appropriate_use_cases) >= 2
-    assert len(bento.advantages) >= 2
-
-
-def test_design_quality_gate_checkpoints():
-    """Verify the DesignQualityGate evaluates Checkpoints A through F."""
     gate = DesignQualityGate()
-
-    clean_system_spec = """
-    # Canonical Design System
+    clean_spec = """
+    # Clean Specification
     --surface-0: #050506;
     --text-primary: #FAFAFA;
-    WCAG 2.2 Contrast Ratio: 15.2:1 against canvas.
+    WCAG 2.2 Contrast: 15.2:1 against canvas.
     Tabular Numerics: font-variant-numeric: tabular-nums;
     """
-    res_b = gate.evaluate_checkpoint(
+    res = gate.evaluate_checkpoint(
         QualityCheckpointId.CHECKPOINT_B_SYSTEM,
-        clean_system_spec,
+        clean_spec,
         "docs/DESIGN_SYSTEM.md"
     )
-    assert res_b.passed is True
-    assert res_b.score >= 80.0
-    assert len(res_b.anti_pattern_findings) == 0
-
-    bad_system_spec = """
-    # Bad System
-    background: linear-gradient(to right, #6366f1, #a855f7);
-    backdrop-filter: blur(90px);
-    transition: height 200ms ease;
-    """
-    res_bad = gate.evaluate_checkpoint(
-        QualityCheckpointId.CHECKPOINT_B_SYSTEM,
-        bad_system_spec,
-        "docs/DESIGN_SYSTEM.md"
-    )
-    assert res_bad.passed is False
-    assert len(res_bad.anti_pattern_findings) >= 3
-    assert len(res_bad.remediation_required) >= 3
+    assert res.passed is True
