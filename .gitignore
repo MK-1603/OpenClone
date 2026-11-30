@@ -84,6 +84,9 @@ htmlcov/
 *.egg-info/
 /dist/
 /build/
+*.zip
+*.tar.gz
+*.tgz
 !integrations/stitch/build/
 !integrations/stitch/build/**
 

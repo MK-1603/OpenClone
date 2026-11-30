@@ -58,7 +58,7 @@ To prevent AI slope, context bloat, and license contamination, OpenClone enforce
 - **What was reused:** Prompt instructions and anti-slop guidelines.
 - **What was not reused:** Unrelated skills in parent repository.
 - **Why:** Bounded to the requested `skills/frontend-design` directory.
-- **Implementation Location:** [`skills/taste-skill/`](../../framework/skills/taste-skill/).
+- **Implementation Location:** [`skills/taste-skill/`](../../skills/taste-skill/).
 - **Test:** Taste Skill instruction audit suite.
 
 #### UI-006: Leonxlnx/taste-skill (MIT)

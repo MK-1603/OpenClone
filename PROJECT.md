@@ -83,7 +83,7 @@ All metrics below are verified directly against the active repository filesystem
 | **Supported Host Environments** | **7** | [`adapters/`](adapters/) and [`global/hosts/`](global/hosts/) | Verified by `tests/test_host_packaging.py` |
 | **JSON Schemas** | **10** | [`framework/schemas/`](framework/schemas/) (Draft 2020-12) | Meta-validated by `tools/validate_repository.py` |
 | **Automated Tests (Python pytest)** | **118** | [`tests/`](tests/) (118 passed in ~14s) | `pytest tests/` (100% pass) |
-| **Automated Tests (Node.js Governance)** | **13** | [`framework/skills/taste-skill/tests/`](framework/skills/taste-skill/tests/) | `node framework/skills/taste-skill/tests/test-governance.mjs` |
+| **Automated Tests (Node.js Governance)** | **13** | [`skills/taste-skill/tests/`](skills/taste-skill/tests/) | `node skills/taste-skill/tests/test-governance.mjs` |
 | **Total Automated Tests** | **131** | Automated test harnesses | **131 passed, 0 failed** |
 | **Relative Markdown Links** | **479** | Repository-wide across 746 files | Verified by `tools/check_links.py` (**0 broken**) |
 
@@ -165,7 +165,7 @@ Every requirement is audited against actual source implementation and test evide
 | `REQ-GLO-001` | **Transactional Global Installation:** Detect installed AI hosts on developer machine, copy global core governance, record installed SHA-256 file manifest, create backups on overwrite, and verify parity. | `MUST` | `VERIFIED` | Installer Test | `src/openclone/installer/`, `global/installer/` | `tests/test_installer.py`, `tests/test_global_install.py` pass |
 | `REQ-GLO-002` | **Standardized Host Packaging:** Pre-package native manifests, plugin declarations, and rule files for Antigravity, Claude Code, Codex, Cursor, VS Code, ChatGPT, and Generic MCP. | `MUST` | `VERIFIED` | Packaging Test | `global/hosts/`, `adapters/` | `tests/test_host_packaging.py` passes 7/7 test suites |
 | `REQ-PRJ-001` | **Project Source-of-Truth Contract:** Initialize and validate project lifecycle assets (`PROJECT.md`, `AGENTS.md`, `.openclone/`) without overwriting existing user-owned content. | `MUST` | `VERIFIED` | CLI Test | `tools/openclone_runtime/project.py` | `tests/test_project_lifecycle.py` passes 5/5 test suites |
-| `REQ-UX-001` | **Anti-AI-Slop Visual Governance:** Detect and flag generic visual clichés (unwarranted purple gradients, excessive blur blobs, meaningless buzzword pills) before frontend code generation. | `MUST` | `VERIFIED` | Node.js Test | `framework/skills/taste-skill/` | `test-governance.mjs` passes 13/13 test cases |
+| `REQ-UX-001` | **Anti-AI-Slop Visual Governance:** Detect and flag generic visual clichés (unwarranted purple gradients, excessive blur blobs, meaningless buzzword pills) before frontend code generation. | `MUST` | `VERIFIED` | Node.js Test | `skills/taste-skill/` | `test-governance.mjs` passes 13/13 test cases |
 | `REQ-UX-002` | **User-Choice Design Token Patterns:** Provide token specifications and WCAG 2.2 AA compliant guidelines for Glassmorphism, Neumorphism, Minimal Swiss, and Brutalism. | `SHOULD` | `VERIFIED` | Specification Inspection | `framework/domains/05-UX-UI-ENGINEERING/` | File exists, links valid, referenced in MCP guidance |
 | `REQ-DEP-001` | **Application Build-to-Deployment Pipeline:** Formalize standard 6-stage lifecycle for application compilation, container build, preview validation, and governed production deployment. | `SHOULD` | `PARTIALLY_IMPLEMENTED` | Schema & Spec Inspection | `framework/workflows/WF-014-*.md`, `framework/schemas/deployment-profile.schema.json` | Schema valid; actual execution delegated to external cloud CLIs |
 | `REQ-SEC-001` | **Pinned Security Scanners Policy:** Maintain immutable 40-character commit SHA pins for 14 security analyzers and CI actions in `security/scanners.lock.json`. | `MUST` | `VERIFIED` | Integrity Test | `security/scanners.lock.json`, `.github/workflows/security.yml` | `tools/validate_repository.py` verifies all 14 pins |
@@ -204,7 +204,7 @@ Every requirement is audited against actual source implementation and test evide
 A release or milestone in OpenClone is declared complete **only** when all of the following conditions are independently verified:
 - [x] Repository validator ([`tools/validate_repository.py`](tools/validate_repository.py)) reports **0 errors and 0 warnings**.
 - [x] All 118 Python unit and integration tests pass cleanly via pytest (`pytest tests/`).
-- [x] All 13 Taste Skill governance tests pass cleanly (`node framework/skills/taste-skill/tests/test-governance.mjs`).
+- [x] All 13 Taste Skill governance tests pass cleanly (`node skills/taste-skill/tests/test-governance.mjs`).
 - [x] All 479 relative Markdown links across 746 files are verified valid by [`tools/check_links.py`](tools/check_links.py) (**0 broken links**).
 - [x] Global installation and uninstallation verified with temporary home isolation and SHA-256 manifest parity ([`global/installer/verify-global.py`](global/installer/verify-global.py)).
 - [x] All 14 security scanner entries in [`security/scanners.lock.json`](security/scanners.lock.json) remain pinned to valid 40-character commit SHAs.

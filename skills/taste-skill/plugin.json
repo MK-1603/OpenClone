@@ -7,6 +7,6 @@
   "engines": {
     "antigravity": ">=1.0.0"
   },
-  "skills": ["skills/taste-skill"],
+  "skills": ["."],
   "homepage": "https://github.com/Leonxlnx/taste-skill"
 }

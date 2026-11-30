@@ -226,8 +226,8 @@ class SkillRegistry:
             pre_build_gates=["plan-check.mjs pass (GATE: READY)"],
             finish_gates=["gate.mjs pass (GATE: PASS)", "Zero slop cliches confirmed"],
             verification=["Headless browser visual inspection", "DOM snapshot assertion"],
-            path="framework/skills/taste-skill/SKILL.md",
-            fallback_paths=["skills/taste-skill/SKILL.md", "framework/skills/taste-skill", "skills/taste-skill"],
+            path="skills/taste-skill/SKILL.md",
+            fallback_paths=["framework/skills/taste-skill/SKILL.md", "skills/taste-skill"],
             maturity=SkillMaturity.L5_VERIFIED,
         ))
 

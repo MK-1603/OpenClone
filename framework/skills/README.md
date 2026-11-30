@@ -10,7 +10,7 @@ This directory contains reusable, versioned, independently verifiable engineerin
 
 ### UI/UX, Design Systems & Frontend
 - [`ux-pro/`](ux-pro/SKILL.md) — **UX Pro Skill (v1.0.0, Precedence 8)**: User research, product UX, information architecture, primary user journeys, critical task decision flows, interaction models, UX writing, and usability testing.
-- [`taste-skill/`](taste-skill/SKILL.md) — **Taste Skill (v2.6.0, Precedence 10)**: Core anti-AI-slop design governance, visual hierarchy, responsive layout, and adaptive design intelligence.
+- [`taste-skill/`](../../skills/taste-skill/SKILL.md) — **Taste Skill (v2.6.0, Precedence 10)**: Core anti-AI-slop design governance, visual hierarchy, responsive layout, and adaptive design intelligence.
 - [`design-system-engineering/`](design-system-engineering/SKILL.md) — **Design System Engineering Skill (v1.0.0, Precedence 12)**: Tiered design tokens, theme architecture (light/dark/custom), component primitives, variant matrices, and design governance.
 - [`responsive-engineering/`](responsive-engineering/SKILL.md) — **Responsive Engineering Skill (v1.0.0, Precedence 14)**: Mobile-first responsive development, standard 11-tier viewport matrix (320px to 1440px+), touch target sizing (44x44px), adaptive navigation, and zero overflow.
 - [`accessibility-engineering/`](accessibility-engineering/SKILL.md) — **Accessibility Engineering Skill (v1.0.0, Precedence 16)**: Semantic HTML, WCAG 2.2 AA standards, keyboard navigation, modal focus trapping, visible focus rings, screen reader landmarks, and reduced motion.

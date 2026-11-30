@@ -34,7 +34,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SKILL = join(ROOT, 'skills', 'taste-skill');
+const SKILL = existsSync(join(ROOT, 'skills', 'taste-skill')) ? join(ROOT, 'skills', 'taste-skill') : ROOT;
 const argv = process.argv.slice(2);
 const opt = (n, d) => { const i = argv.indexOf('--' + n); return i < 0 ? d : argv[i + 1]; };
 const CHECK = opt('check', join(SKILL, 'scripts', 'consistency.mjs'));
