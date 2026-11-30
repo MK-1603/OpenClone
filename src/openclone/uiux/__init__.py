@@ -4,10 +4,12 @@ Centralized subsystem providing professional-grade visual, structural, and lifec
 - 16 Design Phases across 6 Stages
 - Design Lifecycle Orchestrator with 3 Operating Modes (A: New Product, B: Redesign, C: Design-to-Code)
 - 20 UI/UX Engineering Domains
+- 28 Outdated Design Anti-Patterns Registry & Static Scanner
+- 6 Sequential Quality Checkpoints & Centralized Design Quality Gate
+- 14 Modern Design Patterns Registry (Bento, Command Palette, Minimalist, Data-Dense)
 - Granular Color, Typography, Spacing, Dimension, and Elevation Tokens
 - Reusable Component Specifications with 6-State Operational Matrices
 - 17 Specialized UI/UX Engineering Agent Roles
-- Standardized Workflows & Quality Evaluation Gating
 """
 
 from openclone.uiux.phases import (
@@ -31,6 +33,25 @@ from openclone.uiux.domains import (
     CANONICAL_UIUX_DOMAINS,
     UIUXDomainDefinition,
     UIUXDomainId,
+)
+from openclone.uiux.anti_patterns import (
+    CANONICAL_ANTI_PATTERNS,
+    AntiPatternCategory,
+    AntiPatternDefinition,
+    AntiPatternFinding,
+    AntiPatternScanner,
+    AntiPatternSeverity,
+)
+from openclone.uiux.gate import (
+    CheckpointEvaluationResult,
+    DesignQualityGate,
+    QualityCheckpointId,
+    design_quality_gate,
+)
+from openclone.uiux.patterns import (
+    CANONICAL_DESIGN_PATTERNS,
+    ModernDesignPattern,
+    PatternCategory,
 )
 from openclone.uiux.tokens import (
     BUTTON_DIMENSIONS,
@@ -88,6 +109,22 @@ __all__ = [
     "CANONICAL_UIUX_DOMAINS",
     "UIUXDomainDefinition",
     "UIUXDomainId",
+    # Anti-Patterns & Quality Gate
+    "CANONICAL_ANTI_PATTERNS",
+    "AntiPatternCategory",
+    "AntiPatternDefinition",
+    "AntiPatternFinding",
+    "AntiPatternScanner",
+    "AntiPatternSeverity",
+    "QualityCheckpointId",
+    "CheckpointEvaluationResult",
+    "DesignQualityGate",
+    "design_quality_gate",
+    # Modern Design Patterns
+    "CANONICAL_DESIGN_PATTERNS",
+    "ModernDesignPattern",
+    "PatternCategory",
+    # Tokens & Scales
     "ColorEngine",
     "ColorScaleStep",
     "ColorToken",
