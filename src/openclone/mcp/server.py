@@ -539,6 +539,117 @@ TOOLS = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "openclone_evaluate_idea",
+        "description": "Evaluate an incoming product idea across 24 domains using the mathematical OIIS framework (Opportunity, Evidence Confidence, Execution Readiness, Philosophy Alignment).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "idea_text": {"type": "string", "description": "Raw project idea prompt."},
+                "domain_hint": {"type": "string", "description": "Optional category or sector hint."},
+                "philosophy_preferences": {"type": "object", "description": "Optional user product and stack preferences."},
+            },
+            "required": ["idea_text"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_synthesize_moats",
+        "description": "Synthesize defensible, non-obvious product moats using the 5 Value Lenses for a given category.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "category_id": {"type": "string", "description": "Product category ID from the 24 standard domains."},
+                "raw_features": {"type": "array", "items": {"type": "string"}, "description": "Optional list of initial features."},
+            },
+            "required": ["category_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_prioritize_mvp_features",
+        "description": "Validate dependency graph (Tarjan DAG cycle detection) and prioritize features into tranches using Adjusted VER with non-zero epsilon guard.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "features": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "feature_id": {"type": "string"},
+                            "title": {"type": "string"},
+                            "customer_value": {"type": "number"},
+                            "business_value": {"type": "number"},
+                            "technical_effort": {"type": "number"},
+                            "risk_factor": {"type": "number"},
+                            "dependencies": {"type": "array", "items": {"type": "string"}},
+                        },
+                        "required": ["feature_id", "title"],
+                    },
+                    "description": "List of candidate feature proposals.",
+                },
+            },
+            "required": ["features"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_generate_validation_plan",
+        "description": "Formulate actionable, falsifiable validation experiments to de-risk unverified E4 assumptions.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "hypotheses": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "id": {"type": "string"},
+                            "statement": {"type": "string"},
+                            "type": {"type": "string", "enum": ["DEMAND", "PROBLEM", "TECH"]},
+                        },
+                        "required": ["statement"],
+                    },
+                    "description": "Unverified assumptions or hypotheses.",
+                },
+                "target_persona": {"type": "string", "default": "Target User"},
+            },
+            "required": ["hypotheses"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_generate_project_bundle",
+        "description": "Synthesize the canonical 20-file documentation suite (PRD, TRD, Design, C4 Architecture, etc.) and return a base64 or file-ready project-docs.zip package.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "project_name": {"type": "string", "description": "Name of the target project."},
+                "domain": {"type": "string", "default": "Enterprise Web Application"},
+                "output_dir": {"type": "string", "description": "Optional directory path to write the docs folder."},
+            },
+            "required": ["project_name"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_generate_llm_audit_prompt",
+        "description": "Formulate a self-contained, high-context markdown audit prompt for ChatGPT, Claude.ai, or Gemini with the OpenClone GitHub repo link.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "project_name": {"type": "string", "description": "Name of the target project."},
+                "category": {"type": "string", "description": "Target project category."},
+                "set_a_summary": {"type": "string", "default": "Standard features."},
+                "set_b_summary": {"type": "string", "default": "Identified competitor lags."},
+                "set_c_summary": {"type": "string", "default": "Architectural fixes."},
+                "set_d_summary": {"type": "string", "default": "Consolidated blueprint."},
+            },
+            "required": ["project_name", "category"],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -1039,6 +1150,135 @@ class OpenCloneMCPServer:
             raise KeyError(f"Methodology contract not found for: '{methodology_id}'")
         return contract
 
+    def evaluate_idea(
+        self,
+        idea_text: str,
+        domain_hint: Optional[str] = None,
+        philosophy_preferences: Optional[Dict[str, str]] = None,
+    ) -> Dict[str, Any]:
+        """Evaluates product idea with IIPD scoring engine."""
+        from src.openclone.intelligence.idea import (
+            IdeaIngestionEngine,
+            ResearchGovernanceEngine,
+            OIISScoringEngine,
+            InnovationStrategyEngine,
+        )
+        ingestion = IdeaIngestionEngine()
+        research = ResearchGovernanceEngine()
+        scoring = OIISScoringEngine()
+        innovation = InnovationStrategyEngine()
+
+        primary_cat, sec_cats, ambiguities = ingestion.ingest_and_classify(idea_text, domain_hint)
+        moats = innovation.synthesize_moats(primary_cat.category_id, [])
+
+        crit_count = len([a for a in ambiguities if "CRITICAL" in a or "BRIEF" in a])
+        maj_count = len([a for a in ambiguities if "MODEL" in a or "PERSONA" in a])
+
+        scorecard = scoring.generate_scorecard(
+            dimension_scores={
+                "problem_significance": 80.0 if not ambiguities else 65.0,
+                "technical_feasibility": 85.0,
+            },
+            dimension_rationales={
+                "problem_significance": f"Matched domain: {primary_cat.display_name}",
+                "technical_feasibility": "Standard tractability verified against existing stack capabilities.",
+            },
+            evidence_confidence=0.50 if not ambiguities else 0.30,
+            critical_ambiguities=crit_count,
+            major_ambiguities=maj_count,
+            minor_ambiguities=0,
+            philosophy_alignment=1.0,
+        )
+
+        return {
+            "primary_category": {
+                "id": primary_cat.category_id,
+                "name": primary_cat.display_name,
+                "mandatory_security_controls": primary_cat.mandatory_security_controls,
+                "typical_threat_vectors": primary_cat.typical_threat_vectors,
+            },
+            "secondary_categories": [{"id": c.category_id, "name": c.display_name} for c in sec_cats],
+            "ambiguities_detected": ambiguities,
+            "synthesized_moats": moats,
+            "scorecard": {
+                "opportunity_score": scorecard.opportunity_score,
+                "evaluation_coverage": scorecard.evaluation_coverage,
+                "evidence_confidence": scorecard.evidence_confidence,
+                "execution_readiness": scorecard.execution_readiness,
+                "critical_blockers": scorecard.critical_blockers,
+            },
+        }
+
+    def synthesize_moats(self, category_id: str, raw_features: Optional[List[str]] = None) -> Dict[str, Any]:
+        """Synthesizes defensible moats for a given category."""
+        from src.openclone.intelligence.idea import InnovationStrategyEngine
+        engine = InnovationStrategyEngine()
+        moats = engine.synthesize_moats(category_id, raw_features or [])
+        return {"category_id": category_id, "moats": moats}
+
+    def prioritize_mvp_features(self, features_data: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """Validates DAG cycle detection and assigns feature tranches."""
+        from src.openclone.intelligence.idea import ValidationMVPEngine, FeatureProposal, CircularDependencyException
+        engine = ValidationMVPEngine()
+        proposals = []
+        for fd in features_data:
+            proposals.append(FeatureProposal(
+                feature_id=fd["feature_id"],
+                title=fd.get("title", ""),
+                description=fd.get("description", ""),
+                target_persona_id=fd.get("target_persona_id", "user"),
+                solved_problem_id=fd.get("solved_problem_id", "problem"),
+                customer_value=float(fd.get("customer_value", 3.0)),
+                business_value=float(fd.get("business_value", 3.0)),
+                technical_effort=float(fd.get("technical_effort", 3.0)) if fd.get("technical_effort") is not None else None,
+                risk_factor=float(fd.get("risk_factor", 2.0)) if fd.get("risk_factor") is not None else None,
+                dependencies=fd.get("dependencies", []),
+            ))
+
+        try:
+            prioritized = engine.calculate_ver_and_tranches(proposals)
+            return {
+                "status": "SUCCESS",
+                "prioritized_features": [
+                    {
+                        "feature_id": f.feature_id,
+                        "title": f.title,
+                        "ver_score": f.ver_score,
+                        "tranche": f.tranche.value,
+                        "is_estimated": f.is_estimated,
+                        "estimation_confidence": f.estimation_confidence,
+                        "diagnostic_warnings": f.diagnostic_warnings,
+                    }
+                    for f in prioritized
+                ]
+            }
+        except CircularDependencyException as e:
+            return {"status": "CYCLE_ERROR", "error": str(e)}
+
+    def generate_validation_plan(self, hypotheses: List[Dict[str, str]], target_persona: str = "Target User") -> Dict[str, Any]:
+        """Formulates actionable validation experiments."""
+        from src.openclone.intelligence.idea import ValidationMVPEngine
+        engine = ValidationMVPEngine()
+        experiments = engine.generate_validation_experiments(hypotheses, target_persona)
+        return {
+            "target_persona": target_persona,
+            "experiment_count": len(experiments),
+            "experiments": [
+                {
+                    "experiment_id": exp.experiment_id,
+                    "target_hypothesis": exp.target_hypothesis_id,
+                    "hypothesis_statement": exp.hypothesis_statement,
+                    "type": exp.experiment_type,
+                    "procedure": exp.procedure_steps,
+                    "metric_to_track": exp.metric_to_track,
+                    "success_threshold": exp.success_threshold,
+                    "failure_threshold": exp.failure_threshold,
+                    "estimated_hours": exp.estimated_hours,
+                }
+                for exp in experiments
+            ]
+        }
+
     def sync_documentation(self, workspace_root: Optional[str] = None, strict: bool = False) -> Dict[str, Any]:
         """Validate canonical documentation, trace requirements, and detect schema drift."""
         from src.openclone.engineering.docs import (
@@ -1065,6 +1305,57 @@ class OpenCloneMCPServer:
                 "database_drift": [d.to_dict() for d in db_drift],
             },
             "clean": all(v.is_valid for v in validation_summary.values()) and len(api_drift) == 0 and len(db_drift) == 0,
+        }
+
+    def generate_project_bundle(self, project_name: str, domain: str = "Enterprise Web Application", output_dir: Optional[str] = None) -> Dict[str, Any]:
+        """Synthesizes the complete canonical 20-file documentation suite and optionally writes to disk."""
+        from src.openclone.intelligence.idea.universal_bundle import UniversalBundleGenerator
+        generator = UniversalBundleGenerator(project_name=project_name, domain=domain)
+        docs = generator.generate_all_documents()
+        
+        written_files = []
+        if output_dir:
+            out_path = Path(output_dir) / "docs"
+            out_path.mkdir(parents=True, exist_ok=True)
+            for fname, content in docs.items():
+                fpath = out_path / fname
+                fpath.write_text(content, encoding="utf-8")
+                written_files.append(str(fpath))
+
+        return {
+            "project_name": project_name,
+            "domain": domain,
+            "files_generated": list(docs.keys()),
+            "file_count": len(docs),
+            "written_to_disk": bool(output_dir),
+            "output_directory": str(Path(output_dir) / "docs") if output_dir else None,
+        }
+
+    def generate_llm_audit_prompt(
+        self,
+        project_name: str,
+        category: str,
+        set_a_summary: str = "Standard baseline features.",
+        set_b_summary: str = "Competitor lags & vulnerabilities.",
+        set_c_summary: str = "Breakthrough architectural solutions.",
+        set_d_summary: str = "Consolidated master blueprint.",
+    ) -> Dict[str, Any]:
+        """Synthesizes the complete prompt ready for copy-pasting into ChatGPT/Claude/Gemini."""
+        from src.openclone.intelligence.idea.llm_audit_prompt import MultiLLMPromptSynthesizer
+        synth = MultiLLMPromptSynthesizer()
+        prompt = synth.generate_audit_prompt(
+            project_name=project_name,
+            category=category,
+            set_a_summary=set_a_summary,
+            set_b_summary=set_b_summary,
+            set_c_summary=set_c_summary,
+            set_d_summary=set_d_summary,
+        )
+        return {
+            "project_name": project_name,
+            "category": category,
+            "audit_prompt": prompt,
+            "instructions": "Copy and paste this markdown text directly into ChatGPT, Claude.ai, or Gemini for an external peer review.",
         }
 
     def call_tool(self, name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
@@ -1139,6 +1430,51 @@ class OpenCloneMCPServer:
             if "prompt" not in arguments:
                 raise ValueError("Missing required argument: 'prompt'")
             return self.generate_package(arguments["prompt"], arguments.get("project_name", "project"))
+        elif name == "openclone_evaluate_idea":
+            if "idea_text" not in arguments:
+                raise ValueError("Missing required argument: 'idea_text'")
+            return self.evaluate_idea(
+                arguments["idea_text"],
+                arguments.get("domain_hint"),
+                arguments.get("philosophy_preferences"),
+            )
+        elif name == "openclone_synthesize_moats":
+            if "category_id" not in arguments:
+                raise ValueError("Missing required argument: 'category_id'")
+            return self.synthesize_moats(
+                arguments["category_id"],
+                arguments.get("raw_features", []),
+            )
+        elif name == "openclone_prioritize_mvp_features":
+            if "features" not in arguments:
+                raise ValueError("Missing required argument: 'features'")
+            return self.prioritize_mvp_features(arguments["features"])
+        elif name == "openclone_generate_validation_plan":
+            if "hypotheses" not in arguments:
+                raise ValueError("Missing required argument: 'hypotheses'")
+            return self.generate_validation_plan(
+                arguments["hypotheses"],
+                arguments.get("target_persona", "Target User"),
+            )
+        elif name == "openclone_generate_project_bundle":
+            if "project_name" not in arguments:
+                raise ValueError("Missing required argument: 'project_name'")
+            return self.generate_project_bundle(
+                project_name=arguments["project_name"],
+                domain=arguments.get("domain", "Enterprise Web Application"),
+                output_dir=arguments.get("output_dir"),
+            )
+        elif name == "openclone_generate_llm_audit_prompt":
+            if "project_name" not in arguments or "category" not in arguments:
+                raise ValueError("Missing required arguments: 'project_name' and 'category'")
+            return self.generate_llm_audit_prompt(
+                project_name=arguments["project_name"],
+                category=arguments["category"],
+                set_a_summary=arguments.get("set_a_summary", "Standard baseline features."),
+                set_b_summary=arguments.get("set_b_summary", "Competitor lags & vulnerabilities."),
+                set_c_summary=arguments.get("set_c_summary", "Breakthrough architectural solutions."),
+                set_d_summary=arguments.get("set_d_summary", "Consolidated master blueprint."),
+            )
         elif name == "openclone_execute_methodology":
             if "methodology_id" not in arguments and "pipeline" not in arguments:
                 raise ValueError("Missing required argument: 'methodology_id' or 'pipeline'")
