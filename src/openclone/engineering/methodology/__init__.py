@@ -5,11 +5,14 @@ import logging
 from typing import Any, Dict, List, Optional, Type, Union
 
 from src.openclone.engineering.methodology.models import (
+    ApplicationArchetype,
     BaseMethodology,
     MethodologyCategory,
     MethodologyContext,
     MethodologyId,
     MethodologyResult,
+    infer_archetype,
+    resolve_canonical_doc_path,
 )
 from src.openclone.engineering.methodology.foundation import (
     PRDCreationMethodology,
@@ -136,6 +139,9 @@ default_methodology_registry = MethodologyRegistry()
 
 __all__ = [
     # Models
+    "ApplicationArchetype",
+    "infer_archetype",
+    "resolve_canonical_doc_path",
     "MethodologyId",
     "MethodologyCategory",
     "MethodologyContext",

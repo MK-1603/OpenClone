@@ -151,14 +151,21 @@ class FinalProductionAuditMethodology(BaseMethodology):
     def execute(self, context: MethodologyContext) -> MethodologyResult:
         workspace = context.workspace_root
         
-        # Verify canonical documentation suite presence
-        docs_to_check = ["PRD.md", "DESIGN.md", "ARCHITECTURE.md", "DATABASE.md", "API.md", "AGENTS.md"]
-        found_docs = [doc for doc in docs_to_check if (workspace / doc).is_file()]
+        # Verify canonical documentation suite presence (prioritizing docs/ folder, fallback to root)
+        docs_to_check = ["PRD.md", "TRD.md", "DESIGN.md", "ARCHITECTURE.md", "DATABASE.md", "API.md", "AGENTS.md"]
+        found_docs: List[Path] = []
+        for doc in docs_to_check:
+            docs_file = workspace / "docs" / doc
+            root_file = workspace / doc
+            if docs_file.is_file():
+                found_docs.append(docs_file)
+            elif root_file.is_file():
+                found_docs.append(root_file)
         
         # Calculate verification hash for audit ledger
         hasher = hashlib.sha256()
-        for doc in found_docs:
-            content = (workspace / doc).read_bytes()
+        for doc_path in found_docs:
+            content = doc_path.read_bytes()
             hasher.update(content)
         audit_digest = hasher.hexdigest()
 

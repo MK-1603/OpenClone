@@ -19,7 +19,13 @@ class RequirementTracer:
 
     def parse_requirements_from_prd(self, prd_path: Optional[Path] = None) -> List[RequirementTrace]:
         """Extract all requirements declared in PRD.md."""
-        target_path = (self.workspace_root / (prd_path or Path("PRD.md"))).resolve()
+        if prd_path:
+            target_path = (self.workspace_root / prd_path).resolve()
+        else:
+            docs_prd = self.workspace_root / "docs" / "PRD.md"
+            root_prd = self.workspace_root / "PRD.md"
+            target_path = docs_prd if docs_prd.is_file() else root_prd
+
         if not target_path.is_file():
             logger.warning(f"PRD not found at {target_path}")
             return []
