@@ -240,34 +240,161 @@ class DesignSpecMethodology(BaseMethodology):
             )
 
         name = context.project_name or "Project"
-        template = f"""# DESIGN SPECIFICATION: {name} ({archetype.value} Archetype)
+
+        if archetype == ApplicationArchetype.AI:
+            archetype_accent = "#06B6D4"  # Cyan electric
+            archetype_surface = "#050506"
+            archetype_card = "#0D0D11"
+            archetype_border = "#1E1E28"
+            archetype_role = "AI Canvas / Terminal & Agentic Swarm"
+            specialty_components = """### AI-Specific Component Architecture
+- **Prompt Input Box:** Expandable textarea with syntax highlighting, token count badge, submit hotkey `Cmd+Enter`.
+- **Message Stream Bubble:** Markdown rendered output, streaming cursor effect, copy-to-clipboard button, latency telemetry tag.
+- **Agent Reasoning Collapsible:** Accordion drawer showing agent thoughts, tool execution arguments, and verified outputs.
+- **Model Selector Dropdown:** Compact pill displaying active model, provider icon, latency benchmark, and context window gauge."""
+        elif archetype == ApplicationArchetype.MOBILE:
+            archetype_accent = "#3B82F6"  # iOS Blue
+            archetype_surface = "#000000"
+            archetype_card = "#121214"
+            archetype_border = "#26262B"
+            archetype_role = "Touch-First Reactive Mobile Interface"
+            specialty_components = """### Mobile-Specific Component Architecture
+- **Bottom Navigation Bar:** 5-tab sticky bar (`height: 64px + env(safe-area-inset-bottom)`), active tint `#3B82F6`, haptic response.
+- **Touch Targets:** Strict minimum 48x48px bounding box for all tappable elements.
+- **Pull-To-Refresh:** Spring resistance with subtle circular spinner (`cubic-bezier(0.16, 1, 0.3, 1)`).
+- **Bottom Action Sheet / Modal:** Draggable swipe-to-dismiss sheet with backdrop blur overlay (`bg-black/60`)."""
+        elif archetype == ApplicationArchetype.MINI:
+            archetype_accent = "#10B981"  # Emerald precision
+            archetype_surface = "#0A0A0A"
+            archetype_card = "#141414"
+            archetype_border = "#262626"
+            archetype_role = "Lean Swiss Minimalist Utility"
+            specialty_components = """### Utility-Specific Component Architecture
+- **Command Output Panel:** High-contrast monospaced log stream with copy-all action and status pill.
+- **Single-Pane Control Deck:** High information density, zero gratuitous decorative whitespace.
+- **Status Indicator:** 8px glowing pulse dot indicating daemon/script execution health."""
+        else:  # BIG / ENTERPRISE
+            archetype_accent = "#4F46E5"  # Enterprise Indigo
+            archetype_surface = "#09090B"
+            archetype_card = "#121215"
+            archetype_border = "#27272A"
+            archetype_role = "High-Density Enterprise SaaS & Cloud Dashboard"
+            specialty_components = """### Enterprise-Specific Component Architecture
+- **Data Table:** Zebra-striped rows, sticky column headers, sorting caret icons, bulk-select checkboxes, pagination bar.
+- **Filter & Search Toolbar:** Multi-facet dropdown filters, date range picker, search input with clear trigger.
+- **Multi-Tenant Sidebar:** Collapsible navigation drawer (240px expanded, 64px icon rail), workspace switcher dropdown.
+- **Audit Log Inspector:** Formatted JSON viewer with diff highlights and cryptographic approval digest badge."""
+
+        template = f"""# DESIGN SPECIFICATION: {name} ({archetype.value} - {archetype_role})
 
 ## 1. Design Tokens
-- **Surface & Background:** `#09090B` (Root Dark), `#18181B` (Card/Surface), `#27272A` (Muted/Elevated)
-- **Text & Contrast:** `#FAFAFA` (Primary Text), `#A1A1AA` (Muted/Secondary), `#71717A` (Tertiary)
-- **Accent & Intent:** `#2563EB` (Primary Action), `#10B981` (Success), `#EF4444` (Destructive/Error)
-- **Border & Divider:** `#27272A` (Subtle 1px boundary)
-- **Archetype Focus ({archetype.value}):** High-contrast, purposeful information hierarchy adhering to Taste Skill v2.6.0 anti-slop principles.
+- **Root Background / Canvas:** `{archetype_surface}` (Deep Obsidian)
+- **Surface Layer 1 (Cards / Panels):** `{archetype_card}` (Elevated Surface)
+- **Surface Layer 2 (Modals / Drawers):** `#18181B` (Dialog Surface)
+- **Surface Layer 3 (Active / Hover Overlays):** `#27272A` (Interactive Hover)
+- **Primary Text:** `#FAFAFA` (High-contrast contrast ratio 14.2:1 against canvas)
+- **Secondary / Muted Text:** `#A1A1AA` (Subtle metadata, contrast ratio 7.5:1)
+- **Tertiary Text:** `#71717A` (Disabled / Placeholder)
+- **Primary Brand Accent:** `{archetype_accent}` (Primary interactive focus & primary CTA)
+- **Borders & Dividers:** `{archetype_border}` (Crisp 1px boundary)
+- **Shadows & Elevation:**
+  - `shadow-sm`: `0 1px 2px 0 rgba(0, 0, 0, 0.4)`
+  - `shadow-md`: `0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.5)`
+  - `shadow-lg`: `0 10px 15px -3px rgba(0, 0, 0, 0.6), 0 4px 6px -4px rgba(0, 0, 0, 0.6)`
+  - `shadow-inner`: `inset 0 1px 0 0 rgba(255, 255, 255, 0.05)` (Subtle luxury top edge)
+- **Border Radii:**
+  - `rounded-sm`: `4px` (Inputs, Badges, Tooltips)
+  - `rounded-md`: `8px` (Cards, Panels, Buttons)
+  - `rounded-lg`: `12px` (Modals, Large Containers)
+  - `rounded-full`: `9999px` (Avatars, Status Pills)
 
 ## 2. Typography
 - **Primary Typeface:** Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif
-- **Code & Monospace:** "JetBrains Mono", Menlo, Consolas, monospace
-- **Scale:**
-  - Display Title: 32px / 36px line-height, semi-bold
-  - Section Heading: 24px / 28px line-height, semi-bold
-  - Subsection Heading: 18px / 24px line-height, medium
-  - Body Text: 15px / 22px line-height, regular
-  - Caption / Metadata: 12px / 16px line-height, medium
+- **Monospace Typeface:** "JetBrains Mono", Menlo, Monaco, Consolas, monospace
+- **Type Scale & Hierarchy:**
+  - **Display 2XL:** 36px / 44px line-height, bold (weight: 700), tracking: -0.03em
+  - **Heading 1:** 28px / 36px line-height, semi-bold (weight: 600), tracking: -0.025em
+  - **Heading 2:** 22px / 28px line-height, semi-bold (weight: 600), tracking: -0.02em
+  - **Heading 3:** 18px / 24px line-height, medium (weight: 500), tracking: -0.015em
+  - **Body Regular:** 14px / 20px line-height, regular (weight: 400), tracking: 0.0em
+  - **Body Medium:** 14px / 20px line-height, medium (weight: 500), tracking: 0.0em
+  - **Caption / Meta:** 12px / 16px line-height, medium (weight: 500), tracking: +0.01em
+  - **Code Monospace:** 13px / 18px line-height, font-variant-numeric: tabular-nums
+- **Editorial Rule:** Headlines must use tight negative tracking (`letter-spacing: -0.02em`) to eliminate loose, unstyled AI looks.
 
 ## 3. Spatial Grid & Layout
-- **Baseline Unit:** Strict 8px spatial grid (8px, 16px, 24px, 32px, 48px, 64px).
-- **Layout Principle:** Zero gratuitous floating elements; single-section focus with high information density.
-- **Component Geometry:** 6px / 8px border-radius; 1px solid `#27272A` borders.
+- **Baseline Unit:** Strict 8px spatial grid with 4px half-steps (`4px`, `8px`, `12px`, `16px`, `24px`, `32px`, `48px`, `64px`).
+- **Container Max-Widths:**
+  - Compact / Form Dialog: `max-w-md` (448px)
+  - Standard Content: `max-w-4xl` (896px)
+  - Analytical Dashboard: `max-w-7xl` (1280px)
+  - Full-Bleed Canvas: `w-full px-6 lg:px-8`
+- **Layout Principle:** Equal left and right margins; one primary visual hero per viewport height (1440x900); zero unanchored floating widgets.
 
 ## 4. Accessibility
-- **Standard:** WCAG 2.1 AAA compliance.
-- **Contrast Ratios:** Minimum 7:1 for body copy; 4.5:1 for large display headers.
-- **Focus Rings:** Distinct 2px `#2563EB` outline with 2px offset for all keyboard-interactive elements.
+- **Standard:** WCAG 2.1 AAA Compliance.
+- **Contrast Ratios:**
+  - Normal body copy: Minimum 7:1 against background (Exceeds AA standard of 4.5:1).
+  - Large display headers: Minimum 4.5:1 against background.
+  - Interactive UI components & icons: Minimum 3:1 against adjacent surfaces.
+- **Keyboard Navigation & Focus States:**
+  - Focus Ring: `outline: 2px solid {archetype_accent}; outline-offset: 2px;` on all interactive `:focus-visible` elements.
+  - Zero outline suppression without custom accessible focus indicators.
+- **Touch Target Minimums:**
+  - Minimum 48x48px on mobile touchscreen viewports.
+  - Minimum 44x44px on desktop pointer viewports.
+
+## 5. Color Palette & Theming (Light & Dark Mode)
+```css
+:root {{
+  /* Dark Theme (Default) */
+  --bg-canvas: {archetype_surface};
+  --bg-card: {archetype_card};
+  --bg-card-hover: #16161A;
+  --bg-elevated: #18181B;
+  --border-subtle: {archetype_border};
+  --border-strong: #3F3F46;
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --primary-accent: {archetype_accent};
+  --primary-hover: #1D4ED8;
+  --status-success: #10B981;
+  --status-warning: #F59E0B;
+  --status-error: #EF4444;
+  --status-info: #0EA5E9;
+}}
+```
+
+## 6. Component Design System & State Matrix
+Every interactive component must implement all 6 discrete operational states:
+1. **Default (Resting):** Crisp border, balanced typography, subtle elevation.
+2. **Hover:** `translateY(-1px)` or subtle surface illumination, border color transition to `--border-strong`.
+3. **Active (Pressed):** `translateY(0)` depression, scale `0.99`, immediate tactile feedback.
+4. **Focus-Visible:** 2px high-contrast focus ring with 2px offset.
+5. **Disabled:** Opacity 0.45, `cursor: not-allowed`, zero pointer events.
+6. **Loading / Skeleton:** Shimmering animated gradient mask (`shimmer 2s infinite`).
+
+{specialty_components}
+
+## 7. Motion, Transitions & Micro-Interactions
+- **Physics Curve:** `cubic-bezier(0.16, 1, 0.3, 1)` (Smooth spring-damped ease-out).
+- **Durations:**
+  - Instant (Feedback/Clicks): `100ms`
+  - Fast (Dropdowns, Tooltips, Buttons): `180ms`
+  - Medium (Modal Enters, Drawers, Page Transitions): `280ms`
+- **Micro-Interaction Rules:**
+  - Button clicks depress by 1px on `:active`.
+  - Linked cards lift 2px with smooth shadow expansion on hover.
+  - Image frames zoom `1.02x` on hover with `overflow: hidden`.
+  - Zero gratuitous slow animations or intrusive parallax tilts.
+
+## 8. Anti-AI-Slop Visual Governance Rules (Taste Skill v2.6.0)
+- **Rule 1 (No Generic Gradients):** Prohibition against rainbow/purple background gradients or unmotivated mesh blurs. Flat, deep, textured surfaces only.
+- **Rule 2 (Real Contrast):** Never render light gray text on white or dark gray text on black. Minimum 7:1 contrast.
+- **Rule 3 (Zero Empty States):** Every card, table, or chart must show real data or a structured, branded empty state—never raw blank canvases.
+- **Rule 4 (No Gratuitous Badges):** Labels and badges must convey real system state (e.g., `ACTIVE`, `VERIFIED`, `PENDING`), never marketing buzzwords.
+- **Rule 5 (Solid Product UI):** Display real UI with working buttons, tabs, and tables rather than generic illustrative doodles.
 """
         doc_file.write_text(template, encoding="utf-8")
         val_res = validator.validate_file(doc_file, CanonicalDocType.DESIGN)
@@ -277,7 +404,7 @@ class DesignSpecMethodology(BaseMethodology):
             category=self.category,
             success=val_res.is_valid,
             status="GENERATED",
-            summary=f"Generated Taste Skill v2.6.0 DESIGN.md for {name} ({archetype.value}).",
+            summary=f"Generated Taste Skill v2.6.0 DESIGN.md for {name} ({archetype.value} - {archetype_role}).",
             generated_files=[doc_file],
             artifacts={"metadata": val_res.extracted_metadata, "archetype": archetype.value},
             metrics={"baseline_unit": 8, "wcag": "AAA"},
