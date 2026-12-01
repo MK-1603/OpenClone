@@ -19,7 +19,7 @@ class MCPServerTests(unittest.TestCase):
         self.server = OpenCloneMCPServer(root=ROOT)
 
     def test_tools_list_count(self):
-        self.assertEqual(len(TOOLS), 40)
+        self.assertEqual(len(TOOLS), 46)
         tool_names = [t["name"] for t in TOOLS]
         self.assertIn("openclone_get_status", tool_names)
         self.assertIn("openclone_search_knowledge", tool_names)
@@ -65,6 +65,13 @@ class MCPServerTests(unittest.TestCase):
         self.assertIn("openclone_audit_ui_impeccable", tool_names)
         self.assertIn("openclone_generate_diagram", tool_names)
         self.assertIn("openclone_humanize_prose", tool_names)
+        # Centralized UI Intelligence System Tools
+        self.assertIn("openclone_list_ui_libraries", tool_names)
+        self.assertIn("openclone_discover_ui_components", tool_names)
+        self.assertIn("openclone_analyze_ui_component", tool_names)
+        self.assertIn("openclone_preview_or_compare_ui", tool_names)
+        self.assertIn("openclone_prepare_ui_integration", tool_names)
+        self.assertIn("openclone_assist_ui_agent", tool_names)
 
     def test_initialize_request(self):
         req = {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}
@@ -77,7 +84,7 @@ class MCPServerTests(unittest.TestCase):
     def test_tools_list_request(self):
         req = {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}
         resp = self.server.handle_request(req)
-        self.assertEqual(len(resp["result"]["tools"]), 40)
+        self.assertEqual(len(resp["result"]["tools"]), 46)
 
     def test_get_status_tool(self):
         status = self.server.call_tool("openclone_get_status", {})
@@ -275,6 +282,31 @@ class MCPServerTests(unittest.TestCase):
         self.assertIn("readability_grade", res)
         self.assertIn("humanized_prose", res)
         self.assertNotIn("delve into", res["humanized_prose"])
+
+    def test_ui_intelligence_mcp_tools(self):
+        libs = self.server.call_tool("openclone_list_ui_libraries", {"framework": "react"})
+        self.assertEqual(libs["total_libraries"], 4)
+
+        discovered = self.server.call_tool("openclone_discover_ui_components", {"query": "hero", "framework": "nextjs"})
+        self.assertGreater(discovered["count"], 0)
+
+        analysis = self.server.call_tool("openclone_analyze_ui_component", {"component_id": "uiverse-tactile-obsidian-btn"})
+        self.assertTrue(analysis["approved_for_integration"])
+
+        comparison = self.server.call_tool("openclone_preview_or_compare_ui", {
+            "compare_ids": ["uilora-kinetic-hero", "uiverse-tactile-obsidian-btn"]
+        })
+        self.assertEqual(comparison["compared_count"], 2)
+
+        plan = self.server.call_tool("openclone_prepare_ui_integration", {"component_id": "forgeui-org-orders-table"})
+        self.assertTrue(plan["requires_approval"])
+        self.assertTrue(plan["security_cleared"])
+
+        assist = self.server.call_tool("openclone_assist_ui_agent", {
+            "agent_role": "uiux_designer",
+            "query": "hero",
+        })
+        self.assertIn("design_brief", assist)
 
     def test_redaction(self):
         sensitive = "secret_key = super_secret_12345"

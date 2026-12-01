@@ -13,6 +13,7 @@ from .tool_registry import ToolRegistry, ToolDescriptor
 from .agent_registry import AgentRegistry, AgentDescriptor
 from .integration_registry import IntegrationRegistry, IntegrationDescriptor
 from .capability_discovery import CapabilityDiscoveryEngine, CapabilityDiscoveryPlan
+from openclone.uiux.ecosystem import UIIntelligenceSystem, get_ui_intelligence_system
 
 
 class EngineeringIntelligenceCore:
@@ -27,6 +28,7 @@ class EngineeringIntelligenceCore:
         self.tools = ToolRegistry()
         self.agents = AgentRegistry()
         self.integrations = IntegrationRegistry()
+        self.ui_intelligence: UIIntelligenceSystem = get_ui_intelligence_system()
         self.discovery = CapabilityDiscoveryEngine(
             skill_registry=self.skills,
             tool_registry=self.tools,
@@ -46,6 +48,7 @@ class EngineeringIntelligenceCore:
             "registered_tools": len(self.tools.list_all()),
             "registered_agents": len(self.agents.list_all()),
             "registered_integrations": len(self.integrations.list_all()),
+            "registered_ui_libraries": len(self.ui_intelligence.registry.list_all()),
             "verified_external_repositories": [
                 i.name for i in self.integrations.list_all()
             ],

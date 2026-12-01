@@ -112,6 +112,24 @@ from openclone.uiux.registry import (
     UIUXSpecialistAgent,
     uiux_registry,
 )
+from openclone.uiux.ecosystem import (
+    UIAnalysisReport,
+    UIComponentEntry,
+    UIEntryKind,
+    UIIntegrationMethod,
+    UIIntegrationPlan,
+    UILibraryAvailability,
+    UILibraryDescriptor,
+    UILicenseType,
+    UIVerifiedInterfaces,
+    UILibraryRegistry,
+    UIDiscoveryEngine,
+    UIAnalysisEngine,
+    UIPreviewEngine,
+    UIIntegrationEngine,
+    UIIntelligenceSystem,
+    get_ui_intelligence_system,
+)
 
 __all__ = [
     # Lifecycle Phases & Stages
@@ -190,4 +208,21 @@ __all__ = [
     "CANONICAL_UIUX_AGENTS",
     "UIUXEngineeringRegistry",
     "uiux_registry",
+    # UI Intelligence System (External Component Ecosystems)
+    "UIAnalysisReport",
+    "UIComponentEntry",
+    "UIEntryKind",
+    "UIIntegrationMethod",
+    "UIIntegrationPlan",
+    "UILibraryAvailability",
+    "UILibraryDescriptor",
+    "UILicenseType",
+    "UIVerifiedInterfaces",
+    "UILibraryRegistry",
+    "UIDiscoveryEngine",
+    "UIAnalysisEngine",
+    "UIPreviewEngine",
+    "UIIntegrationEngine",
+    "UIIntelligenceSystem",
+    "get_ui_intelligence_system",
 ]

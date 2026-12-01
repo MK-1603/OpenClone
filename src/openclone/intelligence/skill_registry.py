@@ -333,6 +333,20 @@ class SkillRegistry:
                     expected_outputs=["recommended_model", "preprocessing_pipeline", "mathematical_basis"],
                 ),
             ),
+            SkillDescriptor(
+                id="skill-ui-ecosystem-intelligence",
+                name="Centralized UI Library Discovery, Audit & Integration",
+                version="2.0.0",
+                category=SkillCategory.FRONTEND,
+                description="Discovers, evaluates, previews, and integrates verified external UI ecosystems (Uilora, ForgeUI, Uiverse, Forge UI).",
+                triggers=["uilora", "forgeui", "uiverse", "ui library", "ui component", "animation", "website section", "template", "frontend"],
+                negative_triggers=["terminal only", "backend only"],
+                contract=SkillContract(
+                    skill_id="skill-ui-ecosystem-intelligence",
+                    required_inputs=["query_or_component_id", "target_framework"],
+                    expected_outputs=["analysis_report", "preview_spec", "approval_bound_integration_plan"],
+                ),
+            ),
         ]
         for c in canonicals:
             self.register(c)

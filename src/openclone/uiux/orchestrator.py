@@ -212,3 +212,20 @@ class DesignLifecycleOrchestrator:
             phase_records=records,
             generated_deliverables=deliverables,
         )
+
+    def orchestrate_ui_ecosystem_component(
+        self,
+        query: str,
+        target_framework: str = "react",
+        commercial_project: bool = True,
+    ) -> Dict[str, Any]:
+        """Route external UI discovery, evaluation, preview, and approval-gated planning through UIIntelligenceSystem."""
+        from openclone.uiux.ecosystem import get_ui_intelligence_system
+
+        ui_sys = get_ui_intelligence_system()
+        return ui_sys.assist_agent(
+            agent_role="project_orchestrator",
+            query=query,
+            target_framework=target_framework,
+            commercial_project=commercial_project,
+        )

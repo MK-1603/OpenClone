@@ -42,8 +42,8 @@ class CapabilityDiscoveryEngine:
 
     SECTOR_KEYWORDS = {
         "architecture": ["architect", "system design", "decomposition", "monolith", "microservice", "scale", "infrastructure"],
-        "frontend": ["frontend", "ui", "ux", "react", "vue", "tailwind", "web page", "landing page", "client", "interface"],
-        "ui_ux": ["typography", "spacing", "taste", "luxury", "theme", "dark mode", "wcag", "contrast", "visual", "anti-slop"],
+        "frontend": ["frontend", "ui", "ux", "react", "vue", "tailwind", "web page", "landing page", "client", "interface", "uilora", "forgeui", "uiverse", "component"],
+        "ui_ux": ["typography", "spacing", "taste", "luxury", "theme", "dark mode", "wcag", "contrast", "visual", "anti-slop", "animation"],
         "backend": ["backend", "api", "database", "postgres", "sql", "migration", "endpoint", "graphql", "rest"],
         "security": ["security", "auth", "token", "jwt", "threat", "stride", "penetration", "encryption", "rbac"],
         "machine_learning": ["ml", "machine learning", "deep learning", "classifier", "neural", "xgboost", "predict", "model"],
@@ -113,8 +113,8 @@ class CapabilityDiscoveryEngine:
         selected_integrations: List[IntegrationDescriptor] = []
         sector_to_integration = {
             "architecture": ["ponytail"],
-            "frontend": ["hallmark"],
-            "ui_ux": ["impeccable", "taste-skill"],
+            "frontend": ["hallmark", "uilora", "forgeui-com", "forgeui-org"],
+            "ui_ux": ["impeccable", "taste-skill", "uiverse"],
             "research": ["last30days", "scrapling"],
             "reverse_engineering": ["rea"],
             "documentation": ["humanizer"],

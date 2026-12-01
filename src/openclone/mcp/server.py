@@ -773,6 +773,101 @@ TOOLS = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "openclone_list_ui_libraries",
+        "description": "List UI libraries (Uilora, ForgeUI, Uiverse, Forge UI) with verified MCP/API/CLI support, dependencies, and license rules.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "framework": {"type": "string", "description": "Optional framework filter (react, nextjs, html, react-native)."},
+                "styling": {"type": "string", "description": "Optional styling filter (tailwind, css, shadcn)."},
+                "commercial_only": {"type": "boolean", "default": False, "description": "Filter for commercial-permitted licenses."},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_discover_ui_components",
+        "description": "Discover UI components, website sections, full templates, animations, and admin blocks across verified external UI ecosystems.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "default": "", "description": "Search keyword(s), e.g. 'hero', 'button', 'pricing', 'table', 'spinner'."},
+                "category": {"type": "string", "description": "Component category filter."},
+                "library_id": {"type": "string", "description": "Specific library ID ('uilora', 'forgeui-com', 'uiverse', 'forgeui-org')."},
+                "framework": {"type": "string", "description": "Target framework filter."},
+                "styling": {"type": "string", "description": "Target styling filter."},
+                "entry_kind": {"type": "string", "enum": ["component", "section", "template", "animation", "admin_block"]},
+                "commercial_safe_only": {"type": "boolean", "default": False},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_analyze_ui_component",
+        "description": "Audit a UI component or custom UI snippet for visual craft, anti-slop, grid compliance, compatibility, accessibility, performance, license, and security.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "component_id": {"type": "string", "description": "Indexed component ID to analyze."},
+                "custom_code": {"type": "string", "description": "Optional raw HTML/CSS/JSX snippet to audit directly."},
+                "library_id": {"type": "string", "default": "uiverse", "description": "Library context for custom_code audits."},
+                "target_framework": {"type": "string", "default": "react"},
+                "commercial_project": {"type": "boolean", "default": True},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_preview_or_compare_ui",
+        "description": "Preview an indexed UI component with upstream source references, or compare multiple components side by side.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "component_id": {"type": "string", "description": "Single component ID to preview."},
+                "compare_ids": {"type": "array", "items": {"type": "string"}, "description": "Multiple component IDs to compare side by side."},
+                "target_framework": {"type": "string", "default": "react"},
+                "commercial_project": {"type": "boolean", "default": True},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_prepare_ui_integration",
+        "description": "Generate an approval-bound UI integration plan (verified method, adapted tokens/code, dependency/license checks, and build/lint/typecheck gates).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "component_id": {"type": "string", "description": "Component ID to integrate."},
+                "target_framework": {"type": "string", "default": "react"},
+                "target_file_path": {"type": "string", "description": "Optional relative destination file path."},
+                "preferred_method": {"type": "string", "description": "Optional integration method ('official_mcp', 'community_mcp', 'cli_install', 'npm_package', 'shadcn_registry', 'direct_source_import')."},
+                "commercial_project": {"type": "boolean", "default": True},
+            },
+            "required": ["component_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "openclone_assist_ui_agent",
+        "description": "Route Software Architect, UI/UX Designer, Frontend Engineer, QA Engineer, or Project Orchestrator workflows through the centralized UI Intelligence System.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "agent_role": {
+                    "type": "string",
+                    "enum": ["software_architect", "uiux_designer", "frontend_engineer", "qa_engineer", "project_orchestrator"],
+                    "description": "OpenClone agent role requesting centralized UI intelligence.",
+                },
+                "query": {"type": "string", "default": "", "description": "Search or feature goal."},
+                "component_id": {"type": "string", "description": "Optional specific component ID."},
+                "target_framework": {"type": "string", "default": "react"},
+                "commercial_project": {"type": "boolean", "default": True},
+            },
+            "required": ["agent_role"],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -1613,6 +1708,133 @@ class OpenCloneMCPServer:
             "humanized_prose": polished,
         }
 
+    def list_ui_libraries(
+        self,
+        framework: Optional[str] = None,
+        styling: Optional[str] = None,
+        commercial_only: bool = False,
+    ) -> Dict[str, Any]:
+        """List registered UI libraries with verified integration capabilities."""
+        from src.openclone.uiux.ecosystem import get_ui_intelligence_system
+        ui_sys = get_ui_intelligence_system()
+        libs = ui_sys.registry.list_all(framework=framework, styling=styling, commercial_only=commercial_only)
+        return {"total_libraries": len(libs), "libraries": [l.to_dict() for l in libs]}
+
+    def discover_ui_components(
+        self,
+        query: str = "",
+        category: Optional[str] = None,
+        library_id: Optional[str] = None,
+        framework: Optional[str] = None,
+        styling: Optional[str] = None,
+        entry_kind: Optional[str] = None,
+        commercial_safe_only: bool = False,
+    ) -> Dict[str, Any]:
+        """Search components, sections, templates, animations, and admin blocks."""
+        from src.openclone.uiux.ecosystem import UIEntryKind, get_ui_intelligence_system
+        ui_sys = get_ui_intelligence_system()
+        kind = UIEntryKind(entry_kind) if entry_kind else None
+        results = ui_sys.discovery.search(
+            query=query,
+            category=category,
+            library_id=library_id,
+            framework=framework,
+            styling=styling,
+            entry_kind=kind,
+            commercial_safe_only=commercial_safe_only,
+        )
+        return {"count": len(results), "components": [c.to_dict() for c in results]}
+
+    def analyze_ui_component(
+        self,
+        component_id: Optional[str] = None,
+        custom_code: Optional[str] = None,
+        library_id: str = "uiverse",
+        target_framework: str = "react",
+        commercial_project: bool = True,
+    ) -> Dict[str, Any]:
+        """Analyze indexed UI component or custom UI snippet."""
+        from src.openclone.uiux.ecosystem import get_ui_intelligence_system
+        ui_sys = get_ui_intelligence_system()
+        if component_id:
+            entry = ui_sys.discovery.get(component_id)
+            if not entry:
+                raise ValueError(f"Unknown UI component_id: '{component_id}'")
+            return ui_sys.analyzer.analyze_component(
+                entry,
+                target_framework=target_framework,
+                commercial_project=commercial_project,
+            ).to_dict()
+        if custom_code is not None:
+            return ui_sys.analyzer.analyze_code(
+                target_id="custom-ui-snippet",
+                library_id=library_id,
+                code=custom_code,
+                target_framework=target_framework,
+                commercial_project=commercial_project,
+            ).to_dict()
+        raise ValueError("Provide either 'component_id' or 'custom_code' to analyze.")
+
+    def preview_or_compare_ui(
+        self,
+        component_id: Optional[str] = None,
+        compare_ids: Optional[List[str]] = None,
+        target_framework: str = "react",
+        commercial_project: bool = True,
+    ) -> Dict[str, Any]:
+        """Preview a component or compare multiple UI components side by side."""
+        from src.openclone.uiux.ecosystem import get_ui_intelligence_system
+        ui_sys = get_ui_intelligence_system()
+        if compare_ids:
+            return ui_sys.preview.compare_components(
+                component_ids=compare_ids,
+                target_framework=target_framework,
+                commercial_project=commercial_project,
+            )
+        if component_id:
+            return ui_sys.preview.generate_preview(component_id=component_id, target_framework=target_framework)
+        raise ValueError("Provide either 'component_id' or 'compare_ids'.")
+
+    def prepare_ui_integration(
+        self,
+        component_id: str,
+        target_framework: str = "react",
+        target_file_path: Optional[str] = None,
+        preferred_method: Optional[str] = None,
+        commercial_project: bool = True,
+    ) -> Dict[str, Any]:
+        """Build an approval-bound UI component integration plan."""
+        from src.openclone.uiux.ecosystem import UIIntegrationMethod, get_ui_intelligence_system
+        ui_sys = get_ui_intelligence_system()
+        method = UIIntegrationMethod(preferred_method) if preferred_method else None
+        plan = ui_sys.integrator.prepare_integration_plan(
+            component_id=component_id,
+            target_framework=target_framework,
+            target_file_path=target_file_path,
+            preferred_method=method,
+            commercial_project=commercial_project,
+        )
+        return plan.to_dict()
+
+    def assist_ui_agent(
+        self,
+        agent_role: str,
+        query: str = "",
+        component_id: Optional[str] = None,
+        target_framework: str = "react",
+        commercial_project: bool = True,
+    ) -> Dict[str, Any]:
+        """Route OpenClone engineering role queries through centralized UIIntelligenceSystem."""
+        from src.openclone.uiux.ecosystem import get_ui_intelligence_system
+        ui_sys = get_ui_intelligence_system()
+        return ui_sys.assist_agent(
+            agent_role=agent_role,
+            query=query,
+            component_id=component_id,
+            target_framework=target_framework,
+            commercial_project=commercial_project,
+        )
+
     def call_tool(self, name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
         """Dispatch tool invocation with argument validation."""
         if name == "openclone_get_status":
@@ -1791,6 +2013,57 @@ class OpenCloneMCPServer:
             if "text" not in arguments:
                 raise ValueError("Missing required argument: 'text'")
             return self.humanize_prose(arguments["text"])
+        elif name == "openclone_list_ui_libraries":
+            return self.list_ui_libraries(
+                framework=arguments.get("framework"),
+                styling=arguments.get("styling"),
+                commercial_only=arguments.get("commercial_only", False),
+            )
+        elif name == "openclone_discover_ui_components":
+            return self.discover_ui_components(
+                query=arguments.get("query", ""),
+                category=arguments.get("category"),
+                library_id=arguments.get("library_id"),
+                framework=arguments.get("framework"),
+                styling=arguments.get("styling"),
+                entry_kind=arguments.get("entry_kind"),
+                commercial_safe_only=arguments.get("commercial_safe_only", False),
+            )
+        elif name == "openclone_analyze_ui_component":
+            return self.analyze_ui_component(
+                component_id=arguments.get("component_id"),
+                custom_code=arguments.get("custom_code"),
+                library_id=arguments.get("library_id", "uiverse"),
+                target_framework=arguments.get("target_framework", "react"),
+                commercial_project=arguments.get("commercial_project", True),
+            )
+        elif name == "openclone_preview_or_compare_ui":
+            return self.preview_or_compare_ui(
+                component_id=arguments.get("component_id"),
+                compare_ids=arguments.get("compare_ids"),
+                target_framework=arguments.get("target_framework", "react"),
+                commercial_project=arguments.get("commercial_project", True),
+            )
+        elif name == "openclone_prepare_ui_integration":
+            if "component_id" not in arguments:
+                raise ValueError("Missing required argument: 'component_id'")
+            return self.prepare_ui_integration(
+                component_id=arguments["component_id"],
+                target_framework=arguments.get("target_framework", "react"),
+                target_file_path=arguments.get("target_file_path"),
+                preferred_method=arguments.get("preferred_method"),
+                commercial_project=arguments.get("commercial_project", True),
+            )
+        elif name == "openclone_assist_ui_agent":
+            if "agent_role" not in arguments:
+                raise ValueError("Missing required argument: 'agent_role'")
+            return self.assist_ui_agent(
+                agent_role=arguments["agent_role"],
+                query=arguments.get("query", ""),
+                component_id=arguments.get("component_id"),
+                target_framework=arguments.get("target_framework", "react"),
+                commercial_project=arguments.get("commercial_project", True),
+            )
         elif self.canonical_registry.get(name):
             return self.gateway.execute(self.default_auth, name, arguments)
         else:

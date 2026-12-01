@@ -48,7 +48,7 @@ Install OpenClone globally across any AI development platform directly from GitH
 
 <p align="center">
   <strong>Global Release Asset:</strong> <a href="https://github.com/MK-1603/OpenClone/releases/latest/download/openclone-universal-ai-suite.zip"><code>openclone-universal-ai-suite.zip</code></a><br />
-  <em>GitHub Releases Direct Download · Zero-Clone Global Installation · 40 MCP Tools · 10 Integrated Repositories · Multi-Host Support</em>
+  <em>GitHub Releases Direct Download · Zero-Clone Global Installation · 46 MCP Tools · 14 Integrated Ecosystems · Multi-Host Support</em>
 </p>
 
 ---
@@ -345,7 +345,11 @@ Register OpenClone in your `.cursor/mcp.json` or `claude_desktop_config.json`:
 
 ## 11. Universal Engineering Intelligence & Upstream Ecosystem
 
-OpenClone integrates a sovereign **Engineering Intelligence Core** coordinating 4 central registries, 10 upstream repositories, 20 machine learning algorithms, and 20 specialized engineering departments through 40 host-neutral MCP tools:
+OpenClone integrates a sovereign **Engineering Intelligence Core** coordinating 4 central registries, 10 upstream repositories, 4 verified UI component ecosystems, 20 machine learning algorithms, and 20 specialized engineering departments through 46 host-neutral MCP tools:
+
+### Centralized UI Intelligence System ([Architecture Guide](docs/architecture/UI_INTELLIGENCE_SYSTEM.md))
+- **Verified External UI Ecosystems**: Unified registry, discovery, evaluation, sanitized preview/comparison, and approval-gated integration across **Uilora** (`uilora.com`), **ForgeUI** (`forgeui.com`), **Uiverse** (`uiverse.io`), and **Forge UI Ecosystem** (`forgeui.org`).
+- **Governance & Anti-Slop Enforcement**: Reuses `HallmarkFrontendEngine`, `ImpeccableAuditor`, `AntiPatternScanner`, and `UIUXQualityAuditor`, enforcing SHA-256 `plan_digest` approval before writing project files or installing packages.
 
 ### The 10 Integrated Upstream Repositories
 1. **Ponytail (`DietrichGebert/ponytail`)**: Enforces laser-focused, minimal code diffs and eliminates speculative abstractions.
