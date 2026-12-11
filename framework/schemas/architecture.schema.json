@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aisdf.dev/schemas/architecture.schema.json",
+  "title": "System Architecture Specification",
+  "description": "Schema for OpenClone ARCHITECTURE.md documents",
+  "type": "object",
+  "required": [
+    "project_name",
+    "architecture_pattern",
+    "tech_stack",
+    "c4_diagrams",
+    "boundaries",
+    "adrs"
+  ],
+  "properties": {
+    "project_name": { "type": "string" },
+    "architecture_pattern": {
+      "type": "string",
+      "enum": ["MODULAR_MONOLITH", "MICROSERVICES", "EVENT_DRIVEN", "SERVERLESS", "JAMSTACK"]
+    },
+    "tech_stack": {
+      "type": "object",
+      "required": ["frontend", "backend", "database"],
+      "properties": {
+        "frontend": { "type": "string" },
+        "backend": { "type": "string" },
+        "database": { "type": "string" },
+        "cache": { "type": "string" },
+        "queue": { "type": "string" },
+        "infra": { "type": "string" }
+      }
+    },
+    "c4_diagrams": {
+      "type": "object",
+      "required": ["context_mermaid", "container_mermaid"],
+      "properties": {
+        "context_mermaid": { "type": "string" },
+        "container_mermaid": { "type": "string" },
+        "component_mermaid": { "type": "string" }
+      }
+    },
+    "boundaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["module_name", "responsibilities", "exposed_interfaces"],
+        "properties": {
+          "module_name": { "type": "string" },
+          "responsibilities": { "type": "array", "items": { "type": "string" } },
+          "exposed_interfaces": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "resilience_patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["failure_scenario", "mitigation"],
+        "properties": {
+          "failure_scenario": { "type": "string" },
+          "mitigation": { "type": "string" }
+        }
+      }
+    },
+    "adrs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "status", "decision", "consequences"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^ADR-[0-9]{3,}$" },
+          "title": { "type": "string" },
+          "status": { "enum": ["PROPOSED", "ACCEPTED", "SUPERSEDED", "REJECTED"] },
+          "decision": { "type": "string" },
+          "consequences": { "type": "string" }
+        }
+      }
+    }
+  }
+}

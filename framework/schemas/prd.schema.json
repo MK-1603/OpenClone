@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aisdf.dev/schemas/prd.schema.json",
+  "title": "Product Requirements Document (PRD)",
+  "description": "Standardized schema for OpenClone PRD.md documents",
+  "type": "object",
+  "required": [
+    "project_name",
+    "version",
+    "overview",
+    "personas",
+    "functional_requirements",
+    "non_functional_requirements",
+    "success_metrics"
+  ],
+  "properties": {
+    "project_name": { "type": "string" },
+    "version": { "type": "string" },
+    "overview": {
+      "type": "object",
+      "required": ["mission", "target_audience", "problem_statement"],
+      "properties": {
+        "mission": { "type": "string" },
+        "target_audience": { "type": "string" },
+        "problem_statement": { "type": "string" },
+        "value_proposition": { "type": "string" }
+      }
+    },
+    "personas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "goals"],
+        "properties": {
+          "id": { "type": "string" },
+          "role": { "type": "string" },
+          "description": { "type": "string" },
+          "goals": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "user_journeys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "persona_id", "steps"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "persona_id": { "type": "string" },
+          "steps": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "functional_requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "description", "priority", "acceptance_criteria"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^FR-[0-9]{3,}$" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "priority": { "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"] },
+          "acceptance_criteria": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "non_functional_requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "target", "metric"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^NFR-[0-9]{3,}$" },
+          "category": { "enum": ["PERFORMANCE", "SECURITY", "SCALABILITY", "AVAILABILITY", "COMPLIANCE"] },
+          "target": { "type": "string" },
+          "metric": { "type": "string" }
+        }
+      }
+    },
+    "out_of_scope": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "success_metrics": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

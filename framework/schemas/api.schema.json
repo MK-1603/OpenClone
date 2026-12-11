@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aisdf.dev/schemas/api.schema.json",
+  "title": "API Contract Specification",
+  "description": "Schema for OpenClone API.md documents",
+  "type": "object",
+  "required": [
+    "api_version",
+    "base_path",
+    "auth_mechanisms",
+    "endpoints",
+    "error_taxonomy"
+  ],
+  "properties": {
+    "api_version": { "type": "string" },
+    "base_path": { "type": "string" },
+    "auth_mechanisms": {
+      "type": "array",
+      "items": { "enum": ["BEARER_JWT", "API_KEY", "SESSION_COOKIE", "OAUTH2"] }
+    },
+    "endpoints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["method", "path", "summary", "responses"],
+        "properties": {
+          "method": { "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+          "path": { "type": "string" },
+          "summary": { "type": "string" },
+          "auth_required": { "type": "boolean", "default": true },
+          "rate_limit": { "type": "string" },
+          "request_body": {
+            "type": "object",
+            "properties": {
+              "content_type": { "type": "string", "default": "application/json" },
+              "schema_ref": { "type": "string" }
+            }
+          },
+          "responses": {
+            "type": "object",
+            "required": ["200"],
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "description": { "type": "string" },
+                "schema_ref": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "error_taxonomy": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "http_status", "message"],
+        "properties": {
+          "code": { "type": "string" },
+          "http_status": { "type": "integer" },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}
