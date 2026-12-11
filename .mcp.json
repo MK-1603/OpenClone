@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "openclone": {
+      "command": "python",
+      "args": ["-m", "src.openclone.mcp.server"],
+      "env": {}
+    },
+    "openclone-uiux": {
+      "command": "python",
+      "args": ["mcp/server.py"],
+      "env": {}
+    }
+  }
+}
