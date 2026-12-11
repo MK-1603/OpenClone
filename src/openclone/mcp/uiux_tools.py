@@ -9,13 +9,14 @@ from src.openclone.blueprint.models import LayoutType, PageDefinition
 from src.openclone.blueprint.wireframes import WireframeEngine
 from src.openclone.uiux.color_intelligence import ColorIntelligenceSystem
 from src.openclone.uiux.website_quality import run_website_audit
-from tools.run_audit import run_audit
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
 def tool_audit_page(target: str, threshold: float = 90.0) -> Dict[str, Any]:
     """Run 25 specialized UI/UX auditors against an HTML/CSS target."""
+    from tools.run_audit import run_audit
+
     return run_audit(Path(target), threshold=threshold)
 
 
