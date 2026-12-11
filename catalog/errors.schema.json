@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenClone UI Failure Catalog",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "category",
+      "title",
+      "severity",
+      "cause",
+      "fix",
+      "wrong_fixes",
+      "wcag_ref",
+      "detect",
+      "verify_cmd",
+      "seeded_bug_page",
+      "sources",
+      "status",
+      "added_in_version"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "type": "string", "pattern": "^[A-Z][0-9]+$" },
+      "category": { "type": "string", "enum": ["L", "A", "P", "S", "F", "T", "I", "X", "G"] },
+      "title": { "type": "string", "minLength": 5 },
+      "severity": { "type": "string", "enum": ["critical", "serious", "moderate", "minor"] },
+      "cause": { "type": "string", "minLength": 5 },
+      "fix": { "type": "string", "minLength": 5 },
+      "wrong_fixes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 3 } },
+      "wcag_ref": { "type": ["string", "null"] },
+      "detect": {
+        "type": "object",
+        "required": ["method", "check", "auditor"],
+        "additionalProperties": false,
+        "properties": {
+          "method": { "type": "string", "enum": ["static", "computed", "runtime", "manual"] },
+          "check": { "type": "string", "minLength": 3 },
+          "auditor": { "type": "string", "minLength": 3 }
+        }
+      },
+      "verify_cmd": { "type": "string", "minLength": 3 },
+      "seeded_bug_page": { "type": ["string", "null"] },
+      "sources": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["url", "accessed"],
+          "additionalProperties": false,
+          "properties": {
+            "url": { "type": "string", "pattern": "^https?://" },
+            "accessed": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+          }
+        }
+      },
+      "status": { "type": "string", "enum": ["VERIFIED", "UNVERIFIED"] },
+      "added_in_version": { "type": "string", "minLength": 3 }
+    }
+  }
+}
