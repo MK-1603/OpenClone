@@ -1,0 +1,2544 @@
+{
+  "collection": "SET_02A_AI_IDE",
+  "count": 10,
+  "tools": [
+    {
+      "tool_id": "IDE-001",
+      "slug": "cursor",
+      "name": "Cursor",
+      "company": "Anysphere",
+      "collection": "SET_02A_AI_IDE",
+      "category": "AI-native IDE",
+      "subcategory": "AI-native IDE",
+      "official_url": "https://www.cursor.com",
+      "documentation_url": "https://docs.cursor.com",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "AI-native code editor forked from VS Code with Composer, Tab completion, and MCP support.",
+      "why_created": "Created by Anysphere to accelerate ai-native ide workflows.",
+      "problem_solved": "Reduces manual friction in ai-native ide and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Anysphere's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "AI-native IDE specialization by Anysphere"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": false,
+      "ide_supported": true,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Cursor Core Engine",
+          "explanation": "AI-native code editor forked from VS Code with Composer, Tab completion, and MCP support.",
+          "purpose": "AI-native IDE",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Cursor for ai-native ide.",
+          "requirements": "cursor auth / OAuth",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://docs.cursor.com"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Cursor Engineering Workflow",
+          "domain": "AI-native IDE",
+          "description": "Apply Cursor to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Cursor safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://docs.cursor.com"
+          ],
+          "steps": [
+            "Install Cursor (Download from cursor.com) and open your project workspace.",
+            "Authenticate using cursor auth / OAuth.",
+            "Run first task: Inspect code with Cursor."
+          ],
+          "practical_example": "Inspect code with Cursor",
+          "expected_outcome": "Cursor responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://docs.cursor.com"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Cursor to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Cursor",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Configure workspace rules, multi-file context indexing, and test runners inside Cursor.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Cursor, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://docs.cursor.com"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Cursor in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in Cursor for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Cursor into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://docs.cursor.com"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ide-001-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": null,
+          "cli_binary": "cursor",
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.cursor.com"
+        },
+        {
+          "integration_id": "ide-001-ide",
+          "integration_type": "IDE extension",
+          "auth_method": "OAuth / API key",
+          "env_var_name": null,
+          "cli_binary": "cursor",
+          "config_schema": {
+            "ide": "Cursor"
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.cursor.com"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://www.cursor.com"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://docs.cursor.com"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://docs.cursor.com",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Cursor: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Cursor: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Cursor: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Cursor: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Cursor: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Cursor: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "Cursor: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "coding": 9,
+        "codebase": 9,
+        "multi_file": 9,
+        "debugging": 8,
+        "mcp": 9
+      }
+    },
+    {
+      "tool_id": "IDE-002",
+      "slug": "google-antigravity",
+      "name": "Google Antigravity",
+      "company": "Google",
+      "collection": "SET_02A_AI_IDE",
+      "category": "Agentic IDE",
+      "subcategory": "Agentic IDE",
+      "official_url": "https://antigravity.google",
+      "documentation_url": "https://antigravity.google/docs",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Agentic IDE with multi-agent orchestration, skills, MCP servers, and integrated browser/terminal verification.",
+      "why_created": "Created by Google to accelerate agentic ide workflows.",
+      "problem_solved": "Reduces manual friction in agentic ide and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Google's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Agentic IDE specialization by Google"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": false,
+      "ide_supported": true,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Google Antigravity Core Engine",
+          "explanation": "Agentic IDE with multi-agent orchestration, skills, MCP servers, and integrated browser/terminal verification.",
+          "purpose": "Agentic IDE",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Google Antigravity for agentic ide.",
+          "requirements": "agy auth / OAuth",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://antigravity.google/docs"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Google Antigravity Engineering Workflow",
+          "domain": "Agentic IDE",
+          "description": "Apply Google Antigravity to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Google Antigravity safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://antigravity.google/docs"
+          ],
+          "steps": [
+            "Install Google Antigravity (Install Google Antigravity IDE / agy CLI) and open your project workspace.",
+            "Authenticate using agy auth / OAuth.",
+            "Run first task: Inspect code with Google Antigravity."
+          ],
+          "practical_example": "Inspect code with Google Antigravity",
+          "expected_outcome": "Google Antigravity responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://antigravity.google/docs"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Google Antigravity to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Google Antigravity",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Configure workspace rules, multi-file context indexing, and test runners inside Google Antigravity.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Google Antigravity, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://antigravity.google/docs"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Google Antigravity in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in Google Antigravity for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Google Antigravity into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://antigravity.google/docs"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ide-002-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": null,
+          "cli_binary": "agy",
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://antigravity.google/docs"
+        },
+        {
+          "integration_id": "ide-002-ide",
+          "integration_type": "IDE extension",
+          "auth_method": "OAuth / API key",
+          "env_var_name": null,
+          "cli_binary": "agy",
+          "config_schema": {
+            "ide": "Google Antigravity"
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://antigravity.google/docs"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://antigravity.google"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://antigravity.google/docs"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://antigravity.google/docs",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Google Antigravity: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Google Antigravity: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Google Antigravity: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Google Antigravity: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Google Antigravity: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Google Antigravity: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "Google Antigravity: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "coding": 9,
+        "codebase": 9,
+        "multi_file": 9,
+        "debugging": 9,
+        "mcp": 10
+      }
+    },
+    {
+      "tool_id": "IDE-003",
+      "slug": "windsurf",
+      "name": "Windsurf",
+      "company": "Cognition",
+      "collection": "SET_02A_AI_IDE",
+      "category": "AI Coding IDE",
+      "subcategory": "AI Coding IDE",
+      "official_url": "https://windsurf.com",
+      "documentation_url": "https://docs.windsurf.com",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Agentic IDE featuring Cascade deep codebase context and multi-file editing.",
+      "why_created": "Created by Cognition to accelerate ai coding ide workflows.",
+      "problem_solved": "Reduces manual friction in ai coding ide and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Cognition's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "AI Coding IDE specialization by Cognition"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": false,
+      "ide_supported": true,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Windsurf Core Engine",
+          "explanation": "Agentic IDE featuring Cascade deep codebase context and multi-file editing.",
+          "purpose": "AI Coding IDE",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Windsurf for ai coding ide.",
+          "requirements": "windsurf auth / OAuth",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://docs.windsurf.com"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Windsurf Engineering Workflow",
+          "domain": "AI Coding IDE",
+          "description": "Apply Windsurf to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Windsurf safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://docs.windsurf.com"
+          ],
+          "steps": [
+            "Install Windsurf (Download from windsurf.com) and open your project workspace.",
+            "Authenticate using windsurf auth / OAuth.",
+            "Run first task: Inspect code with Windsurf."
+          ],
+          "practical_example": "Inspect code with Windsurf",
+          "expected_outcome": "Windsurf responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://docs.windsurf.com"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Windsurf to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Windsurf",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Configure workspace rules, multi-file context indexing, and test runners inside Windsurf.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Windsurf, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://docs.windsurf.com"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Windsurf in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in Windsurf for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Windsurf into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://docs.windsurf.com"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ide-003-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": null,
+          "cli_binary": "windsurf",
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.windsurf.com"
+        },
+        {
+          "integration_id": "ide-003-ide",
+          "integration_type": "IDE extension",
+          "auth_method": "OAuth / API key",
+          "env_var_name": null,
+          "cli_binary": "windsurf",
+          "config_schema": {
+            "ide": "Windsurf"
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.windsurf.com"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://windsurf.com"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://docs.windsurf.com"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://docs.windsurf.com",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Windsurf: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Windsurf: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Windsurf: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Windsurf: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Windsurf: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Windsurf: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "Windsurf: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "coding": 9,
+        "codebase": 9,
+        "multi_file": 9,
+        "debugging": 8,
+        "mcp": 8
+      }
+    },
+    {
+      "tool_id": "IDE-004",
+      "slug": "vs-code-plus-github-copilot",
+      "name": "VS Code + GitHub Copilot",
+      "company": "Microsoft / GitHub",
+      "collection": "SET_02A_AI_IDE",
+      "category": "AI-assisted IDE",
+      "subcategory": "AI-assisted IDE",
+      "official_url": "https://code.visualstudio.com",
+      "documentation_url": "https://code.visualstudio.com/docs/copilot/overview",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Visual Studio Code integrated with GitHub Copilot Chat, Agent Mode, and MCP.",
+      "why_created": "Created by Microsoft / GitHub to accelerate ai-assisted ide workflows.",
+      "problem_solved": "Reduces manual friction in ai-assisted ide and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Microsoft / GitHub's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "AI-assisted IDE specialization by Microsoft / GitHub"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": false,
+      "ide_supported": true,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "VS Code + GitHub Copilot Core Engine",
+          "explanation": "Visual Studio Code integrated with GitHub Copilot Chat, Agent Mode, and MCP.",
+          "purpose": "AI-assisted IDE",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use VS Code + GitHub Copilot for ai-assisted ide.",
+          "requirements": "code auth / OAuth",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://code.visualstudio.com/docs/copilot/overview"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "VS Code + GitHub Copilot Engineering Workflow",
+          "domain": "AI-assisted IDE",
+          "description": "Apply VS Code + GitHub Copilot to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up VS Code + GitHub Copilot safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://code.visualstudio.com/docs/copilot/overview"
+          ],
+          "steps": [
+            "Install VS Code + GitHub Copilot (Install VS Code + GitHub Copilot extension) and open your project workspace.",
+            "Authenticate using code auth / OAuth.",
+            "Run first task: Inspect code with VS Code + GitHub Copilot."
+          ],
+          "practical_example": "Inspect code with VS Code + GitHub Copilot",
+          "expected_outcome": "VS Code + GitHub Copilot responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://code.visualstudio.com/docs/copilot/overview"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply VS Code + GitHub Copilot to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for VS Code + GitHub Copilot",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Configure workspace rules, multi-file context indexing, and test runners inside VS Code + GitHub Copilot.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with VS Code + GitHub Copilot, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://code.visualstudio.com/docs/copilot/overview"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate VS Code + GitHub Copilot in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in VS Code + GitHub Copilot for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect VS Code + GitHub Copilot into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://code.visualstudio.com/docs/copilot/overview"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ide-004-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": null,
+          "cli_binary": "code",
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://code.visualstudio.com/docs/copilot/overview"
+        },
+        {
+          "integration_id": "ide-004-ide",
+          "integration_type": "IDE extension",
+          "auth_method": "OAuth / API key",
+          "env_var_name": null,
+          "cli_binary": "code",
+          "config_schema": {
+            "ide": "VS Code + GitHub Copilot"
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://code.visualstudio.com/docs/copilot/overview"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://code.visualstudio.com"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://code.visualstudio.com/docs/copilot/overview"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://code.visualstudio.com/docs/copilot/overview",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "VS Code + GitHub Copilot: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for VS Code + GitHub Copilot: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "VS Code + GitHub Copilot: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "VS Code + GitHub Copilot: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "VS Code + GitHub Copilot: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "VS Code + GitHub Copilot: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "VS Code + GitHub Copilot: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "coding": 9,
+        "codebase": 8,
+        "multi_file": 8,
+        "debugging": 8,
+        "mcp": 9
+      }
+    },
+    {
+      "tool_id": "IDE-005",
+      "slug": "kiro",
+      "name": "Kiro",
+      "company": "AWS",
+      "collection": "SET_02A_AI_IDE",
+      "category": "Spec-driven IDE",
+      "subcategory": "Spec-driven IDE",
+      "official_url": "https://kiro.dev",
+      "documentation_url": "https://kiro.dev/docs",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "AWS spec-driven AI IDE converting prompts into requirements, design docs, and task plans.",
+      "why_created": "Created by AWS to accelerate spec-driven ide workflows.",
+      "problem_solved": "Reduces manual friction in spec-driven ide and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via AWS's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Spec-driven IDE specialization by AWS"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": false,
+      "ide_supported": true,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Kiro Core Engine",
+          "explanation": "AWS spec-driven AI IDE converting prompts into requirements, design docs, and task plans.",
+          "purpose": "Spec-driven IDE",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Kiro for spec-driven ide.",
+          "requirements": "kiro auth / OAuth",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://kiro.dev/docs"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Kiro Engineering Workflow",
+          "domain": "Spec-driven IDE",
+          "description": "Apply Kiro to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Kiro safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://kiro.dev/docs"
+          ],
+          "steps": [
+            "Install Kiro (Download from kiro.dev) and open your project workspace.",
+            "Authenticate using kiro auth / OAuth.",
+            "Run first task: Inspect code with Kiro."
+          ],
+          "practical_example": "Inspect code with Kiro",
+          "expected_outcome": "Kiro responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://kiro.dev/docs"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Kiro to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Kiro",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Configure workspace rules, multi-file context indexing, and test runners inside Kiro.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Kiro, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://kiro.dev/docs"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Kiro in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in Kiro for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Kiro into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://kiro.dev/docs"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ide-005-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": null,
+          "cli_binary": "kiro",
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://kiro.dev/docs"
+        },
+        {
+          "integration_id": "ide-005-ide",
+          "integration_type": "IDE extension",
+          "auth_method": "OAuth / API key",
+          "env_var_name": null,
+          "cli_binary": "kiro",
+          "config_schema": {
+            "ide": "Kiro"
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://kiro.dev/docs"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://kiro.dev"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://kiro.dev/docs"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://kiro.dev/docs",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Kiro: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Kiro: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Kiro: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Kiro: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Kiro: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Kiro: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "Kiro: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "coding": 8,
+        "codebase": 8,
+        "multi_file": 8,
+        "debugging": 8,
+        "mcp": 8
+      }
+    },
+    {
+      "tool_id": "IDE-006",
+      "slug": "jetbrains-ide-plus-junie",
+      "name": "JetBrains IDE + Junie",
+      "company": "JetBrains",
+      "collection": "SET_02A_AI_IDE",
+      "category": "AI Coding Agent",
+      "subcategory": "AI Coding Agent",
+      "official_url": "https://www.jetbrains.com/junie/",
+      "documentation_url": "https://www.jetbrains.com/help/junie/",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "JetBrains coding agent integrated into IntelliJ, PyCharm, and WebStorm with project-aware execution.",
+      "why_created": "Created by JetBrains to accelerate ai coding agent workflows.",
+      "problem_solved": "Reduces manual friction in ai coding agent and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via JetBrains's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "AI Coding Agent specialization by JetBrains"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": false,
+      "ide_supported": true,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "JetBrains IDE + Junie Core Engine",
+          "explanation": "JetBrains coding agent integrated into IntelliJ, PyCharm, and WebStorm with project-aware execution.",
+          "purpose": "AI Coding Agent",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use JetBrains IDE + Junie for ai coding agent.",
+          "requirements": "OAuth / Account Login",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://www.jetbrains.com/help/junie/"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "JetBrains IDE + Junie Engineering Workflow",
+          "domain": "AI Coding Agent",
+          "description": "Apply JetBrains IDE + Junie to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up JetBrains IDE + Junie safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://www.jetbrains.com/help/junie/"
+          ],
+          "steps": [
+            "Install JetBrains IDE + Junie (Install Junie plugin via JetBrains Marketplace) and open your project workspace.",
+            "Authenticate using OAuth / Account Login.",
+            "Run first task: Inspect code with JetBrains IDE + Junie."
+          ],
+          "practical_example": "Inspect code with JetBrains IDE + Junie",
+          "expected_outcome": "JetBrains IDE + Junie responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://www.jetbrains.com/help/junie/"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply JetBrains IDE + Junie to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for JetBrains IDE + Junie",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Configure workspace rules, multi-file context indexing, and test runners inside JetBrains IDE + Junie.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with JetBrains IDE + Junie, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://www.jetbrains.com/help/junie/"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate JetBrains IDE + Junie in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in JetBrains IDE + Junie for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect JetBrains IDE + Junie into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://www.jetbrains.com/help/junie/"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ide-006-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": null,
+          "cli_binary": null,
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://www.jetbrains.com/help/junie/"
+        },
+        {
+          "integration_id": "ide-006-ide",
+          "integration_type": "IDE extension",
+          "auth_method": "OAuth / API key",
+          "env_var_name": null,
+          "cli_binary": null,
+          "config_schema": {
+            "ide": "JetBrains IDE + Junie"
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://www.jetbrains.com/help/junie/"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://www.jetbrains.com/junie/"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://www.jetbrains.com/help/junie/"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://www.jetbrains.com/help/junie/",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "JetBrains IDE + Junie: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for JetBrains IDE + Junie: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "JetBrains IDE + Junie: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "JetBrains IDE + Junie: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "JetBrains IDE + Junie: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "JetBrains IDE + Junie: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "JetBrains IDE + Junie: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "coding": 9,
+        "codebase": 9,
+        "multi_file": 8,
+        "debugging": 9,
+        "mcp": 7
+      }
+    },
+    {
+      "tool_id": "IDE-007",
+      "slug": "zed",
+      "name": "Zed",
+      "company": "Zed Industries",
+      "collection": "SET_02A_AI_IDE",
+      "category": "AI Code Editor",
+      "subcategory": "AI Code Editor",
+      "official_url": "https://zed.dev",
+      "documentation_url": "https://zed.dev/docs",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "High-performance Rust-based collaborative code editor with built-in AI assistant and MCP.",
+      "why_created": "Created by Zed Industries to accelerate ai code editor workflows.",
+      "problem_solved": "Reduces manual friction in ai code editor and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Zed Industries's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "AI Code Editor specialization by Zed Industries"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": false,
+      "ide_supported": true,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Zed Core Engine",
+          "explanation": "High-performance Rust-based collaborative code editor with built-in AI assistant and MCP.",
+          "purpose": "AI Code Editor",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Zed for ai code editor.",
+          "requirements": "zed auth / OAuth",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://zed.dev/docs"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Zed Engineering Workflow",
+          "domain": "AI Code Editor",
+          "description": "Apply Zed to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Zed safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://zed.dev/docs"
+          ],
+          "steps": [
+            "Install Zed (Download from zed.dev) and open your project workspace.",
+            "Authenticate using zed auth / OAuth.",
+            "Run first task: Inspect code with Zed."
+          ],
+          "practical_example": "Inspect code with Zed",
+          "expected_outcome": "Zed responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://zed.dev/docs"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Zed to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Zed",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Configure workspace rules, multi-file context indexing, and test runners inside Zed.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Zed, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://zed.dev/docs"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Zed in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in Zed for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Zed into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://zed.dev/docs"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ide-007-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": null,
+          "cli_binary": "zed",
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://zed.dev/docs"
+        },
+        {
+          "integration_id": "ide-007-ide",
+          "integration_type": "IDE extension",
+          "auth_method": "OAuth / API key",
+          "env_var_name": null,
+          "cli_binary": "zed",
+          "config_schema": {
+            "ide": "Zed"
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://zed.dev/docs"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://zed.dev"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://zed.dev/docs"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://zed.dev/docs",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Zed: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Zed: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Zed: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Zed: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Zed: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Zed: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "Zed: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "coding": 8,
+        "codebase": 8,
+        "multi_file": 8,
+        "debugging": 7,
+        "mcp": 8
+      }
+    },
+    {
+      "tool_id": "IDE-008",
+      "slug": "replit-agent",
+      "name": "Replit Agent",
+      "company": "Replit",
+      "collection": "SET_02A_AI_IDE",
+      "category": "AI Application Development",
+      "subcategory": "AI Application Development",
+      "official_url": "https://replit.com",
+      "documentation_url": "https://docs.replit.com",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Browser-based cloud IDE and autonomous application builder with integrated hosting.",
+      "why_created": "Created by Replit to accelerate ai application development workflows.",
+      "problem_solved": "Reduces manual friction in ai application development and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Replit's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "AI Application Development specialization by Replit"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": false,
+      "cli_supported": false,
+      "ide_supported": true,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Replit Agent Core Engine",
+          "explanation": "Browser-based cloud IDE and autonomous application builder with integrated hosting.",
+          "purpose": "AI Application Development",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Replit Agent for ai application development.",
+          "requirements": "OAuth / Account Login",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://docs.replit.com"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Replit Agent Engineering Workflow",
+          "domain": "AI Application Development",
+          "description": "Apply Replit Agent to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Replit Agent safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://docs.replit.com"
+          ],
+          "steps": [
+            "Install Replit Agent (See https://docs.replit.com) and open your project workspace.",
+            "Authenticate using OAuth / Account Login.",
+            "Run first task: Inspect code with Replit Agent."
+          ],
+          "practical_example": "Inspect code with Replit Agent",
+          "expected_outcome": "Replit Agent responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://docs.replit.com"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Replit Agent to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Replit Agent",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Configure workspace rules, multi-file context indexing, and test runners inside Replit Agent.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Replit Agent, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://docs.replit.com"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Replit Agent in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Integrate Replit Agent via REST API/SDK or structured export workflows (MCP not natively required).",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Replit Agent into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://docs.replit.com"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ide-008-ide",
+          "integration_type": "IDE extension",
+          "auth_method": "OAuth / API key",
+          "env_var_name": null,
+          "cli_binary": null,
+          "config_schema": {
+            "ide": "Replit Agent"
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.replit.com"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://replit.com"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://docs.replit.com"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://docs.replit.com",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Replit Agent: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Replit Agent: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Replit Agent: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Replit Agent: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Replit Agent: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Replit Agent: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "Replit Agent: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "coding": 8,
+        "codebase": 7,
+        "multi_file": 8,
+        "debugging": 7,
+        "mcp": 3
+      }
+    },
+    {
+      "tool_id": "IDE-009",
+      "slug": "cline",
+      "name": "Cline",
+      "company": "Cline",
+      "collection": "SET_02A_AI_IDE",
+      "category": "AI Coding Extension",
+      "subcategory": "AI Coding Extension",
+      "official_url": "https://cline.bot",
+      "documentation_url": "https://docs.cline.bot",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Open-source autonomous coding extension for VS Code with BYO API key and MCP.",
+      "why_created": "Created by Cline to accelerate ai coding extension workflows.",
+      "problem_solved": "Reduces manual friction in ai coding extension and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Cline's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "AI Coding Extension specialization by Cline"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": false,
+      "ide_supported": true,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Cline Core Engine",
+          "explanation": "Open-source autonomous coding extension for VS Code with BYO API key and MCP.",
+          "purpose": "AI Coding Extension",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Cline for ai coding extension.",
+          "requirements": "OAuth / Account Login",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://docs.cline.bot"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Cline Engineering Workflow",
+          "domain": "AI Coding Extension",
+          "description": "Apply Cline to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Cline safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://docs.cline.bot"
+          ],
+          "steps": [
+            "Install Cline (Install Cline extension in VS Code) and open your project workspace.",
+            "Authenticate using OAuth / Account Login.",
+            "Run first task: Inspect code with Cline."
+          ],
+          "practical_example": "Inspect code with Cline",
+          "expected_outcome": "Cline responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://docs.cline.bot"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Cline to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Cline",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Configure workspace rules, multi-file context indexing, and test runners inside Cline.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Cline, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://docs.cline.bot"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Cline in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in Cline for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Cline into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://docs.cline.bot"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ide-009-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": null,
+          "cli_binary": null,
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.cline.bot"
+        },
+        {
+          "integration_id": "ide-009-ide",
+          "integration_type": "IDE extension",
+          "auth_method": "OAuth / API key",
+          "env_var_name": null,
+          "cli_binary": null,
+          "config_schema": {
+            "ide": "Cline"
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.cline.bot"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://cline.bot"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://docs.cline.bot"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://docs.cline.bot",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Cline: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Cline: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Cline: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Cline: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Cline: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Cline: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "Cline: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "coding": 8,
+        "codebase": 8,
+        "multi_file": 9,
+        "debugging": 8,
+        "mcp": 9
+      }
+    },
+    {
+      "tool_id": "IDE-010",
+      "slug": "kilo-code",
+      "name": "Kilo Code",
+      "company": "Kilo",
+      "collection": "SET_02A_AI_IDE",
+      "category": "AI Coding Extension",
+      "subcategory": "AI Coding Extension",
+      "official_url": "https://kilocode.ai",
+      "documentation_url": "https://kilocode.ai/docs",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Open-source AI coding agent extension for VS Code supporting Architect/Code/Debug modes and MCP.",
+      "why_created": "Created by Kilo to accelerate ai coding extension workflows.",
+      "problem_solved": "Reduces manual friction in ai coding extension and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Kilo's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "AI Coding Extension specialization by Kilo"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": false,
+      "ide_supported": true,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Kilo Code Core Engine",
+          "explanation": "Open-source AI coding agent extension for VS Code supporting Architect/Code/Debug modes and MCP.",
+          "purpose": "AI Coding Extension",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Kilo Code for ai coding extension.",
+          "requirements": "OAuth / Account Login",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://kilocode.ai/docs"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Kilo Code Engineering Workflow",
+          "domain": "AI Coding Extension",
+          "description": "Apply Kilo Code to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Kilo Code safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://kilocode.ai/docs"
+          ],
+          "steps": [
+            "Install Kilo Code (Install Kilo Code extension in VS Code) and open your project workspace.",
+            "Authenticate using OAuth / Account Login.",
+            "Run first task: Inspect code with Kilo Code."
+          ],
+          "practical_example": "Inspect code with Kilo Code",
+          "expected_outcome": "Kilo Code responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://kilocode.ai/docs"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Kilo Code to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Kilo Code",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Configure workspace rules, multi-file context indexing, and test runners inside Kilo Code.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Kilo Code, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://kilocode.ai/docs"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Kilo Code in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in Kilo Code for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Kilo Code into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://kilocode.ai/docs"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ide-010-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": null,
+          "cli_binary": null,
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://kilocode.ai/docs"
+        },
+        {
+          "integration_id": "ide-010-ide",
+          "integration_type": "IDE extension",
+          "auth_method": "OAuth / API key",
+          "env_var_name": null,
+          "cli_binary": null,
+          "config_schema": {
+            "ide": "Kilo Code"
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://kilocode.ai/docs"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://kilocode.ai"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://kilocode.ai/docs"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://kilocode.ai/docs",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Kilo Code: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Kilo Code: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Kilo Code: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Kilo Code: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Kilo Code: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Kilo Code: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "Kilo Code: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "coding": 8,
+        "codebase": 8,
+        "multi_file": 8,
+        "debugging": 8,
+        "mcp": 8
+      }
+    }
+  ]
+}

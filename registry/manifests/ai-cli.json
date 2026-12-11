@@ -1,0 +1,2550 @@
+{
+  "collection": "SET_02B_AI_CLI",
+  "count": 10,
+  "tools": [
+    {
+      "tool_id": "CLI-001",
+      "slug": "claude-code",
+      "name": "Claude Code",
+      "company": "Anthropic",
+      "collection": "SET_02B_AI_CLI",
+      "category": "Terminal Coding Agent",
+      "subcategory": "Terminal Coding Agent",
+      "official_url": "https://www.anthropic.com/claude-code",
+      "documentation_url": "https://docs.anthropic.com/en/docs/claude-code",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Anthropic terminal coding agent for codebase exploration, multi-file edits, Git, and MCP.",
+      "why_created": "Created by Anthropic to accelerate terminal coding agent workflows.",
+      "problem_solved": "Reduces manual friction in terminal coding agent and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Anthropic's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Terminal Coding Agent specialization by Anthropic"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": true,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Claude Code Core Engine",
+          "explanation": "Anthropic terminal coding agent for codebase exploration, multi-file edits, Git, and MCP.",
+          "purpose": "Terminal Coding Agent",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Claude Code for terminal coding agent.",
+          "requirements": "ANTHROPIC_API_KEY",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://docs.anthropic.com/en/docs/claude-code"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Claude Code Engineering Workflow",
+          "domain": "Terminal Coding Agent",
+          "description": "Apply Claude Code to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Claude Code safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://docs.anthropic.com/en/docs/claude-code"
+          ],
+          "steps": [
+            "Install via `npm install -g @anthropic-ai/claude-code` and verify binary availability on PATH.",
+            "Authenticate using ANTHROPIC_API_KEY.",
+            "Run first task: Inspect code with Claude Code."
+          ],
+          "practical_example": "Inspect code with Claude Code",
+          "expected_outcome": "Claude Code responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://docs.anthropic.com/en/docs/claude-code"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Claude Code to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Claude Code",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Run `npm` inside your Git repository to inspect diffs and run tests.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Claude Code, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://docs.anthropic.com/en/docs/claude-code"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Claude Code in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in Claude Code for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Claude Code into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://docs.anthropic.com/en/docs/claude-code"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "cli-001-cli",
+          "integration_type": "CLI",
+          "auth_method": "CLI / Environment variable",
+          "env_var_name": "ANTHROPIC_API_KEY",
+          "cli_binary": "claude",
+          "config_schema": {
+            "binary": "claude",
+            "optional_env": [
+              "ANTHROPIC_API_KEY"
+            ]
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.anthropic.com/en/docs/claude-code"
+        },
+        {
+          "integration_id": "cli-001-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": "ANTHROPIC_API_KEY",
+          "cli_binary": "claude",
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.anthropic.com/en/docs/claude-code"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://www.anthropic.com/claude-code"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://docs.anthropic.com/en/docs/claude-code"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://docs.anthropic.com/en/docs/claude-code",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Claude Code: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Claude Code: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Claude Code: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Claude Code: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Claude Code: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Claude Code: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "Claude Code: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "repo": 9,
+        "cmd": 9,
+        "git": 9,
+        "testing": 9,
+        "security": 9
+      }
+    },
+    {
+      "tool_id": "CLI-002",
+      "slug": "openai-codex-cli",
+      "name": "OpenAI Codex CLI",
+      "company": "OpenAI",
+      "collection": "SET_02B_AI_CLI",
+      "category": "Agentic Software Engineering",
+      "subcategory": "Agentic Software Engineering",
+      "official_url": "https://github.com/openai/codex",
+      "documentation_url": "https://github.com/openai/codex",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Open-source OpenAI terminal coding agent with sandboxed command execution.",
+      "why_created": "Created by OpenAI to accelerate agentic software engineering workflows.",
+      "problem_solved": "Reduces manual friction in agentic software engineering and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via OpenAI's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Agentic Software Engineering specialization by OpenAI"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": true,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "OpenAI Codex CLI Core Engine",
+          "explanation": "Open-source OpenAI terminal coding agent with sandboxed command execution.",
+          "purpose": "Agentic Software Engineering",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use OpenAI Codex CLI for agentic software engineering.",
+          "requirements": "OPENAI_API_KEY",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://github.com/openai/codex"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "OpenAI Codex CLI Engineering Workflow",
+          "domain": "Agentic Software Engineering",
+          "description": "Apply OpenAI Codex CLI to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up OpenAI Codex CLI safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://github.com/openai/codex"
+          ],
+          "steps": [
+            "Install via `npm install -g @openai/codex` and verify binary availability on PATH.",
+            "Authenticate using OPENAI_API_KEY.",
+            "Run first task: Inspect code with OpenAI Codex CLI."
+          ],
+          "practical_example": "Inspect code with OpenAI Codex CLI",
+          "expected_outcome": "OpenAI Codex CLI responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://github.com/openai/codex"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply OpenAI Codex CLI to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for OpenAI Codex CLI",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Run `npm` inside your Git repository to inspect diffs and run tests.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with OpenAI Codex CLI, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://github.com/openai/codex"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate OpenAI Codex CLI in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in OpenAI Codex CLI for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect OpenAI Codex CLI into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://github.com/openai/codex"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "cli-002-cli",
+          "integration_type": "CLI",
+          "auth_method": "CLI / Environment variable",
+          "env_var_name": "OPENAI_API_KEY",
+          "cli_binary": "codex",
+          "config_schema": {
+            "binary": "codex",
+            "optional_env": [
+              "OPENAI_API_KEY"
+            ]
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://github.com/openai/codex"
+        },
+        {
+          "integration_id": "cli-002-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": "OPENAI_API_KEY",
+          "cli_binary": "codex",
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://github.com/openai/codex"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://github.com/openai/codex"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://github.com/openai/codex"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://github.com/openai/codex",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "OpenAI Codex CLI: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for OpenAI Codex CLI: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "OpenAI Codex CLI: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "OpenAI Codex CLI: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "OpenAI Codex CLI: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "OpenAI Codex CLI: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "OpenAI Codex CLI: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "repo": 9,
+        "cmd": 9,
+        "git": 9,
+        "testing": 9,
+        "security": 9
+      }
+    },
+    {
+      "tool_id": "CLI-003",
+      "slug": "github-copilot-cli",
+      "name": "GitHub Copilot CLI",
+      "company": "GitHub",
+      "collection": "SET_02B_AI_CLI",
+      "category": "Terminal AI Assistant",
+      "subcategory": "Terminal AI Assistant",
+      "official_url": "https://github.com/features/copilot",
+      "documentation_url": "https://docs.github.com/en/copilot/using-github-copilot/using-github-copilot-in-the-command-line",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "GitHub CLI extension (`gh copilot`) for explaining and suggesting shell and git commands.",
+      "why_created": "Created by GitHub to accelerate terminal ai assistant workflows.",
+      "problem_solved": "Reduces manual friction in terminal ai assistant and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via GitHub's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Terminal AI Assistant specialization by GitHub"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": false,
+      "cli_supported": true,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "GitHub Copilot CLI Core Engine",
+          "explanation": "GitHub CLI extension (`gh copilot`) for explaining and suggesting shell and git commands.",
+          "purpose": "Terminal AI Assistant",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use GitHub Copilot CLI for terminal ai assistant.",
+          "requirements": "gh auth / OAuth",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://docs.github.com/en/copilot/using-github-copilot/using-github-copilot-in-the-command-line"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "GitHub Copilot CLI Engineering Workflow",
+          "domain": "Terminal AI Assistant",
+          "description": "Apply GitHub Copilot CLI to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up GitHub Copilot CLI safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://docs.github.com/en/copilot/using-github-copilot/using-github-copilot-in-the-command-line"
+          ],
+          "steps": [
+            "Install via `gh extension install github/gh-copilot` and verify binary availability on PATH.",
+            "Authenticate using gh auth / OAuth.",
+            "Run first task: Inspect code with GitHub Copilot CLI."
+          ],
+          "practical_example": "Inspect code with GitHub Copilot CLI",
+          "expected_outcome": "GitHub Copilot CLI responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://docs.github.com/en/copilot/using-github-copilot/using-github-copilot-in-the-command-line"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply GitHub Copilot CLI to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for GitHub Copilot CLI",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Run `gh` inside your Git repository to inspect diffs and run tests.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with GitHub Copilot CLI, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://docs.github.com/en/copilot/using-github-copilot/using-github-copilot-in-the-command-line"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate GitHub Copilot CLI in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Integrate GitHub Copilot CLI via REST API/SDK or structured export workflows (MCP not natively required).",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect GitHub Copilot CLI into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://docs.github.com/en/copilot/using-github-copilot/using-github-copilot-in-the-command-line"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "cli-003-cli",
+          "integration_type": "CLI",
+          "auth_method": "CLI / Environment variable",
+          "env_var_name": null,
+          "cli_binary": "gh",
+          "config_schema": {
+            "binary": "gh",
+            "optional_env": []
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.github.com/en/copilot/using-github-copilot/using-github-copilot-in-the-command-line"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://github.com/features/copilot"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://docs.github.com/en/copilot/using-github-copilot/using-github-copilot-in-the-command-line"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://docs.github.com/en/copilot/using-github-copilot/using-github-copilot-in-the-command-line",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "GitHub Copilot CLI: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for GitHub Copilot CLI: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "GitHub Copilot CLI: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "GitHub Copilot CLI: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "GitHub Copilot CLI: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "GitHub Copilot CLI: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "GitHub Copilot CLI: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "repo": 7,
+        "cmd": 8,
+        "git": 9,
+        "testing": 7,
+        "security": 8
+      }
+    },
+    {
+      "tool_id": "CLI-004",
+      "slug": "opencode",
+      "name": "OpenCode",
+      "company": "Anomaly",
+      "collection": "SET_02B_AI_CLI",
+      "category": "Open-source Coding Agent",
+      "subcategory": "Open-source Coding Agent",
+      "official_url": "https://opencode.ai",
+      "documentation_url": "https://opencode.ai/docs",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Open-source terminal AI coding agent supporting multiple model providers and MCP.",
+      "why_created": "Created by Anomaly to accelerate open-source coding agent workflows.",
+      "problem_solved": "Reduces manual friction in open-source coding agent and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Anomaly's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Open-source Coding Agent specialization by Anomaly"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": true,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "OpenCode Core Engine",
+          "explanation": "Open-source terminal AI coding agent supporting multiple model providers and MCP.",
+          "purpose": "Open-source Coding Agent",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use OpenCode for open-source coding agent.",
+          "requirements": "opencode auth / OAuth",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://opencode.ai/docs"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "OpenCode Engineering Workflow",
+          "domain": "Open-source Coding Agent",
+          "description": "Apply OpenCode to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up OpenCode safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://opencode.ai/docs"
+          ],
+          "steps": [
+            "Install via `See opencode.ai/docs` and verify binary availability on PATH.",
+            "Authenticate using opencode auth / OAuth.",
+            "Run first task: Inspect code with OpenCode."
+          ],
+          "practical_example": "Inspect code with OpenCode",
+          "expected_outcome": "OpenCode responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://opencode.ai/docs"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply OpenCode to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for OpenCode",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Run `See` inside your Git repository to inspect diffs and run tests.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with OpenCode, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://opencode.ai/docs"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate OpenCode in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in OpenCode for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect OpenCode into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://opencode.ai/docs"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "cli-004-cli",
+          "integration_type": "CLI",
+          "auth_method": "CLI / Environment variable",
+          "env_var_name": null,
+          "cli_binary": "opencode",
+          "config_schema": {
+            "binary": "opencode",
+            "optional_env": []
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://opencode.ai/docs"
+        },
+        {
+          "integration_id": "cli-004-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": null,
+          "cli_binary": "opencode",
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://opencode.ai/docs"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://opencode.ai"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://opencode.ai/docs"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://opencode.ai/docs",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "OpenCode: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for OpenCode: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "OpenCode: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "OpenCode: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "OpenCode: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "OpenCode: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "OpenCode: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "repo": 8,
+        "cmd": 8,
+        "git": 8,
+        "testing": 8,
+        "security": 8
+      }
+    },
+    {
+      "tool_id": "CLI-005",
+      "slug": "aider",
+      "name": "Aider",
+      "company": "Aider",
+      "collection": "SET_02B_AI_CLI",
+      "category": "AI Pair Programming",
+      "subcategory": "AI Pair Programming",
+      "official_url": "https://aider.chat",
+      "documentation_url": "https://aider.chat/docs/",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Git-centric open-source terminal AI pair programming tool supporting local and cloud LLMs.",
+      "why_created": "Created by Aider to accelerate ai pair programming workflows.",
+      "problem_solved": "Reduces manual friction in ai pair programming and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Aider's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "AI Pair Programming specialization by Aider"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": false,
+      "cli_supported": true,
+      "ide_supported": false,
+      "local_execution": true,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Aider Core Engine",
+          "explanation": "Git-centric open-source terminal AI pair programming tool supporting local and cloud LLMs.",
+          "purpose": "AI Pair Programming",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Aider for ai pair programming.",
+          "requirements": "aider auth / OAuth",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://aider.chat/docs/"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Aider Engineering Workflow",
+          "domain": "AI Pair Programming",
+          "description": "Apply Aider to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Aider safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://aider.chat/docs/"
+          ],
+          "steps": [
+            "Install via `pip install aider-chat` and verify binary availability on PATH.",
+            "Authenticate using aider auth / OAuth.",
+            "Run first task: Inspect code with Aider."
+          ],
+          "practical_example": "Inspect code with Aider",
+          "expected_outcome": "Aider responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://aider.chat/docs/"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Aider to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Aider",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Run `pip` inside your Git repository to inspect diffs and run tests.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Aider, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://aider.chat/docs/"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Aider in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Integrate Aider via REST API/SDK or structured export workflows (MCP not natively required).",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Aider into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://aider.chat/docs/"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "cli-005-cli",
+          "integration_type": "CLI",
+          "auth_method": "CLI / Environment variable",
+          "env_var_name": null,
+          "cli_binary": "aider",
+          "config_schema": {
+            "binary": "aider",
+            "optional_env": []
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://aider.chat/docs/"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://aider.chat"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://aider.chat/docs/"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://aider.chat/docs/",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Aider: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Aider: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Aider: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Aider: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Aider: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Aider: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "Aider: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "repo": 9,
+        "cmd": 8,
+        "git": 10,
+        "testing": 9,
+        "security": 8
+      }
+    },
+    {
+      "tool_id": "CLI-006",
+      "slug": "gemini-cli",
+      "name": "Gemini CLI",
+      "company": "Google",
+      "collection": "SET_02B_AI_CLI",
+      "category": "Terminal AI Agent",
+      "subcategory": "Terminal AI Agent",
+      "official_url": "https://github.com/google-gemini/gemini-cli",
+      "documentation_url": "https://github.com/google-gemini/gemini-cli",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Open-source Google Gemini terminal agent with tool calling, search grounding, and MCP.",
+      "why_created": "Created by Google to accelerate terminal ai agent workflows.",
+      "problem_solved": "Reduces manual friction in terminal ai agent and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Google's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Terminal AI Agent specialization by Google"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": true,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Gemini CLI Core Engine",
+          "explanation": "Open-source Google Gemini terminal agent with tool calling, search grounding, and MCP.",
+          "purpose": "Terminal AI Agent",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Gemini CLI for terminal ai agent.",
+          "requirements": "GEMINI_API_KEY",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://github.com/google-gemini/gemini-cli"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Gemini CLI Engineering Workflow",
+          "domain": "Terminal AI Agent",
+          "description": "Apply Gemini CLI to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Gemini CLI safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://github.com/google-gemini/gemini-cli"
+          ],
+          "steps": [
+            "Install via `npm install -g @google/gemini-cli` and verify binary availability on PATH.",
+            "Authenticate using GEMINI_API_KEY.",
+            "Run first task: Inspect code with Gemini CLI."
+          ],
+          "practical_example": "Inspect code with Gemini CLI",
+          "expected_outcome": "Gemini CLI responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://github.com/google-gemini/gemini-cli"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Gemini CLI to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Gemini CLI",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Run `npm` inside your Git repository to inspect diffs and run tests.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Gemini CLI, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://github.com/google-gemini/gemini-cli"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Gemini CLI in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in Gemini CLI for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Gemini CLI into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://github.com/google-gemini/gemini-cli"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "cli-006-cli",
+          "integration_type": "CLI",
+          "auth_method": "CLI / Environment variable",
+          "env_var_name": "GEMINI_API_KEY",
+          "cli_binary": "gemini",
+          "config_schema": {
+            "binary": "gemini",
+            "optional_env": [
+              "GEMINI_API_KEY"
+            ]
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://github.com/google-gemini/gemini-cli"
+        },
+        {
+          "integration_id": "cli-006-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": "GEMINI_API_KEY",
+          "cli_binary": "gemini",
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://github.com/google-gemini/gemini-cli"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://github.com/google-gemini/gemini-cli"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://github.com/google-gemini/gemini-cli"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://github.com/google-gemini/gemini-cli",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Gemini CLI: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Gemini CLI: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Gemini CLI: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Gemini CLI: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Gemini CLI: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Gemini CLI: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "Gemini CLI: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "repo": 9,
+        "cmd": 9,
+        "git": 8,
+        "testing": 8,
+        "security": 8
+      }
+    },
+    {
+      "tool_id": "CLI-007",
+      "slug": "qwen-code",
+      "name": "Qwen Code",
+      "company": "Alibaba",
+      "collection": "SET_02B_AI_CLI",
+      "category": "Terminal Coding Agent",
+      "subcategory": "Terminal Coding Agent",
+      "official_url": "https://github.com/QwenLM/qwen-code",
+      "documentation_url": "https://github.com/QwenLM/qwen-code",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Open-source terminal coding agent optimized for Qwen-Coder models.",
+      "why_created": "Created by Alibaba to accelerate terminal coding agent workflows.",
+      "problem_solved": "Reduces manual friction in terminal coding agent and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Alibaba's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Terminal Coding Agent specialization by Alibaba"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": true,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Qwen Code Core Engine",
+          "explanation": "Open-source terminal coding agent optimized for Qwen-Coder models.",
+          "purpose": "Terminal Coding Agent",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Qwen Code for terminal coding agent.",
+          "requirements": "DASHSCOPE_API_KEY",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://github.com/QwenLM/qwen-code"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Qwen Code Engineering Workflow",
+          "domain": "Terminal Coding Agent",
+          "description": "Apply Qwen Code to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Qwen Code safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://github.com/QwenLM/qwen-code"
+          ],
+          "steps": [
+            "Install via `npm install -g @qwen-code/qwen-code` and verify binary availability on PATH.",
+            "Authenticate using DASHSCOPE_API_KEY.",
+            "Run first task: Inspect code with Qwen Code."
+          ],
+          "practical_example": "Inspect code with Qwen Code",
+          "expected_outcome": "Qwen Code responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://github.com/QwenLM/qwen-code"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Qwen Code to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Qwen Code",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Run `npm` inside your Git repository to inspect diffs and run tests.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Qwen Code, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://github.com/QwenLM/qwen-code"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Qwen Code in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in Qwen Code for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Qwen Code into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://github.com/QwenLM/qwen-code"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "cli-007-cli",
+          "integration_type": "CLI",
+          "auth_method": "CLI / Environment variable",
+          "env_var_name": "DASHSCOPE_API_KEY",
+          "cli_binary": "qwen",
+          "config_schema": {
+            "binary": "qwen",
+            "optional_env": [
+              "DASHSCOPE_API_KEY"
+            ]
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://github.com/QwenLM/qwen-code"
+        },
+        {
+          "integration_id": "cli-007-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": "DASHSCOPE_API_KEY",
+          "cli_binary": "qwen",
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://github.com/QwenLM/qwen-code"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://github.com/QwenLM/qwen-code"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://github.com/QwenLM/qwen-code"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://github.com/QwenLM/qwen-code",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Qwen Code: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Qwen Code: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Qwen Code: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Qwen Code: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Qwen Code: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Qwen Code: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "Qwen Code: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "repo": 8,
+        "cmd": 8,
+        "git": 8,
+        "testing": 8,
+        "security": 8
+      }
+    },
+    {
+      "tool_id": "CLI-008",
+      "slug": "goose",
+      "name": "Goose",
+      "company": "Block",
+      "collection": "SET_02B_AI_CLI",
+      "category": "Extensible AI Agent",
+      "subcategory": "Extensible AI Agent",
+      "official_url": "https://block.github.io/goose/",
+      "documentation_url": "https://block.github.io/goose/docs/quickstart",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Open-source extensible developer agent by Block with native MCP extension ecosystem.",
+      "why_created": "Created by Block to accelerate extensible ai agent workflows.",
+      "problem_solved": "Reduces manual friction in extensible ai agent and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Block's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Extensible AI Agent specialization by Block"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": true,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Goose Core Engine",
+          "explanation": "Open-source extensible developer agent by Block with native MCP extension ecosystem.",
+          "purpose": "Extensible AI Agent",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Goose for extensible ai agent.",
+          "requirements": "goose auth / OAuth",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://block.github.io/goose/docs/quickstart"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Goose Engineering Workflow",
+          "domain": "Extensible AI Agent",
+          "description": "Apply Goose to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Goose safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://block.github.io/goose/docs/quickstart"
+          ],
+          "steps": [
+            "Install via `See block.github.io/goose/docs/quickstart` and verify binary availability on PATH.",
+            "Authenticate using goose auth / OAuth.",
+            "Run first task: Inspect code with Goose."
+          ],
+          "practical_example": "Inspect code with Goose",
+          "expected_outcome": "Goose responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://block.github.io/goose/docs/quickstart"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Goose to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Goose",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Run `See` inside your Git repository to inspect diffs and run tests.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Goose, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://block.github.io/goose/docs/quickstart"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Goose in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in Goose for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Goose into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://block.github.io/goose/docs/quickstart"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "cli-008-cli",
+          "integration_type": "CLI",
+          "auth_method": "CLI / Environment variable",
+          "env_var_name": null,
+          "cli_binary": "goose",
+          "config_schema": {
+            "binary": "goose",
+            "optional_env": []
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://block.github.io/goose/docs/quickstart"
+        },
+        {
+          "integration_id": "cli-008-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": null,
+          "cli_binary": "goose",
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://block.github.io/goose/docs/quickstart"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://block.github.io/goose/"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://block.github.io/goose/docs/quickstart"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://block.github.io/goose/docs/quickstart",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Goose: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Goose: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Goose: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Goose: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Goose: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Goose: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "Goose: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "repo": 8,
+        "cmd": 9,
+        "git": 8,
+        "testing": 8,
+        "security": 8
+      }
+    },
+    {
+      "tool_id": "CLI-009",
+      "slug": "amp",
+      "name": "Amp",
+      "company": "Amp",
+      "collection": "SET_02B_AI_CLI",
+      "category": "Agentic Coding",
+      "subcategory": "Agentic Coding",
+      "official_url": "https://ampcode.com",
+      "documentation_url": "https://ampcode.com/manual",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Agentic coding CLI and editor integration built for autonomous multi-step engineering.",
+      "why_created": "Created by Amp to accelerate agentic coding workflows.",
+      "problem_solved": "Reduces manual friction in agentic coding and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Amp's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Agentic Coding specialization by Amp"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": true,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Amp Core Engine",
+          "explanation": "Agentic coding CLI and editor integration built for autonomous multi-step engineering.",
+          "purpose": "Agentic Coding",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Amp for agentic coding.",
+          "requirements": "amp auth / OAuth",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://ampcode.com/manual"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Amp Engineering Workflow",
+          "domain": "Agentic Coding",
+          "description": "Apply Amp to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Amp safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://ampcode.com/manual"
+          ],
+          "steps": [
+            "Install via `See ampcode.com/manual` and verify binary availability on PATH.",
+            "Authenticate using amp auth / OAuth.",
+            "Run first task: Inspect code with Amp."
+          ],
+          "practical_example": "Inspect code with Amp",
+          "expected_outcome": "Amp responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://ampcode.com/manual"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Amp to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Amp",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Run `See` inside your Git repository to inspect diffs and run tests.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Amp, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://ampcode.com/manual"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Amp in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in Amp for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Amp into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://ampcode.com/manual"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "cli-009-cli",
+          "integration_type": "CLI",
+          "auth_method": "CLI / Environment variable",
+          "env_var_name": null,
+          "cli_binary": "amp",
+          "config_schema": {
+            "binary": "amp",
+            "optional_env": []
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://ampcode.com/manual"
+        },
+        {
+          "integration_id": "cli-009-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": null,
+          "cli_binary": "amp",
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://ampcode.com/manual"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://ampcode.com"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://ampcode.com/manual"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://ampcode.com/manual",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Amp: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Amp: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Amp: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Amp: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Amp: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Amp: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "Amp: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "repo": 8,
+        "cmd": 9,
+        "git": 8,
+        "testing": 8,
+        "security": 8
+      }
+    },
+    {
+      "tool_id": "CLI-010",
+      "slug": "factory-droid",
+      "name": "Factory Droid",
+      "company": "Factory",
+      "collection": "SET_02B_AI_CLI",
+      "category": "Enterprise Engineering Agent",
+      "subcategory": "Enterprise Engineering Agent",
+      "official_url": "https://factory.ai",
+      "documentation_url": "https://docs.factory.ai",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Enterprise engineering agent CLI ('droid') for codebase comprehension, implementation, and CI workflows.",
+      "why_created": "Created by Factory to accelerate enterprise engineering agent workflows.",
+      "problem_solved": "Reduces manual friction in enterprise engineering agent and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Factory's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Enterprise Engineering Agent specialization by Factory"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Proprietary / Provider-managed"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": true,
+      "cli_supported": true,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Factory Droid Core Engine",
+          "explanation": "Enterprise engineering agent CLI ('droid') for codebase comprehension, implementation, and CI workflows.",
+          "purpose": "Enterprise Engineering Agent",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Factory Droid for enterprise engineering agent.",
+          "requirements": "droid auth / OAuth",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://docs.factory.ai"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Factory Droid Engineering Workflow",
+          "domain": "Enterprise Engineering Agent",
+          "description": "Apply Factory Droid to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Factory Droid safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://docs.factory.ai"
+          ],
+          "steps": [
+            "Install via `See docs.factory.ai` and verify binary availability on PATH.",
+            "Authenticate using droid auth / OAuth.",
+            "Run first task: Inspect code with Factory Droid."
+          ],
+          "practical_example": "Inspect code with Factory Droid",
+          "expected_outcome": "Factory Droid responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://docs.factory.ai"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Factory Droid to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Factory Droid",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Run `See` inside your Git repository to inspect diffs and run tests.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Factory Droid, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://docs.factory.ai"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Factory Droid in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in Factory Droid for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Factory Droid into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://docs.factory.ai"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "cli-010-cli",
+          "integration_type": "CLI",
+          "auth_method": "CLI / Environment variable",
+          "env_var_name": null,
+          "cli_binary": "droid",
+          "config_schema": {
+            "binary": "droid",
+            "optional_env": []
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.factory.ai"
+        },
+        {
+          "integration_id": "cli-010-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": null,
+          "cli_binary": "droid",
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.factory.ai"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://factory.ai"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://docs.factory.ai"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://docs.factory.ai",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Factory Droid: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Factory Droid: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Factory Droid: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Factory Droid: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Factory Droid: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Factory Droid: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        },
+        {
+          "title": "Factory Droid: Multi-File Refactor",
+          "category": "Refactoring",
+          "prompt": "Plan and apply a backward-compatible refactor across the listed files, then run the test suite.",
+          "expected_usage": "Repository-wide refactoring"
+        }
+      ],
+      "scores": {
+        "repo": 8,
+        "cmd": 9,
+        "git": 8,
+        "testing": 8,
+        "security": 9
+      }
+    }
+  ]
+}

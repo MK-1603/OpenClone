@@ -1,0 +1,3647 @@
+{
+  "collection": "SET_01_AI_TOOLS",
+  "count": 15,
+  "tools": [
+    {
+      "tool_id": "AI-001",
+      "slug": "chatgpt",
+      "name": "ChatGPT",
+      "company": "OpenAI",
+      "collection": "SET_01_AI_TOOLS",
+      "category": "General AI Assistant",
+      "subcategory": "General AI Assistant",
+      "official_url": "https://chatgpt.com",
+      "documentation_url": "https://platform.openai.com/docs",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "OpenAI conversational and reasoning AI assistant with consumer web/app and separate OpenAI API.",
+      "why_created": "Created by OpenAI to accelerate general ai assistant workflows.",
+      "problem_solved": "Reduces manual friction in general ai assistant and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via OpenAI's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "General AI Assistant specialization by OpenAI"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "GPT-4o",
+        "o1",
+        "o3-mini"
+      ],
+      "api_available": true,
+      "sdk_available": true,
+      "mcp_supported": true,
+      "cli_supported": false,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "ChatGPT Core Engine",
+          "explanation": "OpenAI conversational and reasoning AI assistant with consumer web/app and separate OpenAI API.",
+          "purpose": "General AI Assistant",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use ChatGPT for general ai assistant.",
+          "requirements": "OPENAI_API_KEY",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://platform.openai.com/docs"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "ChatGPT Engineering Workflow",
+          "domain": "General AI Assistant",
+          "description": "Apply ChatGPT to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up ChatGPT safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://platform.openai.com/docs"
+          ],
+          "steps": [
+            "Access ChatGPT via official web app or configure developer credentials (OPENAI_API_KEY).",
+            "Authenticate using OPENAI_API_KEY.",
+            "Run first task: Inspect code with ChatGPT."
+          ],
+          "practical_example": "Inspect code with ChatGPT",
+          "expected_outcome": "ChatGPT responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://platform.openai.com/docs"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply ChatGPT to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for ChatGPT",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Use structured system instructions, file/repo context, and API/SDK workflows with ChatGPT.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with ChatGPT, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://platform.openai.com/docs"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate ChatGPT in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in ChatGPT for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect ChatGPT into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://platform.openai.com/docs"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ai-001-api",
+          "integration_type": "REST API",
+          "auth_method": "API key",
+          "env_var_name": "OPENAI_API_KEY",
+          "cli_binary": null,
+          "config_schema": {
+            "required_env": [
+              "OPENAI_API_KEY"
+            ]
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://platform.openai.com/docs"
+        },
+        {
+          "integration_id": "ai-001-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": "OPENAI_API_KEY",
+          "cli_binary": null,
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://platform.openai.com/docs"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://chatgpt.com"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription / API Usage",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://platform.openai.com/docs"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://platform.openai.com/docs",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "ChatGPT: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for ChatGPT: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "ChatGPT: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "ChatGPT: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "ChatGPT: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "ChatGPT: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        }
+      ],
+      "scores": {
+        "reasoning": 9,
+        "coding": 9,
+        "research": 8,
+        "multimodal": 9,
+        "mcp": 7
+      }
+    },
+    {
+      "tool_id": "AI-002",
+      "slug": "claude",
+      "name": "Claude",
+      "company": "Anthropic",
+      "collection": "SET_01_AI_TOOLS",
+      "category": "Reasoning and AI Assistant",
+      "subcategory": "Reasoning and AI Assistant",
+      "official_url": "https://claude.ai",
+      "documentation_url": "https://docs.anthropic.com",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Anthropic reasoning assistant and developer API excelling at coding, analysis, and MCP tool use.",
+      "why_created": "Created by Anthropic to accelerate reasoning and ai assistant workflows.",
+      "problem_solved": "Reduces manual friction in reasoning and ai assistant and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Anthropic's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Reasoning and AI Assistant specialization by Anthropic"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Claude Sonnet",
+        "Claude Opus",
+        "Claude Haiku"
+      ],
+      "api_available": true,
+      "sdk_available": true,
+      "mcp_supported": true,
+      "cli_supported": false,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Claude Core Engine",
+          "explanation": "Anthropic reasoning assistant and developer API excelling at coding, analysis, and MCP tool use.",
+          "purpose": "Reasoning and AI Assistant",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Claude for reasoning and ai assistant.",
+          "requirements": "ANTHROPIC_API_KEY",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://docs.anthropic.com"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Claude Engineering Workflow",
+          "domain": "Reasoning and AI Assistant",
+          "description": "Apply Claude to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Claude safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://docs.anthropic.com"
+          ],
+          "steps": [
+            "Access Claude via official web app or configure developer credentials (ANTHROPIC_API_KEY).",
+            "Authenticate using ANTHROPIC_API_KEY.",
+            "Run first task: Inspect code with Claude."
+          ],
+          "practical_example": "Inspect code with Claude",
+          "expected_outcome": "Claude responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://docs.anthropic.com"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Claude to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Claude",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Use structured system instructions, file/repo context, and API/SDK workflows with Claude.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Claude, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://docs.anthropic.com"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Claude in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in Claude for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Claude into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://docs.anthropic.com"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ai-002-api",
+          "integration_type": "REST API",
+          "auth_method": "API key",
+          "env_var_name": "ANTHROPIC_API_KEY",
+          "cli_binary": null,
+          "config_schema": {
+            "required_env": [
+              "ANTHROPIC_API_KEY"
+            ]
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.anthropic.com"
+        },
+        {
+          "integration_id": "ai-002-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": "ANTHROPIC_API_KEY",
+          "cli_binary": null,
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.anthropic.com"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://claude.ai"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription / API Usage",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://docs.anthropic.com"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://docs.anthropic.com",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Claude: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Claude: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Claude: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Claude: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Claude: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Claude: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        }
+      ],
+      "scores": {
+        "reasoning": 9,
+        "coding": 9,
+        "research": 8,
+        "multimodal": 8,
+        "mcp": 10
+      }
+    },
+    {
+      "tool_id": "AI-003",
+      "slug": "gemini",
+      "name": "Gemini",
+      "company": "Google",
+      "collection": "SET_01_AI_TOOLS",
+      "category": "Multimodal AI",
+      "subcategory": "Multimodal AI",
+      "official_url": "https://gemini.google.com",
+      "documentation_url": "https://ai.google.dev/docs",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Google's natively multimodal AI assistant and Gemini API for text, code, image, audio, and video.",
+      "why_created": "Created by Google to accelerate multimodal ai workflows.",
+      "problem_solved": "Reduces manual friction in multimodal ai and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Google's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Multimodal AI specialization by Google"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Gemini 2.5 Pro",
+        "Gemini 2.5 Flash"
+      ],
+      "api_available": true,
+      "sdk_available": true,
+      "mcp_supported": true,
+      "cli_supported": false,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Gemini Core Engine",
+          "explanation": "Google's natively multimodal AI assistant and Gemini API for text, code, image, audio, and video.",
+          "purpose": "Multimodal AI",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Gemini for multimodal ai.",
+          "requirements": "GEMINI_API_KEY",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://ai.google.dev/docs"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Gemini Engineering Workflow",
+          "domain": "Multimodal AI",
+          "description": "Apply Gemini to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Gemini safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://ai.google.dev/docs"
+          ],
+          "steps": [
+            "Access Gemini via official web app or configure developer credentials (GEMINI_API_KEY).",
+            "Authenticate using GEMINI_API_KEY.",
+            "Run first task: Inspect code with Gemini."
+          ],
+          "practical_example": "Inspect code with Gemini",
+          "expected_outcome": "Gemini responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://ai.google.dev/docs"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Gemini to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Gemini",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Use structured system instructions, file/repo context, and API/SDK workflows with Gemini.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Gemini, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://ai.google.dev/docs"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Gemini in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in Gemini for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Gemini into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://ai.google.dev/docs"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ai-003-api",
+          "integration_type": "REST API",
+          "auth_method": "API key",
+          "env_var_name": "GEMINI_API_KEY",
+          "cli_binary": null,
+          "config_schema": {
+            "required_env": [
+              "GEMINI_API_KEY"
+            ]
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://ai.google.dev/docs"
+        },
+        {
+          "integration_id": "ai-003-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": "GEMINI_API_KEY",
+          "cli_binary": null,
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://ai.google.dev/docs"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://gemini.google.com"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription / API Usage",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://ai.google.dev/docs"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://ai.google.dev/docs",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Gemini: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Gemini: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Gemini: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Gemini: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Gemini: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Gemini: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        }
+      ],
+      "scores": {
+        "reasoning": 9,
+        "coding": 9,
+        "research": 9,
+        "multimodal": 10,
+        "mcp": 8
+      }
+    },
+    {
+      "tool_id": "AI-004",
+      "slug": "grok",
+      "name": "Grok",
+      "company": "xAI",
+      "collection": "SET_01_AI_TOOLS",
+      "category": "Conversational AI",
+      "subcategory": "Conversational AI",
+      "official_url": "https://grok.com",
+      "documentation_url": "https://docs.x.ai",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "xAI conversational and reasoning assistant with real-time information and xAI API.",
+      "why_created": "Created by xAI to accelerate conversational ai workflows.",
+      "problem_solved": "Reduces manual friction in conversational ai and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via xAI's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Conversational AI specialization by xAI"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Grok-3",
+        "Grok-2"
+      ],
+      "api_available": true,
+      "sdk_available": true,
+      "mcp_supported": false,
+      "cli_supported": false,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Grok Core Engine",
+          "explanation": "xAI conversational and reasoning assistant with real-time information and xAI API.",
+          "purpose": "Conversational AI",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Grok for conversational ai.",
+          "requirements": "XAI_API_KEY",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://docs.x.ai"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Grok Engineering Workflow",
+          "domain": "Conversational AI",
+          "description": "Apply Grok to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Grok safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://docs.x.ai"
+          ],
+          "steps": [
+            "Access Grok via official web app or configure developer credentials (XAI_API_KEY).",
+            "Authenticate using XAI_API_KEY.",
+            "Run first task: Inspect code with Grok."
+          ],
+          "practical_example": "Inspect code with Grok",
+          "expected_outcome": "Grok responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://docs.x.ai"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Grok to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Grok",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Use structured system instructions, file/repo context, and API/SDK workflows with Grok.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Grok, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://docs.x.ai"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Grok in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Integrate Grok via REST API/SDK or structured export workflows (MCP not natively required).",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Grok into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://docs.x.ai"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ai-004-api",
+          "integration_type": "REST API",
+          "auth_method": "API key",
+          "env_var_name": "XAI_API_KEY",
+          "cli_binary": null,
+          "config_schema": {
+            "required_env": [
+              "XAI_API_KEY"
+            ]
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.x.ai"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://grok.com"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription / API Usage",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://docs.x.ai"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://docs.x.ai",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Grok: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Grok: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Grok: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Grok: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Grok: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Grok: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        }
+      ],
+      "scores": {
+        "reasoning": 8,
+        "coding": 8,
+        "research": 8,
+        "multimodal": 7,
+        "mcp": 3
+      }
+    },
+    {
+      "tool_id": "AI-005",
+      "slug": "perplexity",
+      "name": "Perplexity",
+      "company": "Perplexity AI",
+      "collection": "SET_01_AI_TOOLS",
+      "category": "AI Research",
+      "subcategory": "AI Research",
+      "official_url": "https://www.perplexity.ai",
+      "documentation_url": "https://docs.perplexity.ai",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Citation-grounded AI research and search engine with Sonar API.",
+      "why_created": "Created by Perplexity AI to accelerate ai research workflows.",
+      "problem_solved": "Reduces manual friction in ai research and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Perplexity AI's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "AI Research specialization by Perplexity AI"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Sonar",
+        "Sonar Reasoning"
+      ],
+      "api_available": true,
+      "sdk_available": false,
+      "mcp_supported": false,
+      "cli_supported": false,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Perplexity Core Engine",
+          "explanation": "Citation-grounded AI research and search engine with Sonar API.",
+          "purpose": "AI Research",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Perplexity for ai research.",
+          "requirements": "PERPLEXITY_API_KEY",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://docs.perplexity.ai"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Perplexity Engineering Workflow",
+          "domain": "AI Research",
+          "description": "Apply Perplexity to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Perplexity safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://docs.perplexity.ai"
+          ],
+          "steps": [
+            "Access Perplexity via official web app or configure developer credentials (PERPLEXITY_API_KEY).",
+            "Authenticate using PERPLEXITY_API_KEY.",
+            "Run first task: Inspect code with Perplexity."
+          ],
+          "practical_example": "Inspect code with Perplexity",
+          "expected_outcome": "Perplexity responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://docs.perplexity.ai"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Perplexity to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Perplexity",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Use structured system instructions, file/repo context, and API/SDK workflows with Perplexity.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Perplexity, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://docs.perplexity.ai"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Perplexity in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Integrate Perplexity via REST API/SDK or structured export workflows (MCP not natively required).",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Perplexity into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://docs.perplexity.ai"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ai-005-api",
+          "integration_type": "REST API",
+          "auth_method": "API key",
+          "env_var_name": "PERPLEXITY_API_KEY",
+          "cli_binary": null,
+          "config_schema": {
+            "required_env": [
+              "PERPLEXITY_API_KEY"
+            ]
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.perplexity.ai"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://www.perplexity.ai"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription / API Usage",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://docs.perplexity.ai"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://docs.perplexity.ai",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Perplexity: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Perplexity: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Perplexity: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Perplexity: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Perplexity: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Perplexity: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        }
+      ],
+      "scores": {
+        "reasoning": 8,
+        "coding": 7,
+        "research": 10,
+        "multimodal": 6,
+        "mcp": 4
+      }
+    },
+    {
+      "tool_id": "AI-006",
+      "slug": "deepseek",
+      "name": "DeepSeek",
+      "company": "DeepSeek",
+      "collection": "SET_01_AI_TOOLS",
+      "category": "Reasoning and Coding Models",
+      "subcategory": "Reasoning and Coding Models",
+      "official_url": "https://www.deepseek.com",
+      "documentation_url": "https://api-docs.deepseek.com",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Open-weight reasoning and coding model family with OpenAI-compatible API.",
+      "why_created": "Created by DeepSeek to accelerate reasoning and coding models workflows.",
+      "problem_solved": "Reduces manual friction in reasoning and coding models and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via DeepSeek's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Reasoning and Coding Models specialization by DeepSeek"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "DeepSeek-R1",
+        "DeepSeek-V3"
+      ],
+      "api_available": true,
+      "sdk_available": true,
+      "mcp_supported": false,
+      "cli_supported": false,
+      "ide_supported": false,
+      "local_execution": true,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "DeepSeek Core Engine",
+          "explanation": "Open-weight reasoning and coding model family with OpenAI-compatible API.",
+          "purpose": "Reasoning and Coding Models",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use DeepSeek for reasoning and coding models.",
+          "requirements": "DEEPSEEK_API_KEY",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://api-docs.deepseek.com"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "DeepSeek Engineering Workflow",
+          "domain": "Reasoning and Coding Models",
+          "description": "Apply DeepSeek to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up DeepSeek safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://api-docs.deepseek.com"
+          ],
+          "steps": [
+            "Access DeepSeek via official web app or configure developer credentials (DEEPSEEK_API_KEY).",
+            "Authenticate using DEEPSEEK_API_KEY.",
+            "Run first task: Inspect code with DeepSeek."
+          ],
+          "practical_example": "Inspect code with DeepSeek",
+          "expected_outcome": "DeepSeek responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://api-docs.deepseek.com"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply DeepSeek to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for DeepSeek",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Use structured system instructions, file/repo context, and API/SDK workflows with DeepSeek.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with DeepSeek, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://api-docs.deepseek.com"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate DeepSeek in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Integrate DeepSeek via REST API/SDK or structured export workflows (MCP not natively required).",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect DeepSeek into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://api-docs.deepseek.com"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ai-006-api",
+          "integration_type": "REST API",
+          "auth_method": "API key",
+          "env_var_name": "DEEPSEEK_API_KEY",
+          "cli_binary": null,
+          "config_schema": {
+            "required_env": [
+              "DEEPSEEK_API_KEY"
+            ]
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://api-docs.deepseek.com"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://www.deepseek.com"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription / API Usage",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://api-docs.deepseek.com"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://api-docs.deepseek.com",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "DeepSeek: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for DeepSeek: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "DeepSeek: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "DeepSeek: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "DeepSeek: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "DeepSeek: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        }
+      ],
+      "scores": {
+        "reasoning": 9,
+        "coding": 9,
+        "research": 7,
+        "multimodal": 4,
+        "mcp": 3
+      }
+    },
+    {
+      "tool_id": "AI-007",
+      "slug": "kimi",
+      "name": "Kimi",
+      "company": "Moonshot AI",
+      "collection": "SET_01_AI_TOOLS",
+      "category": "Long-context AI",
+      "subcategory": "Long-context AI",
+      "official_url": "https://kimi.moonshot.cn",
+      "documentation_url": "https://platform.moonshot.cn/docs",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Long-context AI assistant and Moonshot API for large document and codebase analysis.",
+      "why_created": "Created by Moonshot AI to accelerate long-context ai workflows.",
+      "problem_solved": "Reduces manual friction in long-context ai and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Moonshot AI's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Long-context AI specialization by Moonshot AI"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Kimi k1.5",
+        "moonshot-v1"
+      ],
+      "api_available": true,
+      "sdk_available": true,
+      "mcp_supported": false,
+      "cli_supported": false,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Kimi Core Engine",
+          "explanation": "Long-context AI assistant and Moonshot API for large document and codebase analysis.",
+          "purpose": "Long-context AI",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Kimi for long-context ai.",
+          "requirements": "MOONSHOT_API_KEY",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://platform.moonshot.cn/docs"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Kimi Engineering Workflow",
+          "domain": "Long-context AI",
+          "description": "Apply Kimi to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Kimi safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://platform.moonshot.cn/docs"
+          ],
+          "steps": [
+            "Access Kimi via official web app or configure developer credentials (MOONSHOT_API_KEY).",
+            "Authenticate using MOONSHOT_API_KEY.",
+            "Run first task: Inspect code with Kimi."
+          ],
+          "practical_example": "Inspect code with Kimi",
+          "expected_outcome": "Kimi responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://platform.moonshot.cn/docs"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Kimi to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Kimi",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Use structured system instructions, file/repo context, and API/SDK workflows with Kimi.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Kimi, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://platform.moonshot.cn/docs"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Kimi in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Integrate Kimi via REST API/SDK or structured export workflows (MCP not natively required).",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Kimi into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://platform.moonshot.cn/docs"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ai-007-api",
+          "integration_type": "REST API",
+          "auth_method": "API key",
+          "env_var_name": "MOONSHOT_API_KEY",
+          "cli_binary": null,
+          "config_schema": {
+            "required_env": [
+              "MOONSHOT_API_KEY"
+            ]
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://platform.moonshot.cn/docs"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://kimi.moonshot.cn"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription / API Usage",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://platform.moonshot.cn/docs"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://platform.moonshot.cn/docs",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Kimi: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Kimi: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Kimi: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Kimi: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Kimi: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Kimi: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        }
+      ],
+      "scores": {
+        "reasoning": 8,
+        "coding": 8,
+        "research": 8,
+        "multimodal": 7,
+        "mcp": 3
+      }
+    },
+    {
+      "tool_id": "AI-008",
+      "slug": "qwen",
+      "name": "Qwen",
+      "company": "Alibaba",
+      "collection": "SET_01_AI_TOOLS",
+      "category": "AI Model Ecosystem",
+      "subcategory": "AI Model Ecosystem",
+      "official_url": "https://qwenlm.github.io",
+      "documentation_url": "https://www.alibabacloud.com/help/en/model-studio",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Alibaba open-weight and cloud model ecosystem (Qwen-Coder, Qwen-VL, QwQ).",
+      "why_created": "Created by Alibaba to accelerate ai model ecosystem workflows.",
+      "problem_solved": "Reduces manual friction in ai model ecosystem and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Alibaba's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "AI Model Ecosystem specialization by Alibaba"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Qwen2.5-Max",
+        "Qwen2.5-Coder",
+        "QwQ"
+      ],
+      "api_available": true,
+      "sdk_available": true,
+      "mcp_supported": false,
+      "cli_supported": false,
+      "ide_supported": false,
+      "local_execution": true,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Qwen Core Engine",
+          "explanation": "Alibaba open-weight and cloud model ecosystem (Qwen-Coder, Qwen-VL, QwQ).",
+          "purpose": "AI Model Ecosystem",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Qwen for ai model ecosystem.",
+          "requirements": "DASHSCOPE_API_KEY",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://www.alibabacloud.com/help/en/model-studio"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Qwen Engineering Workflow",
+          "domain": "AI Model Ecosystem",
+          "description": "Apply Qwen to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Qwen safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://www.alibabacloud.com/help/en/model-studio"
+          ],
+          "steps": [
+            "Access Qwen via official web app or configure developer credentials (DASHSCOPE_API_KEY).",
+            "Authenticate using DASHSCOPE_API_KEY.",
+            "Run first task: Inspect code with Qwen."
+          ],
+          "practical_example": "Inspect code with Qwen",
+          "expected_outcome": "Qwen responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://www.alibabacloud.com/help/en/model-studio"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Qwen to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Qwen",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Use structured system instructions, file/repo context, and API/SDK workflows with Qwen.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Qwen, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://www.alibabacloud.com/help/en/model-studio"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Qwen in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Integrate Qwen via REST API/SDK or structured export workflows (MCP not natively required).",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Qwen into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://www.alibabacloud.com/help/en/model-studio"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ai-008-api",
+          "integration_type": "REST API",
+          "auth_method": "API key",
+          "env_var_name": "DASHSCOPE_API_KEY",
+          "cli_binary": null,
+          "config_schema": {
+            "required_env": [
+              "DASHSCOPE_API_KEY"
+            ]
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://www.alibabacloud.com/help/en/model-studio"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://qwenlm.github.io"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription / API Usage",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://www.alibabacloud.com/help/en/model-studio"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://www.alibabacloud.com/help/en/model-studio",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Qwen: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Qwen: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Qwen: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Qwen: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Qwen: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Qwen: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        }
+      ],
+      "scores": {
+        "reasoning": 8,
+        "coding": 9,
+        "research": 7,
+        "multimodal": 8,
+        "mcp": 4
+      }
+    },
+    {
+      "tool_id": "AI-009",
+      "slug": "z.ai--glm",
+      "name": "Z.ai / GLM",
+      "company": "Zhipu AI",
+      "collection": "SET_01_AI_TOOLS",
+      "category": "Reasoning and Coding",
+      "subcategory": "Reasoning and Coding",
+      "official_url": "https://z.ai",
+      "documentation_url": "https://docs.z.ai",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Zhipu AI GLM reasoning and coding assistant with developer API.",
+      "why_created": "Created by Zhipu AI to accelerate reasoning and coding workflows.",
+      "problem_solved": "Reduces manual friction in reasoning and coding and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Zhipu AI's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Reasoning and Coding specialization by Zhipu AI"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "GLM-4",
+        "GLM-Zero"
+      ],
+      "api_available": true,
+      "sdk_available": true,
+      "mcp_supported": false,
+      "cli_supported": false,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Z.ai / GLM Core Engine",
+          "explanation": "Zhipu AI GLM reasoning and coding assistant with developer API.",
+          "purpose": "Reasoning and Coding",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Z.ai / GLM for reasoning and coding.",
+          "requirements": "ZHIPU_API_KEY",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://docs.z.ai"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Z.ai / GLM Engineering Workflow",
+          "domain": "Reasoning and Coding",
+          "description": "Apply Z.ai / GLM to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Z.ai / GLM safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://docs.z.ai"
+          ],
+          "steps": [
+            "Access Z.ai / GLM via official web app or configure developer credentials (ZHIPU_API_KEY).",
+            "Authenticate using ZHIPU_API_KEY.",
+            "Run first task: Inspect code with Z.ai / GLM."
+          ],
+          "practical_example": "Inspect code with Z.ai / GLM",
+          "expected_outcome": "Z.ai / GLM responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://docs.z.ai"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Z.ai / GLM to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Z.ai / GLM",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Use structured system instructions, file/repo context, and API/SDK workflows with Z.ai / GLM.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Z.ai / GLM, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://docs.z.ai"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Z.ai / GLM in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Integrate Z.ai / GLM via REST API/SDK or structured export workflows (MCP not natively required).",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Z.ai / GLM into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://docs.z.ai"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ai-009-api",
+          "integration_type": "REST API",
+          "auth_method": "API key",
+          "env_var_name": "ZHIPU_API_KEY",
+          "cli_binary": null,
+          "config_schema": {
+            "required_env": [
+              "ZHIPU_API_KEY"
+            ]
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.z.ai"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://z.ai"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription / API Usage",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://docs.z.ai"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://docs.z.ai",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Z.ai / GLM: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Z.ai / GLM: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Z.ai / GLM: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Z.ai / GLM: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Z.ai / GLM: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Z.ai / GLM: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        }
+      ],
+      "scores": {
+        "reasoning": 8,
+        "coding": 8,
+        "research": 7,
+        "multimodal": 7,
+        "mcp": 3
+      }
+    },
+    {
+      "tool_id": "AI-010",
+      "slug": "mistral-le-chat",
+      "name": "Mistral Le Chat",
+      "company": "Mistral AI",
+      "collection": "SET_01_AI_TOOLS",
+      "category": "AI Assistant",
+      "subcategory": "AI Assistant",
+      "official_url": "https://chat.mistral.ai",
+      "documentation_url": "https://docs.mistral.ai",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Mistral AI assistant and La Plateforme API with Codestral and open-weight models.",
+      "why_created": "Created by Mistral AI to accelerate ai assistant workflows.",
+      "problem_solved": "Reduces manual friction in ai assistant and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Mistral AI's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "AI Assistant specialization by Mistral AI"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Mistral Large",
+        "Codestral"
+      ],
+      "api_available": true,
+      "sdk_available": true,
+      "mcp_supported": false,
+      "cli_supported": false,
+      "ide_supported": false,
+      "local_execution": true,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Mistral Le Chat Core Engine",
+          "explanation": "Mistral AI assistant and La Plateforme API with Codestral and open-weight models.",
+          "purpose": "AI Assistant",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Mistral Le Chat for ai assistant.",
+          "requirements": "MISTRAL_API_KEY",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://docs.mistral.ai"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Mistral Le Chat Engineering Workflow",
+          "domain": "AI Assistant",
+          "description": "Apply Mistral Le Chat to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Mistral Le Chat safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://docs.mistral.ai"
+          ],
+          "steps": [
+            "Access Mistral Le Chat via official web app or configure developer credentials (MISTRAL_API_KEY).",
+            "Authenticate using MISTRAL_API_KEY.",
+            "Run first task: Inspect code with Mistral Le Chat."
+          ],
+          "practical_example": "Inspect code with Mistral Le Chat",
+          "expected_outcome": "Mistral Le Chat responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://docs.mistral.ai"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Mistral Le Chat to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Mistral Le Chat",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Use structured system instructions, file/repo context, and API/SDK workflows with Mistral Le Chat.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Mistral Le Chat, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://docs.mistral.ai"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Mistral Le Chat in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Integrate Mistral Le Chat via REST API/SDK or structured export workflows (MCP not natively required).",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Mistral Le Chat into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://docs.mistral.ai"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ai-010-api",
+          "integration_type": "REST API",
+          "auth_method": "API key",
+          "env_var_name": "MISTRAL_API_KEY",
+          "cli_binary": null,
+          "config_schema": {
+            "required_env": [
+              "MISTRAL_API_KEY"
+            ]
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://docs.mistral.ai"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://chat.mistral.ai"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription / API Usage",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://docs.mistral.ai"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://docs.mistral.ai",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Mistral Le Chat: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Mistral Le Chat: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Mistral Le Chat: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Mistral Le Chat: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Mistral Le Chat: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Mistral Le Chat: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        }
+      ],
+      "scores": {
+        "reasoning": 8,
+        "coding": 8,
+        "research": 7,
+        "multimodal": 7,
+        "mcp": 4
+      }
+    },
+    {
+      "tool_id": "AI-011",
+      "slug": "microsoft-copilot",
+      "name": "Microsoft Copilot",
+      "company": "Microsoft",
+      "collection": "SET_01_AI_TOOLS",
+      "category": "Productivity AI",
+      "subcategory": "Productivity AI",
+      "official_url": "https://copilot.microsoft.com",
+      "documentation_url": "https://learn.microsoft.com/en-us/copilot/",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Microsoft workplace and productivity AI assistant integrated across Microsoft 365 and Azure.",
+      "why_created": "Created by Microsoft to accelerate productivity ai workflows.",
+      "problem_solved": "Reduces manual friction in productivity ai and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Microsoft's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Productivity AI specialization by Microsoft"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "GPT-4o (Azure-hosted)"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": false,
+      "cli_supported": false,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Microsoft Copilot Core Engine",
+          "explanation": "Microsoft workplace and productivity AI assistant integrated across Microsoft 365 and Azure.",
+          "purpose": "Productivity AI",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Microsoft Copilot for productivity ai.",
+          "requirements": "OAuth / Account Login",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://learn.microsoft.com/en-us/copilot/"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Microsoft Copilot Engineering Workflow",
+          "domain": "Productivity AI",
+          "description": "Apply Microsoft Copilot to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Microsoft Copilot safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://learn.microsoft.com/en-us/copilot/"
+          ],
+          "steps": [
+            "Access Microsoft Copilot via official web app or configure developer credentials (OAuth / Account Login).",
+            "Authenticate using OAuth / Account Login.",
+            "Run first task: Inspect code with Microsoft Copilot."
+          ],
+          "practical_example": "Inspect code with Microsoft Copilot",
+          "expected_outcome": "Microsoft Copilot responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://learn.microsoft.com/en-us/copilot/"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Microsoft Copilot to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Microsoft Copilot",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Use structured system instructions, file/repo context, and API/SDK workflows with Microsoft Copilot.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Microsoft Copilot, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://learn.microsoft.com/en-us/copilot/"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Microsoft Copilot in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Integrate Microsoft Copilot via REST API/SDK or structured export workflows (MCP not natively required).",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Microsoft Copilot into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://learn.microsoft.com/en-us/copilot/"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ai-011-browser",
+          "integration_type": "Browser-based integration",
+          "auth_method": "OAuth / Web session",
+          "env_var_name": null,
+          "cli_binary": null,
+          "config_schema": {
+            "browser_only": true
+          },
+          "support_status": "Supported (Browser-only)",
+          "documentation_url": "https://learn.microsoft.com/en-us/copilot/"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://copilot.microsoft.com"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://learn.microsoft.com/en-us/copilot/"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://learn.microsoft.com/en-us/copilot/",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Microsoft Copilot: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Microsoft Copilot: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Microsoft Copilot: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Microsoft Copilot: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Microsoft Copilot: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Microsoft Copilot: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        }
+      ],
+      "scores": {
+        "reasoning": 8,
+        "coding": 7,
+        "research": 8,
+        "multimodal": 8,
+        "mcp": 3
+      }
+    },
+    {
+      "tool_id": "AI-012",
+      "slug": "meta-ai",
+      "name": "Meta AI",
+      "company": "Meta",
+      "collection": "SET_01_AI_TOOLS",
+      "category": "Conversational AI",
+      "subcategory": "Conversational AI",
+      "official_url": "https://www.meta.ai",
+      "documentation_url": "https://llama.meta.com",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Meta's consumer conversational AI powered by the open-weight Llama model family.",
+      "why_created": "Created by Meta to accelerate conversational ai workflows.",
+      "problem_solved": "Reduces manual friction in conversational ai and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Meta's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Conversational AI specialization by Meta"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Llama 3.3",
+        "Llama 4"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": false,
+      "cli_supported": false,
+      "ide_supported": false,
+      "local_execution": true,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Meta AI Core Engine",
+          "explanation": "Meta's consumer conversational AI powered by the open-weight Llama model family.",
+          "purpose": "Conversational AI",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Meta AI for conversational ai.",
+          "requirements": "OAuth / Account Login",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://llama.meta.com"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Meta AI Engineering Workflow",
+          "domain": "Conversational AI",
+          "description": "Apply Meta AI to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Meta AI safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://llama.meta.com"
+          ],
+          "steps": [
+            "Access Meta AI via official web app or configure developer credentials (OAuth / Account Login).",
+            "Authenticate using OAuth / Account Login.",
+            "Run first task: Inspect code with Meta AI."
+          ],
+          "practical_example": "Inspect code with Meta AI",
+          "expected_outcome": "Meta AI responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://llama.meta.com"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Meta AI to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Meta AI",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Use structured system instructions, file/repo context, and API/SDK workflows with Meta AI.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Meta AI, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://llama.meta.com"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Meta AI in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Integrate Meta AI via REST API/SDK or structured export workflows (MCP not natively required).",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Meta AI into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://llama.meta.com"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ai-012-browser",
+          "integration_type": "Browser-based integration",
+          "auth_method": "OAuth / Web session",
+          "env_var_name": null,
+          "cli_binary": null,
+          "config_schema": {
+            "browser_only": true
+          },
+          "support_status": "Supported (Browser-only)",
+          "documentation_url": "https://llama.meta.com"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://www.meta.ai"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://llama.meta.com"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://llama.meta.com",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Meta AI: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Meta AI: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Meta AI: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Meta AI: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Meta AI: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Meta AI: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        }
+      ],
+      "scores": {
+        "reasoning": 8,
+        "coding": 8,
+        "research": 7,
+        "multimodal": 7,
+        "mcp": 2
+      }
+    },
+    {
+      "tool_id": "AI-013",
+      "slug": "poe",
+      "name": "Poe",
+      "company": "Quora",
+      "collection": "SET_01_AI_TOOLS",
+      "category": "Multi-model AI Platform",
+      "subcategory": "Multi-model AI Platform",
+      "official_url": "https://poe.com",
+      "documentation_url": "https://developer.poe.com",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Multi-model aggregator platform for accessing and building custom bots across providers.",
+      "why_created": "Created by Quora to accelerate multi-model ai platform workflows.",
+      "problem_solved": "Reduces manual friction in multi-model ai platform and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Quora's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Multi-model AI Platform specialization by Quora"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Multi-provider"
+      ],
+      "api_available": true,
+      "sdk_available": true,
+      "mcp_supported": false,
+      "cli_supported": false,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Poe Core Engine",
+          "explanation": "Multi-model aggregator platform for accessing and building custom bots across providers.",
+          "purpose": "Multi-model AI Platform",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Poe for multi-model ai platform.",
+          "requirements": "POE_API_KEY",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://developer.poe.com"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Poe Engineering Workflow",
+          "domain": "Multi-model AI Platform",
+          "description": "Apply Poe to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Poe safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://developer.poe.com"
+          ],
+          "steps": [
+            "Access Poe via official web app or configure developer credentials (POE_API_KEY).",
+            "Authenticate using POE_API_KEY.",
+            "Run first task: Inspect code with Poe."
+          ],
+          "practical_example": "Inspect code with Poe",
+          "expected_outcome": "Poe responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://developer.poe.com"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Poe to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Poe",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Use structured system instructions, file/repo context, and API/SDK workflows with Poe.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Poe, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://developer.poe.com"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Poe in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Integrate Poe via REST API/SDK or structured export workflows (MCP not natively required).",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Poe into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://developer.poe.com"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ai-013-api",
+          "integration_type": "REST API",
+          "auth_method": "API key",
+          "env_var_name": "POE_API_KEY",
+          "cli_binary": null,
+          "config_schema": {
+            "required_env": [
+              "POE_API_KEY"
+            ]
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://developer.poe.com"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://poe.com"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription / API Usage",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://developer.poe.com"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://developer.poe.com",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Poe: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Poe: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Poe: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Poe: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Poe: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Poe: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        }
+      ],
+      "scores": {
+        "reasoning": 7,
+        "coding": 7,
+        "research": 7,
+        "multimodal": 7,
+        "mcp": 2
+      }
+    },
+    {
+      "tool_id": "AI-014",
+      "slug": "notebooklm",
+      "name": "NotebookLM",
+      "company": "Google",
+      "collection": "SET_01_AI_TOOLS",
+      "category": "Document Research",
+      "subcategory": "Document Research",
+      "official_url": "https://notebooklm.google.com",
+      "documentation_url": "https://support.google.com/notebooklm",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Source-grounded document research and synthesis notebook with Audio Overviews.",
+      "why_created": "Created by Google to accelerate document research workflows.",
+      "problem_solved": "Reduces manual friction in document research and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Google's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "Document Research specialization by Google"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Gemini (source-grounded)"
+      ],
+      "api_available": false,
+      "sdk_available": false,
+      "mcp_supported": false,
+      "cli_supported": false,
+      "ide_supported": false,
+      "local_execution": false,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "NotebookLM Core Engine",
+          "explanation": "Source-grounded document research and synthesis notebook with Audio Overviews.",
+          "purpose": "Document Research",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use NotebookLM for document research.",
+          "requirements": "OAuth / Account Login",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://support.google.com/notebooklm"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "NotebookLM Engineering Workflow",
+          "domain": "Document Research",
+          "description": "Apply NotebookLM to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up NotebookLM safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://support.google.com/notebooklm"
+          ],
+          "steps": [
+            "Access NotebookLM via official web app or configure developer credentials (OAuth / Account Login).",
+            "Authenticate using OAuth / Account Login.",
+            "Run first task: Inspect code with NotebookLM."
+          ],
+          "practical_example": "Inspect code with NotebookLM",
+          "expected_outcome": "NotebookLM responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://support.google.com/notebooklm"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply NotebookLM to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for NotebookLM",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Use structured system instructions, file/repo context, and API/SDK workflows with NotebookLM.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with NotebookLM, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://support.google.com/notebooklm"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate NotebookLM in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Integrate NotebookLM via REST API/SDK or structured export workflows (MCP not natively required).",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect NotebookLM into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://support.google.com/notebooklm"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ai-014-browser",
+          "integration_type": "Browser-based integration",
+          "auth_method": "OAuth / Web session",
+          "env_var_name": null,
+          "cli_binary": null,
+          "config_schema": {
+            "browser_only": true
+          },
+          "support_status": "Supported (Browser-only)",
+          "documentation_url": "https://support.google.com/notebooklm"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://notebooklm.google.com"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://support.google.com/notebooklm"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://support.google.com/notebooklm",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "NotebookLM: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for NotebookLM: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "NotebookLM: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "NotebookLM: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "NotebookLM: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "NotebookLM: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        }
+      ],
+      "scores": {
+        "reasoning": 8,
+        "coding": 5,
+        "research": 10,
+        "multimodal": 8,
+        "mcp": 1
+      }
+    },
+    {
+      "tool_id": "AI-015",
+      "slug": "hugging-face",
+      "name": "Hugging Face",
+      "company": "Hugging Face",
+      "collection": "SET_01_AI_TOOLS",
+      "category": "AI Model Platform",
+      "subcategory": "AI Model Platform",
+      "official_url": "https://huggingface.co",
+      "documentation_url": "https://huggingface.co/docs",
+      "product_status": "Active",
+      "verification_status": "Verified",
+      "last_verified_at": "2026-12-07",
+      "what_it_is": "Open AI model, dataset, and Spaces hosting platform with Inference API and transformers SDK.",
+      "why_created": "Created by Hugging Face to accelerate ai model platform workflows.",
+      "problem_solved": "Reduces manual friction in ai model platform and engineering tasks.",
+      "target_users": [
+        "Software Engineers",
+        "AI Engineers",
+        "Researchers"
+      ],
+      "how_it_works": "Operates via Hugging Face's model/agent runtime with structured context and tool interfaces.",
+      "differentiators": [
+        "AI Model Platform specialization by Hugging Face"
+      ],
+      "competitors": [],
+      "supported_models": [
+        "Open-weight Hub"
+      ],
+      "api_available": true,
+      "sdk_available": true,
+      "mcp_supported": true,
+      "cli_supported": false,
+      "ide_supported": false,
+      "local_execution": true,
+      "cloud_execution": true,
+      "supported_os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "supported_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Java"
+      ],
+      "practical_applications": [
+        "Software engineering",
+        "Code review",
+        "Documentation",
+        "Testing",
+        "Debugging"
+      ],
+      "features": [
+        {
+          "name": "Hugging Face Core Engine",
+          "explanation": "Open AI model, dataset, and Spaces hosting platform with Inference API and transformers SDK.",
+          "purpose": "AI Model Platform",
+          "how_it_works": "Processes structured prompts and context.",
+          "practical_usage": "Use Hugging Face for ai model platform.",
+          "requirements": "HF_TOKEN",
+          "limitations": "Requires human verification for production-critical outputs.",
+          "related_docs": "https://huggingface.co/docs"
+        }
+      ],
+      "use_cases": [
+        {
+          "title": "Hugging Face Engineering Workflow",
+          "domain": "AI Model Platform",
+          "description": "Apply Hugging Face to real engineering tasks.",
+          "difficulty": "Intermediate",
+          "expected_outcome": "Verified engineering artifact."
+        }
+      ],
+      "guides": [
+        {
+          "difficulty": "Beginner",
+          "objective": "Set up Hugging Face safely and complete a first verified task.",
+          "prerequisites": [
+            "Active account or local runtime",
+            "Official docs: https://huggingface.co/docs"
+          ],
+          "steps": [
+            "Access Hugging Face via official web app or configure developer credentials (HF_TOKEN).",
+            "Authenticate using HF_TOKEN.",
+            "Run first task: Inspect code with Hugging Face."
+          ],
+          "practical_example": "Inspect code with Hugging Face",
+          "expected_outcome": "Hugging Face responds cleanly and produces verifiable output.",
+          "common_errors": [
+            "Missing or expired credentials",
+            "Running outside target project directory"
+          ],
+          "troubleshooting": [
+            "Verify environment variables or login session",
+            "Check official status & docs"
+          ],
+          "official_resources": [
+            "https://huggingface.co/docs"
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "objective": "Apply Hugging Face to multi-step engineering, testing, and debugging workflows.",
+          "prerequisites": [
+            "Completed Beginner setup for Hugging Face",
+            "Git repository with tests"
+          ],
+          "steps": [
+            "Use structured system instructions, file/repo context, and API/SDK workflows with Hugging Face.",
+            "Provide explicit constraints and acceptance criteria.",
+            "Verify output with automated tests."
+          ],
+          "practical_example": "Analyze a module with Hugging Face, propose a minimal diff, and run pytest.",
+          "expected_outcome": "Clean, minimal changes verified by local test execution.",
+          "common_errors": [
+            "Insufficient repository context",
+            "Accepting unverified code changes"
+          ],
+          "troubleshooting": [
+            "Scope context to relevant files",
+            "Run tests after every modification"
+          ],
+          "official_resources": [
+            "https://huggingface.co/docs"
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "objective": "Automate Hugging Face in governed pipelines, CI, or multi-agent orchestration.",
+          "prerequisites": [
+            "Automated test suite",
+            "Least-privilege credential policy"
+          ],
+          "steps": [
+            "Configure MCP server endpoints in Hugging Face for governed tool execution.",
+            "Enforce secret redaction, rate limits, and approval gates.",
+            "Monitor latency and token/cost budgets."
+          ],
+          "practical_example": "Connect Hugging Face into OpenClone Harness with bounded retries and audit logging.",
+          "expected_outcome": "Reproducible, auditable, least-privilege automation.",
+          "common_errors": [
+            "Over-broad permissions",
+            "Unbounded retry loops"
+          ],
+          "troubleshooting": [
+            "Enforce HarnessPolicyEnforcer & BudgetManager limits"
+          ],
+          "official_resources": [
+            "https://huggingface.co/docs"
+          ]
+        }
+      ],
+      "integrations": [
+        {
+          "integration_id": "ai-015-api",
+          "integration_type": "REST API",
+          "auth_method": "API key",
+          "env_var_name": "HF_TOKEN",
+          "cli_binary": null,
+          "config_schema": {
+            "required_env": [
+              "HF_TOKEN"
+            ]
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://huggingface.co/docs"
+        },
+        {
+          "integration_id": "ai-015-mcp",
+          "integration_type": "MCP server",
+          "auth_method": "MCP stdio / HTTP",
+          "env_var_name": "HF_TOKEN",
+          "cli_binary": null,
+          "config_schema": {
+            "mcp": true
+          },
+          "support_status": "Supported",
+          "documentation_url": "https://huggingface.co/docs"
+        }
+      ],
+      "pricing": [
+        {
+          "plan_name": "Free / Starter",
+          "pricing_type": "Free",
+          "price_summary": "Free tier or trial available with usage limits",
+          "limits": "Rate/token limits apply; verify current limits on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://huggingface.co"
+        },
+        {
+          "plan_name": "Paid / API",
+          "pricing_type": "Subscription / API Usage",
+          "price_summary": "Paid subscription; API usage billed separately where available",
+          "limits": "Verify current token/seat pricing on official pricing page.",
+          "verification_date": "2026-12-07",
+          "source_url": "https://huggingface.co/docs"
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "Official Website & Docs",
+          "source_url": "https://huggingface.co/docs",
+          "verification_date": "2026-12-07",
+          "supported_claims": "Identity, capabilities, and integration methods",
+          "verification_status": "Verified"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "Hugging Face: Architecture Review",
+          "category": "Architecture",
+          "prompt": "Analyze this repository for Hugging Face: identify module boundaries, entrypoints, and coupling risks.",
+          "expected_usage": "Architecture discovery"
+        },
+        {
+          "title": "Hugging Face: Root-Cause Debugging",
+          "category": "Debugging",
+          "prompt": "Given this stack trace and failing test, isolate the root cause and propose the minimal fix without unrelated edits.",
+          "expected_usage": "Targeted bug fixing"
+        },
+        {
+          "title": "Hugging Face: Structured Spec Output",
+          "category": "Structured Output",
+          "prompt": "Return a JSON object with keys: summary, risks, implementation_steps, verification_commands.",
+          "expected_usage": "Machine-parseable planning"
+        },
+        {
+          "title": "Hugging Face: Security Audit",
+          "category": "Security",
+          "prompt": "Inspect these files for hardcoded secrets, injection risks, path traversal, and missing authorization checks.",
+          "expected_usage": "Security review"
+        },
+        {
+          "title": "Hugging Face: Test Generation",
+          "category": "Testing",
+          "prompt": "Write deterministic unit and edge-case tests covering failure modes and boundary inputs.",
+          "expected_usage": "Test coverage expansion"
+        }
+      ],
+      "scores": {
+        "reasoning": 7,
+        "coding": 8,
+        "research": 9,
+        "multimodal": 8,
+        "mcp": 7
+      }
+    }
+  ]
+}
