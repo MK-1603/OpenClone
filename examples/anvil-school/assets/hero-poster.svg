@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#0d1526"/>
+  <rect x="140" y="220" width="1000" height="340" rx="8" fill="#131f38" stroke="#d4af37" stroke-width="2"/>
+  <rect x="220" y="280" width="180" height="220" fill="#0d1526" stroke="#2c3e66" stroke-width="1.5"/>
+  <rect x="440" y="280" width="400" height="220" fill="#0d1526" stroke="#2c3e66" stroke-width="1.5"/>
+  <rect x="880" y="280" width="180" height="220" fill="#0d1526" stroke="#2c3e66" stroke-width="1.5"/>
+  <polygon points="640,120 1160,220 120,220" fill="#192847" stroke="#d4af37" stroke-width="2"/>
+  <text x="640" y="185" fill="#f8fafc" font-family="serif" font-size="28" text-anchor="middle">ANVIL PUBLIC MATRICULATION SCHOOL - DEMO CAMPUS POSTER</text>
+</svg>

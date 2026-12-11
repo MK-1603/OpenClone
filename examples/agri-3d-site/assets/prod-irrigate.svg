@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none">
+  <rect width="480" height="270" fill="#111114"/>
+  <path d="M80 180 H400" stroke="#38bdf8" stroke-width="2.5"/>
+  <path d="M160 180 V120 M240 180 V100 M320 180 V120" stroke="#10b981" stroke-width="2"/>
+  <circle cx="160" cy="112" r="8" fill="#38bdf8"/>
+  <circle cx="240" cy="92" r="8" fill="#10b981"/>
+  <circle cx="320" cy="112" r="8" fill="#38bdf8"/>
+  <text x="24" y="34" fill="#a1a1aa" font-family="monospace" font-size="12">PRODUCT 03 // SOLAR DRIP CONTROLLER</text>
+</svg>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parent Portal — Anvil Public Matriculation School</title>
+  <meta name="description" content="Parent & Student Portal for Anvil Public Matriculation School." />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (() => {
+      const t = localStorage.getItem("anvil_theme") || "institutional-navy";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <polygon points="7,1 13,5 1,5" fill="var(--logo-accent)"/>
+          <rect x="2" y="6" width="10" height="7" fill="var(--logo-primary)"/>
+        </svg>
+      </span>
+      <span>Anvil Public Matriculation School</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="index.html">Home</a>
+      <a href="academics.html">Academics</a>
+      <a href="campus.html">Campus</a>
+      <a href="admissions.html">Admissions</a>
+      <a class="active" aria-current="page" href="parent-portal.html">Parent Portal</a>
+      <select aria-label="Choose Theme" data-theme-select="true" onchange="setTheme(this.value)" class="btn" style="padding:0 10px;">
+        <option value="institutional-navy">Theme: Institutional Navy</option>
+        <option value="editorial-light">Theme: Editorial Light</option>
+        <option value="warm-parchment">Theme: Warm Parchment</option>
+      </select>
+      <a href="admissions.html#enquiry" class="btn btn-primary">Admission Enquiry</a>
+    </nav>
+    <button type="button" class="btn mobile-toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" onclick="toggleMobileMenu()">Menu</button>
+  </header>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="index.html" onclick="toggleMobileMenu()">Home</a>
+    <a href="academics.html" onclick="toggleMobileMenu()">Academics</a>
+    <a href="campus.html" onclick="toggleMobileMenu()">Campus &amp; Gallery</a>
+    <a href="admissions.html" onclick="toggleMobileMenu()">Admissions</a>
+    <a aria-current="page" href="parent-portal.html" onclick="toggleMobileMenu()">Parent Portal</a>
+    <select aria-label="Choose Theme (Mobile)" data-theme-select="true" onchange="setTheme(this.value)" class="field">
+      <option value="institutional-navy">Theme: Institutional Navy</option>
+      <option value="editorial-light">Theme: Editorial Light</option>
+      <option value="warm-parchment">Theme: Warm Parchment</option>
+    </select>
+    <a href="admissions.html#enquiry" class="btn btn-primary" onclick="toggleMobileMenu()">Admission Enquiry</a>
+  </div>
+
+  <main class="container" id="main" style="padding-block: 48px;">
+    <div id="status-region" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);"></div>
+    <section class="surface" data-tabs aria-label="Parent Portal Workspace">
+      <span class="badge badge-gold">PARENT &amp; STUDENT WORKSPACE</span>
+      <h1 style="font-size: clamp(1.75rem, 3vw, 2.5rem); margin-top: 12px;">Parent &amp; Student Portal</h1>
+      <p class="lead">Access student profiles, attendance, CBSE academic updates, term schedules, and school circulars.</p>
+
+      <div class="tablist" role="tablist" aria-label="Portal Sections">
+        <button type="button" class="btn tab-btn" role="tab" id="ptab-overview" aria-selected="true" aria-controls="ppanel-overview" onclick="switchTab(this)">Overview</button>
+        <button type="button" class="btn tab-btn" role="tab" id="ptab-attendance" aria-selected="false" aria-controls="ppanel-attendance" onclick="switchTab(this)">Attendance &amp; Timetable</button>
+        <button type="button" class="btn tab-btn" role="tab" id="ptab-circulars" aria-selected="false" aria-controls="ppanel-circulars" onclick="switchTab(this)">Notices &amp; Circulars</button>
+      </div>
+
+      <div id="ppanel-overview" class="tabpanel" role="tabpanel" aria-labelledby="ptab-overview">
+        <div class="grid-12">
+          <div class="col-6 surface"><h2>Student Information</h2><p style="color:var(--text-secondary); font-size:13.5px; margin:0;">Sample profile slot for verified student enrollment &amp; CBSE grade records.</p></div>
+          <div class="col-6 surface"><h2>Attendance &amp; Notices</h2><p style="color:var(--text-secondary); font-size:13.5px; margin:0;">Sample module for daily attendance summaries &amp; term circulars.</p></div>
+          <div class="col-6 surface"><h2>Academic Updates</h2><p style="color:var(--text-secondary); font-size:13.5px; margin:0;">Sample module for term schedules &amp; progress reports.</p></div>
+          <div class="col-6 surface"><h2>Parent Communication</h2><p style="color:var(--text-secondary); font-size:13.5px; margin:0;">Sample channel for teacher-parent announcements.</p></div>
+        </div>
+      </div>
+
+      <div id="ppanel-attendance" class="tabpanel" role="tabpanel" aria-labelledby="ptab-attendance" hidden>
+        <h2>Sample Term Schedule</h2>
+        <table class="data-table">
+          <thead><tr><th>Day</th><th>Morning Focus</th><th>Afternoon Lab / Club</th></tr></thead>
+          <tbody>
+            <tr><td>Monday</td><td>Mathematics &amp; English</td><td>Science Inquiry Lab</td></tr>
+            <tr><td>Wednesday</td><td>Environmental / Social Studies</td><td>Library Reading Hour</td></tr>
+            <tr><td>Friday</td><td>Languages &amp; Computing</td><td>House Athletics</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="ppanel-circulars" class="tabpanel" role="tabpanel" aria-labelledby="ptab-circulars" hidden>
+        <h2>Filter School Circulars</h2>
+        <label for="circular-filter" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Search notices</label>
+        <input id="circular-filter" class="field" type="search" placeholder="Filter by keyword (e.g. Science, Term)..." oninput="filterCirculars(this.value)" style="margin-bottom:14px;" />
+        <ul id="circular-list" style="list-style:none;padding:0;margin:0;display:grid;gap:10px;">
+          <li class="surface" data-topic="science exhibition"><strong>Annual Science Exhibition</strong> &mdash; Middle &amp; Secondary student project showcase schedule.</li>
+          <li class="surface" data-topic="term assessment"><strong>Term Assessment Calendar</strong> &mdash; CBSE formative and summative evaluation dates.</li>
+          <li class="surface" data-topic="sports house"><strong>Inter-House Sports Day</strong> &mdash; Track and team fixture guidelines for parents.</li>
+        </ul>
+      </div>
+
+      <div id="portal-status" role="status" aria-live="polite" style="margin-top:16px;font-size:13px;color:var(--text-secondary);">Portal ready.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="grid-12">
+      <div class="col-6"><strong>Anvil Public Matriculation School</strong><p style="color:var(--text-secondary);font-size:13.5px;">Parent &amp; Student Portal &mdash; CBSE Academic Communications.</p></div>
+      <div class="col-3"><h3>Explore</h3><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="academics.html">Academics</a></li><li><a href="campus.html">Campus</a></li></ul></div>
+      <div class="col-3"><h3>Connect</h3><ul class="footer-links"><li><a href="admissions.html">Admissions</a></li><li><a href="parent-portal.html">Parent Portal</a></li></ul></div>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+  <script>
+    function filterCirculars(q) {
+      const needle = (q || "").trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll("#circular-list li").forEach((li) => {
+        const match = !needle || li.textContent.toLowerCase().includes(needle);
+        li.style.display = match ? "" : "none";
+        if (match) shown++;
+      });
+      document.getElementById("portal-status").textContent = shown + " circular(s) shown.";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aurelia Estates — Architectural Real Estate Showcase</title>
+  <meta name="description" content="Curated architectural residences, verified floorplans, and transparent investment metrics built with OpenClone Tier-1 UI/UX." />
+  <script>
+    (function(){try{var t=localStorage.getItem('aurelia-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link" style="position:absolute;left:-9999px;">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="landing.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="4" height="10" fill="var(--logo-primary)"/><rect x="7" y="4" width="4" height="7" fill="var(--logo-accent)"/></svg>
+      </span>
+      <span>Aurelia Estates</span>
+      <span class="badge">Real Estate</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a class="active" href="landing.html">Residences</a>
+      <a href="public-site.html">Architecture &amp; Specs</a>
+      <a href="dashboard.html">Portfolio Console</a>
+      <select aria-label="Choose Theme" onchange="setTheme(this.value)" class="btn" style="padding:0 10px;">
+        <option value="obsidian">Theme: Obsidian</option>
+        <option value="editorial-light">Theme: Editorial Light</option>
+        <option value="swiss-minimal">Theme: Swiss Minimal</option>
+      </select>
+      <select aria-label="Choose Morphism" onchange="setMorphism(this.value)" class="btn" style="padding:0 10px;">
+        <option value="obsidian">Morphism: Obsidian</option>
+        <option value="neumorphism">Morphism: Neumorphism</option>
+        <option value="brutalism">Morphism: Brutalism</option>
+        <option value="swiss">Morphism: Swiss</option>
+        <option value="glass">Morphism: Glass</option>
+      </select>
+      <button class="btn" onclick="openCmd()" aria-label="Open Property Search">Find <kbd>⌘K</kbd></button>
+    </nav>
+  </header>
+
+  <main class="container" id="main" style="padding-top: 0; padding-bottom: 48px;">
+    <div id="demo-status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);"></div>
+    <!-- Full-Viewport Editorial Hero + 3D Architectural Residence Preview -->
+    <section class="hero-full" aria-label="Featured Residence Hero">
+      <div class="grid-12" style="align-items: center;">
+      <div class="col-6 reveal-up" style="--i:0;">
+        <div class="eyebrow"><span class="dot-live"></span> Private Portfolio &middot; Q4 Architectural Releases</div>
+        <h1>Timeless residences.<br/>Engineered to the millimeter.</h1>
+        <p class="lead">Acquire architect-designed penthouses, coastal villas, and timber pavilions with verified structural floorplans, transparent yield telemetry, and instant private tour scheduling.</p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="schedulePreview()">Book Private Viewing</button>
+          <a class="btn" href="#residences">Explore Collection</a>
+          <a class="btn" href="dashboard.html">Investor Console</a>
+        </div>
+      </div>
+
+      <div class="col-6 stage-3d reveal-up" style="--i:1;">
+        <div class="surface card-3d" id="hero-3d-stage" onmousemove="tilt3d(event, this)" onmouseleave="reset3d(this)" style="padding: 18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span class="badge badge-sky">FEATURED RESIDENCE &middot; LOT 04</span>
+            <span class="badge badge-ok" id="tour-status">AVAILABLE</span>
+          </div>
+          <!-- Architectural Elevation & Floorplan Vector -->
+          <svg role="img" aria-label="The Glass Pavilion Architectural Elevation" viewBox="0 0 520 240" width="100%" style="display:block; border-radius:6px; border:1px solid var(--border-hairline); background:var(--bg-canvas); margin-bottom:14px;">
+            <line x1="24" y1="205" x2="496" y2="205" stroke="var(--border-strong)" stroke-width="1.5"/>
+            <rect x="64" y="96" width="240" height="109" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="1.5"/>
+            <rect x="260" y="54" width="196" height="151" fill="var(--bg-elevated)" stroke="var(--signal-sky)" stroke-width="1.5"/>
+            <line x1="110" y1="96" x2="110" y2="205" stroke="var(--border-hairline)" stroke-width="1"/>
+            <line x1="190" y1="96" x2="190" y2="205" stroke="var(--border-hairline)" stroke-width="1"/>
+            <rect x="284" y="78" width="64" height="54" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1"/>
+            <rect x="368" y="78" width="64" height="54" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1"/>
+            <text x="64" y="34" fill="var(--text-secondary)" font-size="12" font-family="monospace">ELEVATION 01 &mdash; KYOTO CEDAR &amp; BASALT PAVILION</text>
+          </svg>
+          <div class="grid-12" style="align-items:center;">
+            <div class="col-4"><span class="badge">ASKING</span><div class="kpi" style="font-size:1.35rem;">$4,850,000</div></div>
+            <div class="col-4"><span class="badge">AREA</span><div class="kpi" style="font-size:1.35rem;">5,420 <span style="font-size:12px; color:var(--text-muted);">SQ FT</span></div></div>
+            <div class="col-4"><span class="badge">NET YIELD</span><div class="kpi" style="font-size:1.35rem; color:var(--signal-ok);">6.4%</div></div>
+          </div>
+          <div id="tour-feedback" style="margin-top:12px; font-size:13px; color:var(--text-secondary);">4 Bed &middot; 4.5 Bath &middot; Private Courtyard &middot; Floorplan Verified</div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Curated Residences Grid + Filter (Revealed After Scrolling) -->
+    <section id="residences" aria-label="Curated Residences" style="padding-top: 32px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+        <div>
+          <span class="badge">CURATED COLLECTION</span>
+          <h2 style="margin-top:6px; margin-bottom:0;">Featured Architectural Listings</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="filterLots('all')">All (3)</button>
+          <button class="btn" onclick="filterLots('penthouse')">Penthouse</button>
+          <button class="btn" onclick="filterLots('villa')">Coastal Villa</button>
+          <button class="btn" onclick="filterLots('pavilion')">Pavilion</button>
+        </div>
+      </div>
+
+      <div class="grid-12">
+        <article class="col-4 surface surface-interactive reveal-up" data-kind="penthouse" style="--i:0;">
+          <span class="badge badge-sky">PENTHOUSE &middot; TRIBECA</span>
+          <h3 style="margin-top:12px; font-size:18px;">Mercer Sky Loft</h3>
+          <p style="color:var(--text-secondary); font-size:13.5px; margin:0 0 14px;">Full-floor limestone residence with wrap-around terrace and private elevator landing.</p>
+          <div class="mono" style="display:flex; justify-content:space-between; border-top:1px solid var(--border-hairline); padding-top:12px; font-size:13px;">
+            <span><strong>$6,200,000</strong></span>
+            <span style="color:var(--text-secondary);">4,180 sq ft &middot; 3 BD</span>
+          </div>
+        </article>
+
+        <article class="col-4 surface surface-interactive reveal-up" data-kind="villa" style="--i:1;">
+          <span class="badge badge-ok">COASTAL VILLA &middot; BIG SUR</span>
+          <h3 style="margin-top:12px; font-size:18px;">cliffside Basalt House</h3>
+          <p style="color:var(--text-secondary); font-size:13.5px; margin:0 0 14px;">Cantilevered concrete and cedar home overlooking the Pacific with solar microgrid.</p>
+          <div class="mono" style="display:flex; justify-content:space-between; border-top:1px solid var(--border-hairline); padding-top:12px; font-size:13px;">
+            <span><strong>$8,950,000</strong></span>
+            <span style="color:var(--text-secondary);">6,800 sq ft &middot; 5 BD</span>
+          </div>
+        </article>
+
+        <article class="col-4 surface surface-interactive reveal-up" data-kind="pavilion" style="--i:2;">
+          <span class="badge">PAVILION &middot; ASPEN</span>
+          <h3 style="margin-top:12px; font-size:18px;">Alpine Timber Sanctuary</h3>
+          <p style="color:var(--text-secondary); font-size:13.5px; margin:0 0 14px;">Passive-house mountain retreat with triple-glazed curtain walls and ski-in access.</p>
+          <div class="mono" style="display:flex; justify-content:space-between; border-top:1px solid var(--border-hairline); padding-top:12px; font-size:13px;">
+            <span><strong>$5,400,000</strong></span>
+            <span style="color:var(--text-secondary);">4,950 sq ft &middot; 4 BD</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="cmd-backdrop" id="cmd-modal">
+    <div class="cmd-dialog" role="dialog" aria-label="Property Search Palette">
+      <input class="cmd-input" id="cmd-filter" aria-label="Search residences or open console" placeholder="Search residences, cities, or open console..." oninput="filterCmd(this.value)" />
+      <div class="cmd-list" id="cmd-items">
+        <a class="cmd-item" href="#residences" onclick="closeCmd()"><span>Mercer Sky Loft &mdash; Tribeca ($6.2M)</span><kbd>1</kbd></a>
+        <a class="cmd-item" href="#residences" onclick="closeCmd()"><span>Cliffside Basalt House &mdash; Big Sur ($8.95M)</span><kbd>2</kbd></a>
+        <a class="cmd-item" href="#residences" onclick="closeCmd()"><span>Alpine Timber Sanctuary &mdash; Aspen ($5.4M)</span><kbd>3</kbd></a>
+        <a class="cmd-item" href="dashboard.html"><span>Open Investor Portfolio Console</span><kbd>4</kbd></a>
+        <a class="cmd-item" href="public-site.html"><span>Inspect Spatial Floorplan &amp; Specs</span><kbd>5</kbd></a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Aurelia Estates &mdash; Built on OpenClone Design System (Tier-1 Real Estate Demo)</span>
+    <span class="mono">Press <kbd>⌘K</kbd> or <kbd>Ctrl+K</kbd> to Search Residences</span>
+  </footer>
+
+  <script>
+    function setTheme(t) { document.documentElement.setAttribute("data-theme", t); localStorage.setItem("oc_theme", t); }
+    document.getElementById("cmd-modal")?.addEventListener("click", e => { if (e.target === e.currentTarget) closeCmd(); });
+    function setMorphism(m) { document.documentElement.setAttribute("data-morphism", m); localStorage.setItem("oc_morphism", m); }
+    (function(){
+      const t = localStorage.getItem("oc_theme"); if(t){ setTheme(t); const s = document.querySelector("select[aria-label='Choose Theme']"); if(s) s.value = t; }
+      const m = localStorage.getItem("oc_morphism"); if(m){ setMorphism(m); const ms = document.querySelector("select[aria-label='Choose Morphism']"); if(ms) ms.value = m; }
+    })();
+    function tilt3d(e, el) {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty("--rx", (-y * 4).toFixed(2) + "deg");
+      el.style.setProperty("--ry", (x * 4).toFixed(2) + "deg");
+    }
+    function reset3d(el) { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); }
+    function schedulePreview() {
+      const st = document.getElementById("tour-status");
+      const fb = document.getElementById("tour-feedback");
+      st.textContent = "SCHEDULING";
+      fb.innerHTML = `<div class="ui-skeleton" style="width:75%;"></div>`;
+      setTimeout(() => {
+        st.textContent = "TOUR REQUESTED";
+        fb.textContent = "Private architectural viewing dossier prepared for Lot 04. Check Portfolio Console for floorplan specs.";
+      }, 420);
+    }
+    function filterLots(kind) {
+      document.querySelectorAll("#residences article").forEach(card => {
+        card.style.display = (kind === "all" || card.dataset.kind === kind) ? "" : "none";
+      });
+    }
+    function openCmd() { document.getElementById("cmd-modal").classList.add("open"); document.getElementById("cmd-filter").focus(); }
+    function closeCmd() { document.getElementById("cmd-modal").classList.remove("open"); }
+    function filterCmd(q) {
+      const s = q.toLowerCase();
+      document.querySelectorAll("#cmd-items .cmd-item").forEach(el => {
+        el.style.display = el.textContent.toLowerCase().includes(s) ? "flex" : "none";
+      });
+    }
+    document.addEventListener("keydown", e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmd(); }
+      if (e.key === "Escape") closeCmd();
+    });
+  </script>
+</body>
+</html>

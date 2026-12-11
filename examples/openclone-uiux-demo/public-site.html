@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenClone Public Site — Integrated UI/UX &amp; Engineering Matrix</title>
+  <meta name="description" content="Public product documentation and live skill precedence matrix for OpenClone." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="landing.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="4" height="4" fill="var(--logo-primary)"/><rect x="7" y="1" width="4" height="4" fill="var(--logo-accent)"/><rect x="1" y="7" width="10" height="4" fill="var(--logo-muted)"/></svg>
+      </span>
+      <span>OpenClone Public</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="landing.html">Landing</a>
+      <a class="active" href="public-site.html">Public Site</a>
+      <a href="dashboard.html">Dashboard</a>
+      <select aria-label="Choose Theme" onchange="setTheme(this.value)" class="btn" style="padding:0 10px;">
+        <option value="obsidian">Theme: Obsidian</option>
+        <option value="editorial-light">Theme: Editorial Light</option>
+        <option value="swiss-minimal">Theme: Swiss Minimal</option>
+      </select>
+      <select aria-label="Choose Morphism" onchange="setMorphism(this.value)" class="btn" style="padding:0 10px;">
+        <option value="obsidian">Morphism: Obsidian</option>
+        <option value="neumorphism">Morphism: Neumorphism</option>
+        <option value="brutalism">Morphism: Brutalism</option>
+        <option value="swiss">Morphism: Swiss</option>
+        <option value="glass">Morphism: Glass</option>
+      </select>
+    </nav>
+  </header>
+
+  <main class="container" style="padding-block: 44px;">
+    <section style="margin-bottom: 32px;">
+      <div class="eyebrow">Public Architecture Reference</div>
+      <h1>Integrated UI/UX &amp; Engineering Stack</h1>
+      <p class="lead">Every OpenClone interface resolves conflicts through strict deterministic precedence—ensuring security, UX architecture, and accessibility outrank visual decoration.</p>
+    </section>
+
+    <section class="surface" style="margin-bottom: 24px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+        <h2 style="margin:0;">Skill Precedence Matrix (9 UI/UX Skills)</h2>
+        <input id="skill-search" type="search" placeholder="Filter skills..." oninput="filterTable(this.value)" style="min-height:44px; padding:0 12px; border-radius:6px; border:1px solid var(--border-strong); background:var(--bg-elevated); color:var(--text-primary); font-size:13.5px;" />
+      </div>
+      <div style="overflow-x:auto;">
+        <table id="skill-table">
+          <thead>
+            <tr><th>Skill ID</th><th>Version</th><th>Precedence</th><th>Quality Gate</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">ux-pro</td><td class="mono">1.0.0</td><td class="mono">8</td><td>User journeys &amp; IA approved</td><td><span class="badge badge-ok">VERIFIED</span></td></tr>
+            <tr><td class="mono">ui-ux-engineering</td><td class="mono">2.3.0</td><td class="mono">9</td><td>12-column spatial floorplan + Obsidian craft</td><td><span class="badge badge-ok">VERIFIED</span></td></tr>
+            <tr><td class="mono">taste-skill</td><td class="mono">3.0.0</td><td class="mono">10</td><td>Anti-slop &amp; pre-build gate</td><td><span class="badge badge-ok">VERIFIED</span></td></tr>
+            <tr><td class="mono">design-system-engineering</td><td class="mono">1.0.0</td><td class="mono">12</td><td>Semantic CSS tokens &amp; themes</td><td><span class="badge badge-ok">VERIFIED</span></td></tr>
+            <tr><td class="mono">responsive-engineering</td><td class="mono">1.0.0</td><td class="mono">14</td><td>11-tier viewports &amp; 0 overflow</td><td><span class="badge badge-ok">VERIFIED</span></td></tr>
+            <tr><td class="mono">accessibility-engineering</td><td class="mono">1.0.0</td><td class="mono">16</td><td>WCAG 2.2 AA/AAA contrast &amp; focus</td><td><span class="badge badge-ok">VERIFIED</span></td></tr>
+            <tr><td class="mono">frontend-engineering</td><td class="mono">1.0.0</td><td class="mono">18</td><td>15 application states &amp; clean build</td><td><span class="badge badge-ok">VERIFIED</span></td></tr>
+            <tr><td class="mono">typography-standards</td><td class="mono">1.0.0</td><td class="mono">20</td><td>Fluid clamp() scale &amp; tabular-nums</td><td><span class="badge badge-ok">VERIFIED</span></td></tr>
+            <tr><td class="mono">motion-design</td><td class="mono">1.0.0</td><td class="mono">25</td><td>Compositor-only &amp; reduced-motion</td><td><span class="badge badge-ok">VERIFIED</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 12-Column Spatial Floorplan Blueprint -->
+    <section class="grid-12" style="margin-bottom: 24px;" aria-label="12-Column Spatial Floorplan">
+      <div class="col-7 surface">
+        <span class="badge badge-sky">SPATIAL FLOORPLAN (12-COLUMN)</span>
+        <h2 style="margin-top: 8px;">Mandatory Pre-Build Layout Blueprint</h2>
+        <pre class="terminal-body" style="border:1px solid var(--border-hairline); border-radius:6px; margin:12px 0 0;">+------------------------------------------------------------------+
+| TopBar (w-full, col 1..13, h=60px, symmetric gutter)             |
++------------------------------------------------------------------+
+| Hero (col 1..7)              | Interactive Surface (col 7..13)   |
++------------------------------------------------------------------+
+| Sidebar (col 1..4)           | Main Workspace / Tables (col 4..13)|
++------------------------------------------------------------------+
+| Footer (w-full, col 1..13, balanced links &amp; shortcuts)           |
++------------------------------------------------------------------+</pre>
+      </div>
+      <div class="col-5 surface">
+        <span class="badge badge-ok">USER PLAN &amp; PERSONAS</span>
+        <h2 style="margin-top: 8px;">Target Personas &amp; Flow</h2>
+        <ul style="color:var(--text-secondary); font-size:13.5px; padding-left:18px; margin:8px 0 0; display:grid; gap:6px;">
+          <li><strong>Individual Builder:</strong> Chooses theme/morphism, generates blueprints &amp; checklists.</li>
+          <li><strong>Project Manager / Lead:</strong> Tracks Logo, Assets, User Plan, and Frontend &rarr; Backend &rarr; DB &rarr; AI &rarr; Integrations gates.</li>
+          <li><strong>Security Auditor:</strong> Verifies 19-point baseline, secret redaction, and SHA-256 approvals.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Topological Project Build Flow + Component & Asset Inventory -->
+    <section class="grid-12" aria-label="Build Flow and Assets">
+      <div class="col-6 surface">
+        <span class="badge">PROJECT BUILD FLOW</span>
+        <h2 style="margin-top: 8px;">End-to-End Topological Pipeline</h2>
+        <ol style="color:var(--text-secondary); font-size:13.5px; padding-left:18px; margin:8px 0 0; display:grid; gap:6px;">
+          <li><strong>User Plan &amp; Personas</strong> &rarr; Journeys &amp; Given/When/Then criteria</li>
+          <li><strong>Logo &amp; Assets</strong> &rarr; Vector SVG symbol, wordmark, OG &amp; diagrams</li>
+          <li><strong>Floorplan &amp; Morphism</strong> &rarr; 12-col grid + user-chosen theme/morphism</li>
+          <li><strong>Frontend</strong> &rarr; 6 component categories, 15 states, WCAG 2.2 AA</li>
+          <li><strong>Backend &amp; APIs</strong> &rarr; Type-safe endpoints, OpenAPI, rate limits</li>
+          <li><strong>Database</strong> &rarr; Normalized schema, zero-downtime migrations, RLS</li>
+          <li><strong>AI &amp; Agents</strong> &rarr; Model routing, prompt safety, context budgets</li>
+          <li><strong>Integrations &amp; Gate</strong> &rarr; MCP, A2A, webhooks &amp; <code>openclone gate</code></li>
+        </ol>
+      </div>
+      <div class="col-6 surface">
+        <span class="badge">COMPONENTS &amp; ASSETS</span>
+        <h2 style="margin-top: 8px;">Canonical Component &amp; Asset Inventory</h2>
+        <p style="color:var(--text-secondary); font-size:13.5px; margin:8px 0 12px;">6 component categories (<code>foundation</code>, <code>navigation</code>, <code>data</code>, <code>feedback</code>, <code>overlay</code>, <code>application</code>) paired with verified vector assets in <code>assets/</code> &amp; <code>src/openclone/branding/</code>:</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="badge">openclone-symbol.svg</span>
+          <span class="badge">openclone-wordmark.svg</span>
+          <span class="badge">architecture-topology.svg</span>
+          <span class="badge">lifecycle-diagram.svg</span>
+          <span class="badge">CHECKLIST.md</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>OpenClone &mdash; Obsidian Tier-1 Demo (Public Site)</span>
+    <span class="mono">WCAG 2.2 AA &middot; 0 Horizontal Overflow</span>
+  </footer>
+
+  <script>
+    function setTheme(t) { document.documentElement.setAttribute("data-theme", t); localStorage.setItem("oc_theme", t); }
+    function setMorphism(m) { document.documentElement.setAttribute("data-morphism", m); localStorage.setItem("oc_morphism", m); }
+    (function(){
+      const t = localStorage.getItem("oc_theme"); if(t){ setTheme(t); const s = document.querySelector("select[aria-label='Choose Theme']"); if(s) s.value = t; }
+      const m = localStorage.getItem("oc_morphism"); if(m){ setMorphism(m); const ms = document.querySelector("select[aria-label='Choose Morphism']"); if(ms) ms.value = m; }
+    })();
+    function filterTable(q) {
+      const s = q.toLowerCase();
+      document.querySelectorAll("#skill-table tbody tr").forEach(tr => {
+        tr.style.display = tr.textContent.toLowerCase().includes(s) ? "" : "none";
+      });
+    }
+  </script>
+</body>
+</html>

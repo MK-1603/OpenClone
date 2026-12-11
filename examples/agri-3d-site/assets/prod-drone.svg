@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none">
+  <rect width="480" height="270" fill="#111114"/>
+  <line x1="120" y1="135" x2="360" y2="135" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="240" y1="75" x2="240" y2="195" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="120" cy="135" r="24" stroke="#fafafa" stroke-width="1.5"/>
+  <circle cx="360" cy="135" r="24" stroke="#fafafa" stroke-width="1.5"/>
+  <rect x="210" y="112" width="60" height="46" rx="6" fill="#18181b" stroke="#10b981" stroke-width="2"/>
+  <text x="24" y="34" fill="#a1a1aa" font-family="monospace" font-size="12">PRODUCT 01 // AUTONOMOUS SCOUT DRONE</text>
+</svg>

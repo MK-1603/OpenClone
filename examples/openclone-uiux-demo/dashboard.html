@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenClone Command Dashboard — Obsidian Tier-1 Demo</title>
+  <meta name="description" content="Interactive command dashboard demonstrating mandatory UI states, tabular KPIs, sparkline telemetry, and per-project checklists." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="landing.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="4" height="4" fill="var(--logo-primary)"/><rect x="7" y="1" width="4" height="4" fill="var(--logo-accent)"/><rect x="1" y="7" width="10" height="4" fill="var(--logo-muted)"/></svg>
+      </span>
+      <span>OpenClone Dashboard</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="landing.html">Landing</a>
+      <a href="public-site.html">Public Site</a>
+      <a class="active" href="dashboard.html">Dashboard</a>
+      <select aria-label="Choose Theme" onchange="setTheme(this.value)" class="btn" style="padding:0 10px;">
+        <option value="obsidian">Theme: Obsidian</option>
+        <option value="editorial-light">Theme: Editorial Light</option>
+        <option value="swiss-minimal">Theme: Swiss Minimal</option>
+      </select>
+      <select aria-label="Choose Morphism" onchange="setMorphism(this.value)" class="btn" style="padding:0 10px;">
+        <option value="obsidian">Morphism: Obsidian</option>
+        <option value="neumorphism">Morphism: Neumorphism</option>
+        <option value="brutalism">Morphism: Brutalism</option>
+        <option value="swiss">Morphism: Swiss</option>
+        <option value="glass">Morphism: Glass</option>
+      </select>
+    </nav>
+  </header>
+
+  <main class="container" style="padding-block: 32px;">
+    <div class="grid-12">
+      <aside class="col-3 surface" aria-label="Application State Controls">
+        <h3>Application State Machine</h3>
+        <p style="color: var(--text-secondary); font-size: 13px; margin: 0 0 14px;">Switch live state to verify UI resilience:</p>
+        <div style="display: grid; gap: 8px;">
+          <button class="btn btn-primary" onclick="setState('SUCCESS')">SUCCESS</button>
+          <button class="btn" onclick="setState('LOADING')">LOADING (Skeleton)</button>
+          <button class="btn" onclick="setState('EMPTY')">EMPTY (Zero State)</button>
+          <button class="btn" onclick="setState('ERROR')">ERROR (Recovery)</button>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border-hairline); margin: 20px 0;" />
+        <h3>Per-Project Checklist</h3>
+        <label style="display:flex; gap:8px; align-items:center; font-size:13px; color:var(--text-secondary); margin-top:8px;">
+          <input type="checkbox" checked /> 12-Col Spatial Floorplan
+        </label>
+        <label style="display:flex; gap:8px; align-items:center; font-size:13px; color:var(--text-secondary); margin-top:8px;">
+          <input type="checkbox" checked /> Taste Skill v3.0.0 (0 Slop)
+        </label>
+        <label style="display:flex; gap:8px; align-items:center; font-size:13px; color:var(--text-secondary); margin-top:8px;">
+          <input type="checkbox" checked /> Daily Auto-Upgrade Active
+        </label>
+      </aside>
+
+      <section class="col-9" aria-label="Operational Telemetry">
+        <div class="grid-12" style="margin-bottom: 16px;">
+          <div class="col-4 surface">
+            <span class="badge badge-sky">UI/UX SKILLS</span>
+            <div class="kpi">9 / 9</div>
+          </div>
+          <div class="col-4 surface">
+            <span class="badge badge-ok">TASTE SKILL</span>
+            <div class="kpi">v3.0.0</div>
+          </div>
+          <div class="col-4 surface">
+            <span class="badge">TEST SUITE</span>
+            <div class="kpi">922 PASS</div>
+          </div>
+        </div>
+
+        <div id="state-panel" class="surface" style="margin-bottom: 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <h2 style="margin:0;">Runtime State: SUCCESS</h2>
+            <span class="badge badge-ok">HEALTHY</span>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 14px; margin: 0 0 16px;">All 17 Evolution acceptance checks, Master Agent feedback loops, and Obsidian UI gates are active.</p>
+          <svg viewBox="0 0 600 84" width="100%" role="img" aria-label="Execution Latency Sparkline">
+            <polyline class="spark-draw" fill="none" stroke="var(--signal-sky)" stroke-width="2" points="0,62 60,54 120,58 180,40 240,46 300,30 360,34 420,22 480,26 540,14 600,18"/>
+          </svg>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>OpenClone &mdash; Obsidian Tier-1 Demo (Dashboard)</span>
+    <span class="mono">15-State Ready &middot; Tabular Numerals</span>
+  </footer>
+
+  <script>
+    function setTheme(t) { document.documentElement.setAttribute("data-theme", t); localStorage.setItem("oc_theme", t); }
+    function setMorphism(m) { document.documentElement.setAttribute("data-morphism", m); localStorage.setItem("oc_morphism", m); }
+    (function(){
+      const t = localStorage.getItem("oc_theme"); if(t){ setTheme(t); const s = document.querySelector("select[aria-label='Choose Theme']"); if(s) s.value = t; }
+      const m = localStorage.getItem("oc_morphism"); if(m){ setMorphism(m); const ms = document.querySelector("select[aria-label='Choose Morphism']"); if(ms) ms.value = m; }
+    })();
+    function setState(mode) {
+      const p = document.getElementById("state-panel");
+      if (mode === "LOADING") {
+        p.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h2 style="margin:0;">Runtime State: LOADING</h2>
+            <span class="badge badge-sky">SYNCING</span>
+          </div>
+          <div class="ui-skeleton" style="width:85%; margin-bottom:10px;"></div>
+          <div class="ui-skeleton" style="width:65%; margin-bottom:10px;"></div>
+          <div class="ui-skeleton" style="width:45%;"></div>
+        `;
+      } else if (mode === "EMPTY") {
+        p.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h2 style="margin:0;">Runtime State: EMPTY</h2>
+            <span class="badge">0 PENDING</span>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 14px; margin: 0 0 16px;">No Level-3 or Level-4 upgrade proposals awaiting human approval.</p>
+          <button class="btn btn-primary" onclick="setState('SUCCESS')">Return to Healthy View</button>
+        `;
+      } else if (mode === "ERROR") {
+        p.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h2 style="margin:0;">Runtime State: ERROR</h2>
+            <span class="badge badge-err">ACTION REQUIRED</span>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 14px; margin: 0 0 16px;">External release feed unreachable. Verified local knowledge cache preserved.</p>
+          <button class="btn" onclick="setState('SUCCESS')">Retry Connection</button>
+        `;
+      } else {
+        p.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <h2 style="margin:0;">Runtime State: SUCCESS</h2>
+            <span class="badge badge-ok">HEALTHY</span>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 14px; margin: 0 0 16px;">All 17 Evolution acceptance checks, Master Agent feedback loops, and Obsidian UI gates are active.</p>
+          <svg viewBox="0 0 600 84" width="100%" role="img" aria-label="Execution Latency Sparkline">
+            <polyline class="spark-draw" fill="none" stroke="var(--signal-sky)" stroke-width="2" points="0,62 60,54 120,58 180,40 240,46 300,30 360,34 420,22 480,26 540,14 600,18"/>
+          </svg>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

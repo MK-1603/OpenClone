@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#111114"/>
+  <rect x="40" y="48" width="560" height="264" rx="8" stroke="#27272a" stroke-width="1.5"/>
+  <polyline points="64,260 160,210 240,224 340,140 440,158 560,92" stroke="#10b981" stroke-width="2.5"/>
+  <polyline points="64,280 160,250 240,256 340,200 440,212 560,170" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="64" y="84" fill="#fafafa" font-family="monospace" font-size="14">PRECISION AGRONOMY // MOISTURE &amp; NDVI YIELD</text>
+</svg>

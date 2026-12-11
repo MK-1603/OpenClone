@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admissions — Anvil Public Matriculation School</title>
+  <meta name="description" content="Admission process, age eligibility helper, required documents, and enquiry form for Anvil Public Matriculation School." />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (() => {
+      const t = localStorage.getItem("anvil_theme") || "institutional-navy";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <polygon points="7,1 13,5 1,5" fill="var(--logo-accent)"/>
+          <rect x="2" y="6" width="10" height="7" fill="var(--logo-primary)"/>
+        </svg>
+      </span>
+      <span>Anvil Public Matriculation School</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="index.html">Home</a>
+      <a href="academics.html">Academics</a>
+      <a href="campus.html">Campus</a>
+      <a class="active" aria-current="page" href="admissions.html">Admissions</a>
+      <a href="parent-portal.html">Parent Portal</a>
+      <select aria-label="Choose Theme" data-theme-select="true" onchange="setTheme(this.value)" class="btn" style="padding:0 10px;">
+        <option value="institutional-navy">Theme: Institutional Navy</option>
+        <option value="editorial-light">Theme: Editorial Light</option>
+        <option value="warm-parchment">Theme: Warm Parchment</option>
+      </select>
+      <a href="#enquiry" class="btn btn-primary">Admission Enquiry</a>
+    </nav>
+    <button type="button" class="btn mobile-toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" onclick="toggleMobileMenu()">Menu</button>
+  </header>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="index.html" onclick="toggleMobileMenu()">Home</a>
+    <a href="academics.html" onclick="toggleMobileMenu()">Academics</a>
+    <a href="campus.html" onclick="toggleMobileMenu()">Campus &amp; Gallery</a>
+    <a aria-current="page" href="admissions.html" onclick="toggleMobileMenu()">Admissions</a>
+    <a href="parent-portal.html" onclick="toggleMobileMenu()">Parent Portal</a>
+    <select aria-label="Choose Theme (Mobile)" data-theme-select="true" onchange="setTheme(this.value)" class="field">
+      <option value="institutional-navy">Theme: Institutional Navy</option>
+      <option value="editorial-light">Theme: Editorial Light</option>
+      <option value="warm-parchment">Theme: Warm Parchment</option>
+    </select>
+    <a href="admissions.html#enquiry" class="btn btn-primary" onclick="toggleMobileMenu()">Admission Enquiry</a>
+  </div>
+
+  <main class="container" id="main" style="padding-block: 48px;">
+    <div id="status-region" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);"></div>
+    <span class="badge badge-gold">ADMISSIONS &middot; PRE-KG TO CLASS XI</span>
+    <h1 style="margin-top: 12px;">Admissions Process &amp; Enquiry</h1>
+    <p class="lead">Transparent four-step admissions flow with guided campus tours and age-stage placement.</p>
+
+    <div class="grid-12" style="margin-top: 24px;">
+      <section class="col-6 surface" aria-label="Age Eligibility Helper">
+        <h2>Stage Eligibility Helper</h2>
+        <p style="color:var(--text-secondary);font-size:13.5px;">Select student age (as of March 31) to preview the recommended CBSE entry stage.</p>
+        <label for="age-select" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Student Age</label>
+        <select id="age-select" class="field" onchange="checkEligibility(this.value)">
+          <option value="3">3 years</option>
+          <option value="4">4–5 years</option>
+          <option value="6">6–10 years</option>
+          <option value="11">11–13 years</option>
+          <option value="14">14–15 years</option>
+          <option value="16">16–17 years</option>
+        </select>
+        <p id="eligibility-out" role="status" aria-live="polite" style="margin-top:12px;color:var(--signal-ok);font-size:14px;">Recommended stage: Pre-KG</p>
+      </section>
+
+      <section id="enquiry" class="col-6 surface" aria-label="Admission Enquiry Form">
+        <h2>Submit Admission Enquiry</h2>
+        <form onsubmit="submitPageEnquiry(event)" style="display:grid;gap:12px;">
+          <div>
+            <label for="parent-name" style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Parent / Guardian Name</label>
+            <input id="parent-name" class="field" type="text" required placeholder="Full name" />
+          </div>
+          <div>
+            <label for="parent-email" style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Email Address</label>
+            <input id="parent-email" class="field" type="email" required placeholder="parent@example.com" />
+          </div>
+          <div>
+            <label for="stage-select" style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Target Program</label>
+            <select id="stage-select" class="field">
+              <option>Pre-KG</option>
+              <option>Kindergarten</option>
+              <option>Primary School</option>
+              <option>Middle School</option>
+              <option>Secondary School</option>
+              <option>Higher Secondary School</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Enquiry</button>
+          <div id="adm-page-status" role="status" aria-live="polite" style="font-size:13.5px;"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="grid-12">
+      <div class="col-6"><strong>Anvil Public Matriculation School</strong><p style="color:var(--text-secondary);font-size:13.5px;">Guided CBSE admissions from Pre-KG through Higher Secondary School.</p></div>
+      <div class="col-3"><h3>Explore</h3><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="academics.html">Academics</a></li><li><a href="campus.html">Campus</a></li></ul></div>
+      <div class="col-3"><h3>Connect</h3><ul class="footer-links"><li><a href="admissions.html">Admissions</a></li><li><a href="parent-portal.html">Parent Portal</a></li></ul></div>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+  <script>
+    function checkEligibility(age) {
+      const map = { "3": "Pre-KG", "4": "Kindergarten (LKG / UKG)", "6": "Primary School (Classes I–V)", "11": "Middle School (Classes VI–VIII)", "14": "Secondary School (Classes IX–X)", "16": "Higher Secondary School (Classes XI–XII)" };
+      document.getElementById("eligibility-out").textContent = "Recommended stage: " + (map[age] || "Pre-KG");
+    }
+    function submitPageEnquiry(e) {
+      e.preventDefault();
+      const st = document.getElementById("adm-page-status");
+      st.innerHTML = `<div class="ui-skeleton" style="width:60%;"></div>`;
+      setTimeout(() => {
+        st.textContent = "Admission enquiry received. Our admissions team will follow up shortly.";
+      }, 300);
+    }
+  </script>
+</body>
+</html>

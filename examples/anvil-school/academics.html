@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Academics &amp; CBSE Curriculum — Anvil Public Matriculation School</title>
+  <meta name="description" content="Explore CBSE academic stages from Pre-KG to Higher Secondary School at Anvil Public Matriculation School." />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (() => {
+      const t = localStorage.getItem("anvil_theme") || "institutional-navy";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <polygon points="7,1 13,5 1,5" fill="var(--logo-accent)"/>
+          <rect x="2" y="6" width="10" height="7" fill="var(--logo-primary)"/>
+        </svg>
+      </span>
+      <span>Anvil Public Matriculation School</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="index.html">Home</a>
+      <a class="active" aria-current="page" href="academics.html">Academics</a>
+      <a href="campus.html">Campus</a>
+      <a href="admissions.html">Admissions</a>
+      <a href="parent-portal.html">Parent Portal</a>
+      <select aria-label="Choose Theme" data-theme-select="true" onchange="setTheme(this.value)" class="btn" style="padding:0 10px;">
+        <option value="institutional-navy">Theme: Institutional Navy</option>
+        <option value="editorial-light">Theme: Editorial Light</option>
+        <option value="warm-parchment">Theme: Warm Parchment</option>
+      </select>
+      <a href="admissions.html#enquiry" class="btn btn-primary">Admission Enquiry</a>
+    </nav>
+    <button type="button" class="btn mobile-toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" onclick="toggleMobileMenu()">Menu</button>
+  </header>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="index.html" onclick="toggleMobileMenu()">Home</a>
+    <a aria-current="page" href="academics.html" onclick="toggleMobileMenu()">Academics</a>
+    <a href="campus.html" onclick="toggleMobileMenu()">Campus &amp; Gallery</a>
+    <a href="admissions.html" onclick="toggleMobileMenu()">Admissions</a>
+    <a href="parent-portal.html" onclick="toggleMobileMenu()">Parent Portal</a>
+    <select aria-label="Choose Theme (Mobile)" data-theme-select="true" onchange="setTheme(this.value)" class="field">
+      <option value="institutional-navy">Theme: Institutional Navy</option>
+      <option value="editorial-light">Theme: Editorial Light</option>
+      <option value="warm-parchment">Theme: Warm Parchment</option>
+    </select>
+    <a href="admissions.html#enquiry" class="btn btn-primary" onclick="toggleMobileMenu()">Admission Enquiry</a>
+  </div>
+
+  <main class="container" id="main" style="padding-block: 48px;">
+    <div id="status-region" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);"></div>
+    <span class="badge badge-gold">CBSE CURRICULUM ARCHITECTURE</span>
+    <h1 style="margin-top: 12px;">Academics &amp; Learning Stages</h1>
+    <p class="lead">Every stage builds on the previous one with concept-first instruction, practical lab inquiry, and balanced co-curricular growth.</p>
+
+    <section class="surface" data-tabs aria-label="CBSE Academic Stage Explorer" style="margin-top: 24px;">
+      <div class="tablist" role="tablist" aria-label="Academic Stages">
+        <button type="button" class="btn tab-btn" role="tab" id="tab-prekg" aria-selected="true" aria-controls="pre-kg" onclick="switchTab(this)">1. Pre-KG</button>
+        <button type="button" class="btn tab-btn" role="tab" id="tab-kg" aria-selected="false" aria-controls="kindergarten" onclick="switchTab(this)">2. Kindergarten</button>
+        <button type="button" class="btn tab-btn" role="tab" id="tab-pri" aria-selected="false" aria-controls="primary" onclick="switchTab(this)">3. Primary School</button>
+        <button type="button" class="btn tab-btn" role="tab" id="tab-mid" aria-selected="false" aria-controls="middle" onclick="switchTab(this)">4. Middle School</button>
+        <button type="button" class="btn tab-btn" role="tab" id="tab-sec" aria-selected="false" aria-controls="secondary" onclick="switchTab(this)">5. Secondary School</button>
+        <button type="button" class="btn tab-btn" role="tab" id="tab-hs" aria-selected="false" aria-controls="higher-secondary" onclick="switchTab(this)">6. Higher Secondary</button>
+      </div>
+
+      <div id="pre-kg" class="tabpanel" role="tabpanel" aria-labelledby="tab-prekg">
+        <h2>Pre-KG (Early Discovery)</h2>
+        <p style="color:var(--text-secondary);">Sensory play, motor skills, social routines, storytelling, and joyful classroom curiosity.</p>
+      </div>
+      <div id="kindergarten" class="tabpanel" role="tabpanel" aria-labelledby="tab-kg" hidden>
+        <h2>Kindergarten (LKG &amp; UKG)</h2>
+        <p style="color:var(--text-secondary);">Phonics fluency, number sense with tactile manipulatives, bilingual songs, and guided art.</p>
+      </div>
+      <div id="primary" class="tabpanel" role="tabpanel" aria-labelledby="tab-pri" hidden>
+        <h2>Primary School (Classes I–V)</h2>
+        <p style="color:var(--text-secondary);">Core CBSE literacy, mathematics, environmental studies, foundational computing, and reading clubs.</p>
+      </div>
+      <div id="middle" class="tabpanel" role="tabpanel" aria-labelledby="tab-mid" hidden>
+        <h2>Middle School (Classes VI–VIII)</h2>
+        <p style="color:var(--text-secondary);">Lab-supported sciences, social sciences, algebraic reasoning, robotics, and project exhibitions.</p>
+      </div>
+      <div id="secondary" class="tabpanel" role="tabpanel" aria-labelledby="tab-sec" hidden>
+        <h2>Secondary School (Classes IX–X)</h2>
+        <p style="color:var(--text-secondary);">CBSE board exam readiness, structured lab practicals, analytical writing, and mentored study plans.</p>
+      </div>
+      <div id="higher-secondary" class="tabpanel" role="tabpanel" aria-labelledby="tab-hs" hidden>
+        <h2>Higher Secondary School (Classes XI–XII)</h2>
+        <p style="color:var(--text-secondary);">Science (PCM/PCB), Commerce, and Humanities streams with university &amp; career counseling.</p>
+      </div>
+    </section>
+
+    <section class="scroll-reveal" style="padding-top: 40px;" aria-label="Co-Curricular Clubs">
+      <h2>Co-Curricular &amp; Student Enrichment</h2>
+      <div class="grid-12" style="margin-top: 16px;">
+        <article class="col-4 surface surface-interactive"><h3>STEM &amp; Robotics Lab</h3><p style="color:var(--text-secondary);font-size:13.5px;margin:0;">Hands-on electronics, coding, and annual science showcase projects.</p></article>
+        <article class="col-4 surface surface-interactive"><h3>Performing &amp; Visual Arts</h3><p style="color:var(--text-secondary);font-size:13.5px;margin:0;">Classical/contemporary music, theatre, studio painting, and debate.</p></article>
+        <article class="col-4 surface surface-interactive"><h3>Athletics &amp; House Sports</h3><p style="color:var(--text-secondary);font-size:13.5px;margin:0;">Track, basketball, chess, yoga, and inter-house tournaments.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="grid-12">
+      <div class="col-6"><strong>Anvil Public Matriculation School</strong><p style="color:var(--text-secondary);font-size:13.5px;">Structured CBSE education from Pre-KG through Higher Secondary School.</p></div>
+      <div class="col-3"><h3>Explore</h3><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="academics.html">Academics</a></li><li><a href="campus.html">Campus</a></li></ul></div>
+      <div class="col-3"><h3>Connect</h3><ul class="footer-links"><li><a href="admissions.html">Admissions</a></li><li><a href="parent-portal.html">Parent Portal</a></li><li><a href="#top">Back to top</a></li></ul></div>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

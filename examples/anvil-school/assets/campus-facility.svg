@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" fill="none">
+  <rect width="480" height="280" fill="#111827"/>
+  <rect x="36" y="48" width="408" height="196" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <path d="M80 200 L240 96 L400 200" stroke="#d4af37" stroke-width="2"/>
+  <circle cx="240" cy="148" r="22" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="36" y="32" fill="#94a3b8" font-family="monospace" font-size="12">DEMO VISUAL // ANVIL SCHOOL FACILITY</text>
+</svg>

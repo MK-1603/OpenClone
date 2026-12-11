@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TerraPulse Agri — Autonomous Precision Agriculture &amp; 3D Field Intelligence</title>
+  <meta name="description" content="3D terrain telemetry, autonomous scout drones, NPK soil sensors, and solar drip irrigation engineered for modern farms." />
+  <script>
+    (function(){try{var t=localStorage.getItem('terrapulse-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link" style="position:absolute;left:-9999px;">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#hero">
+      <span class="brand-mark" aria-hidden="true">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M2 12 C2 6, 6 2, 12 2 C12 8, 8 12, 2 12 Z" fill="var(--logo-accent)"/>
+          <line x1="2" y1="12" x2="9" y2="5" stroke="var(--logo-primary)" stroke-width="1.3"/>
+        </svg>
+      </span>
+      <span>TerraPulse Agri</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a class="active" href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#description">Description</a>
+      <a href="#products">Products</a>
+      <a href="#contact">Contact</a>
+      <select aria-label="Choose Theme" onchange="setTheme(this.value)" class="btn" style="padding:0 10px;">
+        <option value="obsidian">Theme: Obsidian</option>
+        <option value="editorial-light">Theme: Editorial Light</option>
+        <option value="swiss-minimal">Theme: Swiss Minimal</option>
+      </select>
+      <select aria-label="Choose Morphism" onchange="setMorphism(this.value)" class="btn" style="padding:0 10px;">
+        <option value="obsidian">Morphism: Obsidian</option>
+        <option value="neumorphism">Morphism: Neumorphism</option>
+        <option value="brutalism">Morphism: Brutalism</option>
+        <option value="swiss">Morphism: Swiss</option>
+      </select>
+    </nav>
+  </header>
+
+  <main class="container" id="main">
+    <div id="agri-status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);"></div>
+    <!-- Full-Viewport 3D Video Hero -->
+    <section id="hero" class="hero-full" aria-label="3D Agricultural Hero">
+      <div class="grid-12" style="align-items: center;">
+        <div class="col-6 hero-enter" style="--i:0;">
+          <span class="badge badge-ok">LIVE 3D AGRONOMY TELEMETRY</span>
+          <h1 style="margin-top: 14px;">Precision agriculture.<br/>Rendered in real-time 3D.</h1>
+          <p class="lead">Monitor soil moisture, NDVI crop vigor, and autonomous irrigation across every hectare with live 3D terrain flyover video and deterministic field automation.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="#products">Explore Field Hardware</a>
+            <a class="btn" href="#contact">Book Farm Assessment</a>
+          </div>
+        </div>
+
+        <div class="col-6 stage-3d hero-enter" style="--i:1;">
+          <div class="surface card-3d" onmousemove="tilt3d(event, this)" onmouseleave="reset3d(this)">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+              <span class="badge">HERO 3D VIDEO &middot; SECTOR 04 FLYOVER</span>
+              <div style="display:flex; gap:8px;">
+                <button class="btn" style="padding:0 12px;" onclick="loadTelemetry(true)">Reload Loader</button>
+                <button class="btn" style="padding:0 12px;" onclick="toggleHeroVideo()">Pause / Play 3D</button>
+              </div>
+            </div>
+            <video id="hero-3d-video" class="hero-video" autoplay muted loop playsinline aria-label="3D Animated Agricultural Terrain Flyover Video"></video>
+            <canvas id="hero-3d-canvas" width="560" height="260" style="display:none;"></canvas>
+            <div class="grid-12" style="margin-top:14px;" id="hero-kpis">
+              <div class="col-4"><span class="badge">MOISTURE</span><div class="kpi" data-val="42.8%"><div class="ui-skeleton" style="width:70%; margin-top:8px;"></div></div></div>
+              <div class="col-4"><span class="badge">NDVI INDEX</span><div class="kpi" data-val="0.84"><div class="ui-skeleton" style="width:60%; margin-top:8px;"></div></div></div>
+              <div class="col-4"><span class="badge">WATER SAVED</span><div class="kpi" data-val="38%"><div class="ui-skeleton" style="width:55%; margin-top:8px;"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="scroll-reveal" style="--i:0; padding-block: 56px;" aria-label="About TerraPulse Agri">
+      <div class="grid-12" style="align-items:center;">
+        <div class="col-6 img-frame">
+          <img class="section-img" src="assets/about-field.svg" alt="Topographic soil and terrain sector map" width="640" height="400" loading="lazy" />
+        </div>
+        <div class="col-6 surface">
+          <span class="badge">ABOUT US</span>
+          <h2 style="margin-top:10px;">Built for working farms, not lab demos.</h2>
+          <p class="lead" style="margin-bottom:14px;">TerraPulse Agri unites ruggedized field sensors, autonomous aerial mapping, and solar-powered irrigation valves so growers make every water and nutrient decision from verified ground truth.</p>
+          <p style="color:var(--text-secondary); font-size:14px; margin:0;">Operating across 140,000+ monitored hectares with zero cloud lock-in and offline-first edge controllers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Description Section -->
+    <section id="description" class="scroll-reveal" style="--i:1; padding-block: 48px;" aria-label="System Description">
+      <div class="grid-12" style="align-items:center;">
+        <div class="col-6 surface">
+          <span class="badge">SYSTEM DESCRIPTION</span>
+          <h2 style="margin-top:10px;">Closed-loop sensing from root zone to canopy.</h2>
+          <p class="lead" style="margin-bottom:14px;">Our 3D agronomic engine fuses sub-surface NPK probes with multispectral drone passes every 24 hours—pinpointing stress zones before yield loss occurs.</p>
+          <ul style="color:var(--text-secondary); font-size:14px; padding-left:18px; margin:0; display:grid; gap:6px;">
+            <li>Real-time 3D contour &amp; moisture gradient modeling</li>
+            <li>Automated drip-zone scheduling with weather overrides</li>
+            <li>Deterministic audit ledger of every irrigation event</li>
+          </ul>
+        </div>
+        <div class="col-6 img-frame">
+          <img class="section-img" src="assets/desc-precision.svg" alt="Precision agronomy moisture and NDVI yield curve" width="640" height="400" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="scroll-reveal" style="--i:1; padding-block: 48px;" aria-label="Agricultural Products">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom: 20px;">
+        <div>
+          <span class="badge">PRODUCTS</span>
+          <h2 style="margin-top:8px; margin-bottom:0;">Autonomous Field Hardware</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" role="group" aria-label="Filter Products by Category">
+          <button class="btn btn-primary" onclick="filterProducts('all', this)">All (3)</button>
+          <button class="btn" onclick="filterProducts('aerial', this)">Aerial</button>
+          <button class="btn" onclick="filterProducts('soil', this)">Soil</button>
+          <button class="btn" onclick="filterProducts('irrigation', this)">Irrigation</button>
+        </div>
+      </div>
+      <div class="grid-12" id="products-grid">
+        <article class="col-4 flip-card scroll-reveal" data-cat="aerial" style="--i:0;">
+          <div class="flip-inner">
+            <div class="flip-face surface surface-interactive">
+              <div>
+                <div class="img-frame" style="margin-bottom:14px;"><img class="section-img" src="assets/prod-drone.svg" alt="Autonomous Scout Drone hardware" width="640" height="400" loading="lazy" /></div>
+                <h3>ScoutX-4 Multispectral Drone</h3>
+                <p style="color:var(--text-secondary); font-size:13.5px; margin:0 0 12px;">45-minute automated flight endurance with 5-band NDVI &amp; thermal canopy imaging.</p>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span class="mono" style="font-size:13px;"><strong>$3,400</strong> &middot; IP54</span>
+                <button class="btn" onclick="this.closest('.flip-card').classList.toggle('is-flipped')">Flip Specs</button>
+              </div>
+            </div>
+            <div class="flip-face flip-back surface">
+              <div>
+                <span class="badge badge-ok">TECHNICAL SPECS</span>
+                <h3 style="margin-top:10px;">ScoutX-4 Telemetry</h3>
+                <ul style="color:var(--text-secondary); font-size:13.5px; padding-left:18px; display:grid; gap:6px;">
+                  <li>Coverage: 180 ha / flight</li>
+                  <li>Bands: RGB + RedEdge + NIR + Thermal</li>
+                  <li>RTK Accuracy: &plusmn;1.5 cm</li>
+                </ul>
+              </div>
+              <button class="btn btn-primary" onclick="this.closest('.flip-card').classList.toggle('is-flipped')">Back to Card</button>
+            </div>
+          </div>
+        </article>
+        <article class="col-4 flip-card scroll-reveal" data-cat="soil" style="--i:1;">
+          <div class="flip-inner">
+            <div class="flip-face surface surface-interactive">
+              <div>
+                <div class="img-frame" style="margin-bottom:14px;"><img class="section-img" src="assets/prod-sensor.svg" alt="Sub-surface NPK soil sensor probe" width="640" height="400" loading="lazy" /></div>
+                <h3>RootNode NPK Probe</h3>
+                <p style="color:var(--text-secondary); font-size:13.5px; margin:0 0 12px;">Measures nitrogen, phosphorus, potassium, EC, and moisture at 3 root depths.</p>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span class="mono" style="font-size:13px;"><strong>$290</strong> &middot; LoRaWAN</span>
+                <button class="btn" onclick="this.closest('.flip-card').classList.toggle('is-flipped')">Flip Specs</button>
+              </div>
+            </div>
+            <div class="flip-face flip-back surface">
+              <div>
+                <span class="badge badge-ok">TECHNICAL SPECS</span>
+                <h3 style="margin-top:10px;">RootNode Sensor Array</h3>
+                <ul style="color:var(--text-secondary); font-size:13.5px; padding-left:18px; display:grid; gap:6px;">
+                  <li>Depths: 15 cm, 35 cm, 60 cm</li>
+                  <li>Battery: 5-year Li-SOCl2</li>
+                  <li>Ingress: IP68 Submersible</li>
+                </ul>
+              </div>
+              <button class="btn btn-primary" onclick="this.closest('.flip-card').classList.toggle('is-flipped')">Back to Card</button>
+            </div>
+          </div>
+        </article>
+        <article class="col-4 flip-card scroll-reveal" data-cat="irrigation" style="--i:2;">
+          <div class="flip-inner">
+            <div class="flip-face surface surface-interactive">
+              <div>
+                <div class="img-frame" style="margin-bottom:14px;"><img class="section-img" src="assets/prod-irrigate.svg" alt="Solar drip irrigation controller" width="640" height="400" loading="lazy" /></div>
+                <h3>HydroValve Solar Hub</h3>
+                <p style="color:var(--text-secondary); font-size:13.5px; margin:0 0 12px;">Zero-grid solar manifold actuator for variable-rate drip &amp; fertigation zones.</p>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span class="mono" style="font-size:13px;"><strong>$680</strong> &middot; 8-Zone</span>
+                <button class="btn" onclick="this.closest('.flip-card').classList.toggle('is-flipped')">Flip Specs</button>
+              </div>
+            </div>
+            <div class="flip-face flip-back surface">
+              <div>
+                <span class="badge badge-ok">TECHNICAL SPECS</span>
+                <h3 style="margin-top:10px;">HydroValve Manifold</h3>
+                <ul style="color:var(--text-secondary); font-size:13.5px; padding-left:18px; display:grid; gap:6px;">
+                  <li>Flow Rate: 0.5&ndash;45 L/min per zone</li>
+                  <li>Solar: 20W MPPT + 72h Reserve</li>
+                  <li>Audit: Cryptographic valve log</li>
+                </ul>
+              </div>
+              <button class="btn btn-primary" onclick="this.closest('.flip-card').classList.toggle('is-flipped')">Back to Card</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="scroll-reveal" style="--i:1; padding-block: 48px;" aria-label="Contact Agronomy Team">
+      <div class="grid-12" style="align-items:center;">
+        <div class="col-6">
+          <img class="section-img" src="assets/contact-station.svg" alt="TerraPulse Agronomy Field Dispatch Desk" width="640" height="400" loading="lazy" />
+        </div>
+        <div class="col-6 surface">
+          <span class="badge">CONTACT</span>
+          <h2 style="margin-top:10px;">Request a Field Deployment</h2>
+          <form onsubmit="submitContact(event)" style="display:grid; gap:12px; margin-top:14px;">
+            <label for="c-name" style="font-size:13px; color:var(--text-secondary);">Full Name</label>
+            <input id="c-name" class="field" type="text" required placeholder="Elena Rostova" />
+            <label for="c-email" style="font-size:13px; color:var(--text-secondary);">Farm / Work Email</label>
+            <input id="c-email" class="field" type="email" required placeholder="elena@greenvalley.farm" />
+            <label for="c-hectares" style="font-size:13px; color:var(--text-secondary);">Acreage / Hectares</label>
+            <input id="c-hectares" class="field" type="text" required placeholder="450 hectares — Vineyards &amp; Row Crops" />
+            <button class="btn btn-primary" type="submit">Send Assessment Request</button>
+          </form>
+          <div id="contact-status" style="margin-top:12px; font-size:13.5px; color:var(--text-secondary);"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>TerraPulse Agri &mdash; Built with OpenClone UI/UX &amp; 3D Motion System</span>
+    <span class="mono">Navbar &middot; 3D Video Hero &middot; About &middot; Description &middot; Products &middot; Contact</span>
+  </footer>
+
+  <script>
+    function setTheme(t) { document.documentElement.setAttribute("data-theme", t); localStorage.setItem("agri_theme", t); }
+    function setMorphism(m) { document.documentElement.setAttribute("data-morphism", m); localStorage.setItem("agri_morph", m); }
+    (function(){
+      const t = localStorage.getItem("agri_theme"); if(t){ setTheme(t); document.querySelector("select[aria-label='Choose Theme']").value = t; }
+      const m = localStorage.getItem("agri_morph"); if(m){ setMorphism(m); document.querySelector("select[aria-label='Choose Morphism']").value = m; }
+    })();
+
+    function tilt3d(e, el) {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--rx", (-((e.clientY - r.top) / r.height - 0.5) * 4).toFixed(2) + "deg");
+      el.style.setProperty("--ry", (((e.clientX - r.left) / r.width - 0.5) * 4).toFixed(2) + "deg");
+    }
+    function reset3d(el) { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); }
+
+    // Real-time 3D Agricultural Terrain & Drone Flyover streamed into <video>
+    let animRunning = true;
+    (function init3DVideo() {
+      const canvas = document.getElementById("hero-3d-canvas");
+      const video = document.getElementById("hero-3d-video");
+      const ctx = canvas.getContext("2d");
+      let tick = 0;
+
+      function renderFrame() {
+        const w = canvas.width, h = canvas.height;
+        ctx.fillStyle = "#070709";
+        ctx.fillRect(0, 0, w, h);
+
+        // 3D perspective terrain wireframe
+        const cols = 16, rows = 10;
+        for (let z = 0; z < rows; z++) {
+          ctx.beginPath();
+          const depth = (z + 1) / rows;
+          ctx.strokeStyle = z % 2 === 0 ? "#10b981" : "#27272a";
+          ctx.lineWidth = 1.2;
+          for (let x = 0; x <= cols; x++) {
+            const nx = (x / cols - 0.5) * 2;
+            const elev = Math.sin(nx * 3 + tick * 0.04 + z * 0.5) * 14 * depth;
+            const px = w * 0.5 + nx * (w * 0.48) * (0.45 + 0.55 * depth);
+            const py = h * 0.28 + depth * (h * 0.62) - elev;
+            if (x === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+
+        // Autonomous Drone Marker
+        const dx = w * 0.5 + Math.sin(tick * 0.03) * 130;
+        const dy = 72 + Math.cos(tick * 0.05) * 14;
+        ctx.strokeStyle = "#38bdf8";
+        ctx.beginPath(); ctx.arc(dx, dy, 10, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(dx, dy + 10); ctx.lineTo(dx, dy + 54); ctx.stroke();
+
+        ctx.fillStyle = "#a1a1aa";
+        ctx.font = "12px monospace";
+        ctx.fillText("3D TERRAIN TELEMETRY // 30 FPS LIVE STREAM", 16, 24);
+        if (animRunning) tick++;
+        requestAnimationFrame(renderFrame);
+      }
+
+      renderFrame();
+      if (canvas.captureStream) {
+        video.srcObject = canvas.captureStream(30);
+        video.play().catch(() => {});
+      } else {
+        video.style.display = "none";
+        canvas.style.display = "block";
+        canvas.className = "hero-video";
+      }
+    })();
+
+    function toggleHeroVideo() {
+      const v = document.getElementById("hero-3d-video");
+      animRunning = !animRunning;
+      if (animRunning) v.play().catch(() => {}); else v.pause();
+    }
+
+    function submitContact(e) {
+      e.preventDefault();
+      const st = document.getElementById("contact-status");
+      st.innerHTML = `<div class="ui-skeleton" style="width:65%;"></div>`;
+      setTimeout(() => {
+        st.innerHTML = `<span style="display:inline-flex; align-items:center; gap:8px; color:var(--signal-ok);"><svg aria-hidden="true" class="check-draw" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Assessment request logged. An agronomy engineer will respond within 24 hours.</span>`;
+      }, 350);
+    }
+
+    // Initial Skeleton Loader & Telemetry Hydration
+    function loadTelemetry(showSkeletonFirst) {
+      const kpis = document.querySelectorAll("#hero-kpis .kpi");
+      if (showSkeletonFirst) {
+        kpis.forEach(el => { el.innerHTML = `<div class="ui-skeleton" style="width:65%; margin-top:8px;"></div>`; });
+      }
+      setTimeout(() => {
+        kpis.forEach(el => { el.textContent = el.dataset.val; });
+      }, 420);
+    }
+    loadTelemetry(false);
+
+    // Smooth IntersectionObserver Spring Reveal
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(ent => { if (ent.isIntersecting) ent.target.classList.add("is-visible"); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".scroll-reveal").forEach(el => revealObs.observe(el));
+
+    // Pause offscreen 3D rendering to save GPU/battery
+    const heroEl = document.getElementById("hero");
+    if (heroEl) {
+      new IntersectionObserver((entries) => {
+        entries.forEach(ent => { animRunning = ent.isIntersecting; });
+      }, { threshold: 0.05 }).observe(heroEl);
+    }
+
+    // Real Interactive Category Filtering
+    function filterProducts(cat, btn) {
+      document.querySelectorAll("[aria-label='Filter Products by Category'] .btn").forEach(b => b.classList.remove("btn-primary"));
+      if (btn) btn.classList.add("btn-primary");
+      document.querySelectorAll("#products-grid .flip-card").forEach(card => {
+        card.style.display = (cat === "all" || card.dataset.cat === cat) ? "" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
