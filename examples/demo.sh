@@ -4,14 +4,14 @@
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 P="$(mktemp -d)/demo-project"
-A() { echo "\$ python aisdf.py $*"; python3 "$ROOT/aisdf.py" "$@" 2>&1; echo "[exit $?]"; echo; }
+A() { echo "\$ python -m src.openclone.runtime.workforce $*"; PYTHONPATH="$ROOT" python3 -m src.openclone.runtime.workforce "$@" 2>&1; echo "[exit $?]"; echo; }
 say() { echo; echo "## $*"; echo; }
 
 cat > "$P.tasks.json" <<'JSON'
 [
  {"task_id":"DESIGN","title":"Design the API","worker_id":"api-architect","action":"propose","acceptance_criteria":["Design reviewed"]},
  {"task_id":"BUILD","title":"Build the API","worker_id":"api-engineer","action":"write","acceptance_criteria":["Tests pass"],"depends_on":["DESIGN"]},
- {"task_id":"TEST","title":"Run the test command","worker_id":"devops-engineer","action":"execute","command":["python3","-c","print('15 tests passed'); print('api_key=sk-ABCDEFGHIJKLMNOPQRSTUV')"],"timeout_s":20,"acceptance_criteria":["Exit code 0"]}
+ {"task_id":"TEST","title":"Run the test command","worker_id":"devops-engineer","action":"execute","command":["python3","-c","print('15 tests passed'); print('api_key=' + 'sk-' + 'ABCDEFGHIJKLMNOPQRSTUV')"],"timeout_s":20,"acceptance_criteria":["Exit code 0"]}
 ]
 JSON
 

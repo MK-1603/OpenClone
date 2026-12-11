@@ -51,6 +51,7 @@ jobs:
 
       - name: Build Distribution Packages
         run: |
+          rm -rf dist
           python -m build
 
       - name: Verify Package Integrity and Checksums
