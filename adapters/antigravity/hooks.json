@@ -1,0 +1,10 @@
+{
+  "hooks": [
+    {
+      "name": "openclone-session-audit",
+      "event": "SessionStart",
+      "command": "python -m src.openclone.mcp.server",
+      "description": "Start OpenClone MCP server for non-destructive repository and context inspection."
+    }
+  ]
+}

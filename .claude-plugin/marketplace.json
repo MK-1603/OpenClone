@@ -1,0 +1,18 @@
+{
+  "name": "openclone-marketplace",
+  "description": "OpenClone Universal AI Software Engineering Platform Marketplace",
+  "version": "1.0.0",
+  "plugins": [
+    {
+      "name": "openclone",
+      "displayName": "OpenClone Engineering",
+      "version": "1.0.0",
+      "description": "Universal AI software engineering framework with 84 specialist templates, 29 UI/UX auditors, 22-rule failure catalog, Global Website Quality System, and independent verification.",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "category": "Developer tools"
+    }
+  ]
+}

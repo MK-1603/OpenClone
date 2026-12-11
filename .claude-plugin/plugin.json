@@ -1,0 +1,25 @@
+{
+  "id": "openclone-universal-engineering-suite",
+  "name": "openclone-engineering",
+  "version": "1.0.0",
+  "description": "Tier-1 enterprise autonomous AI software engineering framework, Global Website Quality Engineering, 29 UI/UX auditors, 22-rule failure catalog, and MCP engineering tools.",
+  "author": "OpenClone Architecture Group",
+  "homepage": "https://github.com/MK-1603/OpenClone",
+  "repository": "https://github.com/MK-1603/OpenClone",
+  "license": "MIT",
+  "skills": [
+    "./skills/taste-skill",
+    "./skills/universal-project-intelligence",
+    "./skills/product-discovery",
+    "./skills/requirements-engineering",
+    "./skills/architecture-design",
+    "./skills/ui-ux-engineering",
+    "./skills/uiux-audit",
+    "./skills/ui-ux-mistake-debugger",
+    "./.claude/skills/uiux-engineering",
+    "./skills/secure-engineering",
+    "./skills/testing-verification",
+    "./"
+  ],
+  "mcpServers": "./.mcp.json"
+}

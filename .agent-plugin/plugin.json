@@ -1,0 +1,27 @@
+{
+  "id": "openclone-universal-engineering-suite",
+  "name": "openclone-engineering",
+  "version": "1.0.0",
+  "description": "Complete full-application OpenClone v1.0.0 Engineering Suite: Frontend, Backend, Database, API, Architecture, AI/ML, Security, Testing, Prompt Engineering, Git Agent, and UI/UX.",
+  "author": "OpenClone Architecture Group",
+  "homepage": "https://github.com/MK-1603/OpenClone",
+  "repository": "https://github.com/MK-1603/OpenClone",
+  "license": "MIT",
+  "skills": [
+    "./skills/universal-project-intelligence",
+    "./skills/product-discovery",
+    "./skills/requirements-engineering",
+    "./skills/architecture-design",
+    "./skills/system-design-engineering",
+    "./skills/frontend-engineering",
+    "./skills/backend-architecture",
+    "./skills/database-engineering",
+    "./skills/api-engineering",
+    "./skills/ui-ux-engineering",
+    "./skills/taste-skill",
+    "./skills/secure-engineering",
+    "./skills/testing-verification",
+    "./"
+  ],
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "openclone",
+  "displayName": "OpenClone Engineering",
+  "version": "1.0.0",
+  "description": "Universal AI software engineering framework with specialist agents, 22-phase lifecycle checklists, anti-AI-slop governance, 19-point SaaS security baseline, and independent verification.",
+  "repository": "https://github.com/MK-1603/OpenClone",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "/plan — Generate governed architecture and task plan for this feature",
+    "/registry — Inspect OpenClone agents, skills, prompts, and capabilities",
+    "/build — Execute governed full-stack build with verification",
+    "/prompt — Generate a complete ChatGPT New Project Blueprint prompt",
+    "Inspect project architecture and git status with OpenClone"
+  ],
+  "keywords": [
+    "software-engineering",
+    "multi-agent",
+    "anti-ai-slop",
+    "requirements",
+    "architecture",
+    "security",
+    "testing",
+    "verification"
+  ],
+  "skills": [
+    "../../skills/taste-skill",
+    "../../skills/universal-project-intelligence",
+    "../../skills/product-discovery",
+    "../../skills/requirements-engineering",
+    "../../skills/architecture-design",
+    "../../skills/ui-ux-engineering",
+    "../../skills/secure-engineering",
+    "../../skills/testing-verification"
+  ],
+  "mcpServers": {
+    "openclone": {
+      "command": "python",
+      "args": ["-m", "src.openclone.mcp.server"]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "openclone-universal-engineering-suite",
+  "name": "openclone-engineering",
+  "version": "1.0.0",
+  "description": "OpenClone 1.0.0 Universal Autonomous Engineering Intelligence Framework for OpenAI Codex.",
+  "author": "OpenClone Architecture Group",
+  "homepage": "https://github.com/MK-1603/OpenClone",
+  "repository": "https://github.com/MK-1603/OpenClone",
+  "license": "MIT",
+  "skills": [
+    "./skills/taste-skill",
+    "./skills/universal-project-intelligence",
+    "./skills/product-discovery",
+    "./skills/requirements-engineering",
+    "./skills/architecture-design",
+    "./skills/ui-ux-engineering",
+    "./skills/secure-engineering",
+    "./skills/testing-verification",
+    "./"
+  ],
+  "mcpServers": "./.mcp.json"
+}
