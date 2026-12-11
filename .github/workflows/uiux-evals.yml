@@ -1,0 +1,31 @@
+name: UI/UX Audit & Evals
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  uiux-evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Python dependencies
+        run: pip install pytest beautifulsoup4 pyyaml
+      - name: Validate Failure Catalog & Build/Check Adapters
+        run: |
+          python tools/validate_catalog.py
+          python tools/build_adapters.py
+          python tools/check_adapters.py
+      - name: Run UI/UX, Motion, Adapter, MCP, CLI & Eval Tests
+        run: pytest tests/test_design_engineering_system.py tests/test_motion_engineering_system.py tests/test_anvil_school_and_lifecycle.py tests/test_uiux_audit_and_evals.py tests/test_adapters_and_mcp.py -q
+      - name: Run Evidence Audit on Anvil School Demo
+        run: python tools/run_audit.py --target examples/anvil-school --out-dir audit-artifacts
+      - name: Validate Repository Integrity
+        run: python tools/validate_repository.py
